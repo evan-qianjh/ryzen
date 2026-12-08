@@ -1,7 +1,9 @@
 # 设计理念
+
 Ryzen是一个事件驱动型微服务开发框架，旨在降低分布式系统的构建与维护成本，让开发者能够专注于业务本身，而不是反复解决基础设施与工程架构问题。开发者只需定义事件、发布事件和实现订阅者，就能按约定参与整个事件驱动体系。
 
 # 项目目标
+
 Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础框架：
 
 **开箱可用**：提供清晰的项目结构与通用基础能力，减少从零搭建系统的重复工作。
@@ -92,17 +94,43 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
 | SaaS端 | APP      | https://saas-appapi.qianjh.com/{service}[/public]/xxx   | /saas/app      |            |
 | SaaS端 | APP      | https://saas.qianjh.com/api/{service}[/public]/xxx      | /saas/app      | 无跨域方式 |
 
-
 # 代码公约
+
 - Entity（表实体类）中不允许出现表中以外的字段
 - 数据库表中创建/更新时间用LocalDateTime createdTime/updtedTime
 - 代码中涉及到字典的，不允许用魔法值，必须用enum枚举
 - 逻辑删除应该合并到状态字典中，不要额外维护逻辑删除字段
 - 接口请求/响应/事件模型中凡是涉及到字典，一律用枚举名称，不用数字枚举。例如ApikeyState：用NORMAL/EXPIRED/REVOKED，不用0/1/2
 - 数据库查询（含连表查询）优先使用mybatis-plus/mybatis-plus-join，如果难以实现，在class Mapper上用注解实现，不用xml
-- 单表以外的复杂操作，不要在xxxService中直接操作，应该拔高一层去操作。例如：CreateAccountService.create() -> AccountService.create()/AccountSecretService.create()
+- 单表以外的复杂操作，不要在xxxService中直接操作，应该拔高一层去操作。例如：CreateAccountService.create() ->
+  AccountService.create()/AccountSecretService.create()
 - Service应尽量做到跨Controller复用，业务系统service的方法入参一般都含（oemId, tenantId）。
 - 一般不用service.getById(id)，而是自己封装service.getById(oemId, tenantId, id),后者支持按照租户分库分表
+
+# RESTful
+
+核心思想：一切皆资源
+
+应用 API用id、OPEN API用code
+
+| 场景                  | METHOD | PATH                        | 参数                       | 解读                                                                        | 备注                                   |
+|-----------------------|--------|-----------------------------|----------------------------|-----------------------------------------------------------------------------|----------------------------------------|
+| 查询列表/分页查询     | GET    | /factorys?a=1&b=2           | RequestParam               | Resp\<List\<?>>、Resp\<OffsetPage\<?>>、Resp\<CursorPage\<?>>               |                                        |
+| 获取指定              | GET    | /factory/{id/code}          | PathVariable               | “获取”的语义是根据【唯一性标识】“取”。                                      | 变体，官方:/factorys/{id}              |
+| 查询单个              | GET    | /factory?a=1&b=2            | RequestParam               | “查询”是根据【条件】“查”                                                    | 变体，官方:/factorys?a=1&b=2           |
+| 创建                  | POST   | /factory                    | RequestBody                |                                                                             | 变体，官方:/factorys，为了区分批量创建 |
+| 批量创建              | POST   | /factorys 或 /batch-factory | RequestBody                |                                                                             |                                        |
+| 全量修改-整个对象替换 | PUT    | /factory/{id/code}          | PathVariable + RequestBody | 全量修改，用的较少，一般用于管理后台对数据的维护                            |                                        |
+| 全量修改-限定范围     | PUT    | /factory/{id/code}/status   | PathVariable + RequestBody | 全量修改，用的较少，一般用于应用API、OPEN API，限定修改范围，安全性更高     |                                        |
+| 局部修改              | PATCH  | /factory/{id/code}          | PathVariable + RequestBody | 局部修改，未传的不修改，一般用于管理后台对数据的维护                        |                                        |
+| 局部修改-限定范围     | PATCH  | /factory/{id/code}/status   | PathVariable + RequestBody | 局部修改，未传的不修改，一般用于应用API、OPEN API，限定修改范围，安全性更高 |                                        |
+| 删除指定              | DELETE | /factory/{id/code}          | PathVariable               |                                                                             |                                        |
+
+# 命名
+
+- 命名的主体是名词，例如：order
+- 名词“前”的是修饰、限定主体的，例如：factory_order
+- 名词“后”的是延申、扩展主体的，例如：order_snapshot
 
 # TODO
 
