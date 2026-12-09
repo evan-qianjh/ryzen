@@ -41,6 +41,7 @@ public class SchedulerTaskServiceImpl extends ServiceImpl<SchedulerTaskMapper, S
                 .executorAssignmentId(imAccount.getExecutorAssignmentId())
                 .conversationId(imConversation.getId())
                 .content(content.content())
+                .contentType(content.contentType())
                 .status(SchedulerTaskStatus.PENDING)
                 .serviceAccountId(serviceAccount.getId())
                 .build();

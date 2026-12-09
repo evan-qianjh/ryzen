@@ -6,6 +6,7 @@ dependencies {
 //    implementation project(":ryzen-framework:ryzen-framework-security")
     implementation project(":ryzen-framework:ryzen-framework-stream")
     implementation project(":ryzen-framework:ryzen-framework-http-webmvc")
+    implementation project(":ryzen-plugin:ryzen-plugin-aliyun-oss")
 
     implementation project(":ryzen-ims:ryzen-ims-lib-service")
 
