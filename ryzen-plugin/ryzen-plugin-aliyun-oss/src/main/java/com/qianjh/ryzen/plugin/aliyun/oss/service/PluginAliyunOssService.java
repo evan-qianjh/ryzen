@@ -14,7 +14,7 @@ import java.io.IOException;
 public interface PluginAliyunOssService extends IService<PluginAliyunOss>, PluginOssService {
 
     /**
-     * 创建账户token
+     * 创建SaaS结构存储token
      *
      * @param oemId    OEM ID
      * @param tenantId 租户ID
@@ -25,6 +25,16 @@ public interface PluginAliyunOssService extends IService<PluginAliyunOss>, Plugi
      * @return token
      */
     AliyunOssUploadToken createToken(Long oemId, Long tenantId, String domain, Long domainId, String category, String fileName);
+
+    /**
+     * 创建混合存储token
+     *
+     * @param oemId    OEM
+     * @param category 类目
+     * @param fileName 文件名
+     * @return token
+     */
+    AliyunOssUploadToken createMixedToken(Long oemId, String category, String fileName);
 
     /**
      * 上传

@@ -185,10 +185,16 @@ public class PluginAliyunOssServiceImpl extends ServiceImpl<PluginAliyunOssMappe
     }
 
     /**
-     * 用户模板
+     * 租户模板
      * oem/1/tenant/1/user/1/avatar/20261007/abcdefg123456.png
      */
-    private static final String USER_OBJECT_KEY = "oem/{oemId}/tenant/{tenantId}/{domain}/{domainId}/{category}/{date}/{objectName}";
+    private static final String SAAS_OBJECT_KEY = "oem/{oemId}/tenant/{tenantId}/{domain}/{domainId}/{category}/{date}/{objectName}";
+
+    /**
+     * 混合模板
+     * factory_pre_checked_images/20261209/abcdefg123456.png
+     */
+    private static final String MIXED_OBJECT_KEY = "{category}/{date}/{objectName}";
 
     @Override
     public AliyunOssUploadToken createToken(Long oemId, Long tenantId, String domain, Long domainId, String category, String fileName) {
@@ -205,7 +211,7 @@ public class PluginAliyunOssServiceImpl extends ServiceImpl<PluginAliyunOssMappe
         // date
         String date = DateUtils.format(LocalDate.now(), DateUtils.CLEAR_FORMATTER);
         // replace
-        String objectKey = USER_OBJECT_KEY
+        String objectKey = SAAS_OBJECT_KEY
                 .replace("{oemId}", String.valueOf(oemId))
                 .replace("{tenantId}", String.valueOf(tenantId))
                 .replace("{domain}", domain)
@@ -217,16 +223,39 @@ public class PluginAliyunOssServiceImpl extends ServiceImpl<PluginAliyunOssMappe
         return createToken(oemId, objectKey);
     }
 
+    @Override
+    public AliyunOssUploadToken createMixedToken(Long oemId, String category, String fileName) {
+        Assert.isTrue(StringUtils.isNotBlank(category), IllegalArgumentException.class.getSimpleName());
+        Assert.isTrue(StringUtils.isNotBlank(fileName), IllegalArgumentException.class.getSimpleName());
+
+        // 获取suffix
+        String[] split = fileName.split("\\.");
+        Assert.isTrue(split.length > 1, IllegalArgumentException.class.getSimpleName());
+        String suffix = split[split.length - 1];
+
+        // 文件名
+        String objectName = generateFileName(suffix);
+        // date
+        String date = DateUtils.format(LocalDate.now(), DateUtils.CLEAR_FORMATTER);
+        // replace
+        String objectKey = MIXED_OBJECT_KEY
+                .replace("{category}", category)
+                .replace("{date}", date)
+                .replace("{objectName}", objectName);
+
+        return createToken(oemId, objectKey);
+    }
+
     /**
      * 创建token
      *
-     * @param tenantId   租户ID
+     * @param oemId   租户ID
      * @param objectName 对象名称
      * @return token
      */
-    private AliyunOssUploadToken createToken(Long tenantId, String objectName) {
-        PluginAliyunOss aliyunOss = getOss(tenantId);
-        PluginAliyun aliyun = getAliyun(tenantId);
+    private AliyunOssUploadToken createToken(Long oemId, String objectName) {
+        PluginAliyunOss aliyunOss = getOss(oemId);
+        PluginAliyun aliyun = getAliyun(oemId);
 
         String policy = AliyunOssUtils.getPolicy();
         String signature = AliyunOssUtils.getSignature(ryzenStorageCryptoService.decrypt(aliyun.getAccessSecret()), policy);
@@ -237,7 +266,7 @@ public class PluginAliyunOssServiceImpl extends ServiceImpl<PluginAliyunOssMappe
                 .policy(policy)
                 .accessKeyId(aliyun.getAccessKey())
                 .signature(signature)
-                .downloadHost(getDownloadHost(tenantId))
+                .downloadHost(getDownloadHost(oemId))
                 .uploadHost(aliyunOss.getUploadPublicHost())
                 .build();
     }
