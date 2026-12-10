@@ -6,6 +6,7 @@ import lombok.extern.slf4j.Slf4j;
 import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 import java.nio.charset.StandardCharsets;
+import java.security.GeneralSecurityException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Base64;
@@ -20,19 +21,37 @@ import java.util.Map;
 public final class AliyunOssUtils {
 
     private static final Gson GSON = new Gson();
+    private final static String ALGORITHM = "HmacSHA1";
     private static final DateTimeFormatter TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
 
-    public static String getPolicy() {
+    /**
+     * OSS 表单允许上传的最大字节数。
+     */
+    private static final long MAX_UPLOAD_BYTES = 1000L * 1024 * 1024;
+
+    public static String getPolicy(String bucketName, String objectKey) {
+        if (bucketName == null || bucketName.isBlank()) {
+            throw new IllegalArgumentException("bucketName is NULL");
+        }
+        if (objectKey == null || objectKey.isBlank()) {
+            throw new IllegalArgumentException("objectKey is NULL");
+        }
+
         LocalDateTime dateTime = LocalDateTime.now().plusHours(1);
         String expiration = dateTime.format(TIME_FORMAT);
 
         Map<String, Object> map = new HashMap<>();
         map.put("expiration", expiration);
 
-        // TODO conditions应该更严谨
-        Object[] conditions = new Object[1];
-        conditions[0] = new Object[]{"content-length-range", 0, 1048576000};
-        map.put("conditions", conditions);
+        map.put("conditions", new Object[]{
+                // size
+                new Object[]{"content-length-range", 0, MAX_UPLOAD_BYTES},
+                // key
+                Map.of(
+                        "bucket", bucketName,
+                        "key", objectKey
+                )
+        });
 
         String policy = GSON.toJson(map);
         byte[] policyBytes = policy.getBytes(StandardCharsets.UTF_8);
@@ -42,20 +61,33 @@ public final class AliyunOssUtils {
         return base64Policy;
     }
 
-    public static String getSignature(String secret, String policy) {
+    /**
+     * 生成签名
+     *
+     * @param secret       密钥
+     * @param base64Policy 策略
+     * @return 签名
+     */
+    public static String getSignature(String secret, String base64Policy) {
         try {
-            Mac hmacSha1 = Mac.getInstance("HmacSHA1");
+            Mac mac = Mac.getInstance(ALGORITHM);
 
-            SecretKeySpec secretKeySpec = new SecretKeySpec(secret.getBytes(), "HmacSHA1");
-            hmacSha1.init(secretKeySpec);
+            SecretKeySpec secretKeySpec = new SecretKeySpec(
+                    secret.getBytes(StandardCharsets.UTF_8),
+                    ALGORITHM
+            );
 
-            byte[] hmacBytes = hmacSha1.doFinal(policy.getBytes());
+            mac.init(secretKeySpec);
+
+            byte[] hmacBytes = mac.doFinal(
+                    base64Policy.getBytes(StandardCharsets.UTF_8)
+            );
+
             String signature = Base64.getEncoder().encodeToString(hmacBytes);
-
-            log.debug("getSignature ::: signature={}, policy={}", signature, policy);
+            log.debug("getSignature ::: signature={}, policy={}", signature, base64Policy);
             return signature;
-        } catch (Exception e) {
-            throw new RuntimeException(e);
+        } catch (GeneralSecurityException e) {
+            throw new IllegalStateException("OSS 签名生成失败", e);
         }
     }
 }
