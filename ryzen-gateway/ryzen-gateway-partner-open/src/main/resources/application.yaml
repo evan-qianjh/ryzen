@@ -66,5 +66,16 @@ spring:
                 - Path=/user/**
               filters:
                 - StripPrefix=1
-                - PrefixPath=/partner
+                - PrefixPath=/partner/open
               uri: lb://ryzen-user-http
+            # ----------------------------------------------------------------------
+            - id: ims-rpa-scheduler
+              order: 3
+              metadata:
+                remarks: ims-rpa-scheduler
+              predicates:
+                - Path=/ims-rpa-scheduler/**
+              filters:
+                - StripPrefix=1
+                - PrefixPath=/partner/open
+              uri: lb://ryzen-ims-rpa-scheduler
