@@ -257,8 +257,8 @@ public class PluginAliyunOssServiceImpl extends ServiceImpl<PluginAliyunOssMappe
         PluginAliyunOss aliyunOss = getOss(oemId);
         PluginAliyun aliyun = getAliyun(oemId);
 
-        String policy = AliyunOssUtils.getPolicy();
-        String signature = AliyunOssUtils.getSignature(ryzenStorageCryptoService.decrypt(aliyun.getAccessSecret()), policy);
+        String policy = AliyunOssUtils.buildPolicy(aliyunOss.getBucketName(), objectName);
+        String signature = AliyunOssUtils.buildSignature(ryzenStorageCryptoService.decrypt(aliyun.getAccessSecret()), policy);
 
         return AliyunOssUploadToken.builder()
                 .bucket(aliyunOss.getBucketName())
@@ -266,7 +266,7 @@ public class PluginAliyunOssServiceImpl extends ServiceImpl<PluginAliyunOssMappe
                 .policy(policy)
                 .accessKeyId(aliyun.getAccessKey())
                 .signature(signature)
-                .downloadHost(getDownloadHost(oemId))
+                .downloadHost(aliyunOss.getDownloadHost())
                 .uploadHost(aliyunOss.getUploadPublicHost())
                 .build();
     }

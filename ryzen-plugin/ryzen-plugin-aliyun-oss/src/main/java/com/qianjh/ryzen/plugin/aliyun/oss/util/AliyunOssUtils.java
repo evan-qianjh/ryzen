@@ -29,7 +29,14 @@ public final class AliyunOssUtils {
      */
     private static final long MAX_UPLOAD_BYTES = 1000L * 1024 * 1024;
 
-    public static String getPolicy(String bucketName, String objectKey) {
+    /**
+     * 构建策略
+     *
+     * @param bucketName bucket
+     * @param objectKey  objectKey
+     * @return 策略
+     */
+    public static String buildPolicy(String bucketName, String objectKey) {
         if (bucketName == null || bucketName.isBlank()) {
             throw new IllegalArgumentException("bucketName is NULL");
         }
@@ -68,7 +75,7 @@ public final class AliyunOssUtils {
      * @param base64Policy 策略
      * @return 签名
      */
-    public static String getSignature(String secret, String base64Policy) {
+    public static String buildSignature(String secret, String base64Policy) {
         try {
             Mac mac = Mac.getInstance(ALGORITHM);
 
