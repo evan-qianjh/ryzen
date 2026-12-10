@@ -28,4 +28,12 @@ public class PluginWecomApp {
      * 企业微信应用密钥（对称加密）
      */
     private String appSecret;
+    /**
+     * 回调Token
+     */
+    private String callbackToken;
+    /**
+     * 回调加密key
+     */
+    private String callbackAesKey;
 }
