@@ -1,4 +1,4 @@
-package com.qianjh.ryzen.controller.partner;
+package com.qianjh.ryzen.controller.partner.open;
 
 import com.qianjh.ryzen.controller.partner.dto.PostUploadTokenReq;
 import com.qianjh.ryzen.framework.common.dto.Operator;

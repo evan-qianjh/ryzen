@@ -38,8 +38,8 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
         - ryzen-plugin-oss [OSS]
         - ryzen-plugin-sms [短信]
     - ryzen-gateway [网关]
-        - ryzen-gateway-partner [合作方]
         - ryzen-gateway-oem-app [OEM APP]
+        - ryzen-gateway-partner-open [合作方 OpenAPI]
         - ryzen-gateway-saas-app [SaaS APP]
         - ryzen-gateway-tenant-app [租户APP]
         - ryzen-gateway-user-app [用户APP]
@@ -55,6 +55,14 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
     - ryzen-oem [OEM] （同ryzen-user）
     - ryzen-saas [SaaS]（同ryzen-user）
     - ryzen-tenant [租户]（同ryzen-user）
+    - ryzen-ims [聚合聊天]
+        - ryzen-ims-http [接口]
+        - ryzen-ims-stream [事件流]
+        - ryzen-ims-rpa-executor [执行器]
+        - ryzen-ims-rpa-scheduler [调度器]
+        - ryzen-ims-lib-entity [实体]
+        - ryzen-ims-lib-model [模型]
+        - ryzen-ims-lib-service [业务]
 
 # 业务执行驱动方式
 
@@ -69,30 +77,30 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
 
 # Controller前缀
 
-| PATH                    | 说明                                         |
-|-------------------------|----------------------------------------------|
-| /cli/**                 | 开发/运维使用                                |
-| /service/**             | 服务内部调用                                 |
-| /partner/**             | 面向合作方 (如支付宝/微信支付回调、三方通知) |
-| /user/app[/public]/**   | 面向用户APP接口                              |
-| /user/open[/public]/**  | 面向用户OpenAPI接口                          |
-| /tenant/app[/public]/** | 面向租户APP接口                              |
-| /oem/app[/public]/**    | 面向OEM APP接口                              |
-| /saas/app[/public]/**   | 面向SaaS APP接口                             |
+| PATH                      | 说明                                                   |
+|---------------------------|--------------------------------------------------------|
+| /cli/**                   | 开发/运维使用                                          |
+| /service/**               | 服务内部调用                                           |
+| /partner/open[/public]/** | 面向合作方 (如支付宝/微信支付回调、三方通知、合作系统) |
+| /user/app[/public]/**     | 面向用户APP接口                                        |
+| /user/open[/public]/**    | 面向用户OpenAPI接口                                    |
+| /tenant/app[/public]/**   | 面向租户APP接口                                        |
+| /oem/app[/public]/**      | 面向OEM APP接口                                        |
+| /saas/app[/public]/**     | 面向SaaS APP接口                                       |
 
 # 域名规则
 
-| 参与者 | 接入方式 | 域名                                                    | Controller前缀 | 备注       |
-|--------|----------|---------------------------------------------------------|----------------|------------|
-| 合作方 | API      | https://partner-api.qianjh.com/{service}/{partner}/xxx  | /partner       |            |
-| 用户端 | APP      | https://user-appapi.qianjh.com/{service}[/public]/xxx   | /user/app      |            |
-| 用户端 | Open API | https://user-openapi.qianjh.com/{service}[/public]/xxx  | /user/open     |            |
-| 租户端 | APP      | https://tenant-appapi.qianjh.com/{service}[/public]/xxx | /tenant/app    |            |
-| 租户端 | APP      | https://tenant.qianjh.com/api/{service}[/public]/xxx    | /tenant/app    | 无跨域方式 |
-| OEM端  | APP      | https://oem-appapi.qianjh.com/{service}[/public]/xxx    | /oem/app       |            |
-| OEM端  | APP      | https://oem.qianjh.com/api/{service}[/public]/xxx       | /oem/app       | 无跨域方式 |
-| SaaS端 | APP      | https://saas-appapi.qianjh.com/{service}[/public]/xxx   | /saas/app      |            |
-| SaaS端 | APP      | https://saas.qianjh.com/api/{service}[/public]/xxx      | /saas/app      | 无跨域方式 |
+| 参与者 | 接入方式 | 域名                                                       | Controller前缀 | 备注       |
+|--------|----------|------------------------------------------------------------|----------------|------------|
+| 合作方 | Open API | https://partner-openapi.qianjh.com/{service}/{partner}/xxx | /partner/open  |            |
+| 用户端 | APP      | https://user-appapi.qianjh.com/{service}[/public]/xxx      | /user/app      |            |
+| 用户端 | Open API | https://user-openapi.qianjh.com/{service}[/public]/xxx     | /user/open     |            |
+| 租户端 | APP      | https://tenant-appapi.qianjh.com/{service}[/public]/xxx    | /tenant/app    |            |
+| 租户端 | APP      | https://tenant.qianjh.com/api/{service}[/public]/xxx       | /tenant/app    | 无跨域方式 |
+| OEM端  | APP      | https://oem-appapi.qianjh.com/{service}[/public]/xxx       | /oem/app       |            |
+| OEM端  | APP      | https://oem.qianjh.com/api/{service}[/public]/xxx          | /oem/app       | 无跨域方式 |
+| SaaS端 | APP      | https://saas-appapi.qianjh.com/{service}[/public]/xxx      | /saas/app      |            |
+| SaaS端 | APP      | https://saas.qianjh.com/api/{service}[/public]/xxx         | /saas/app      | 无跨域方式 |
 
 # 代码公约
 
