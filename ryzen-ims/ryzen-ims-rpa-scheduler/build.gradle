@@ -6,15 +6,15 @@ dependencies {
 
     implementation project(":ryzen-framework:ryzen-framework-http-webmvc")
     implementation project(":ryzen-framework:ryzen-framework-stream")
+    implementation project(":ryzen-framework:ryzen-framework-common")
+    implementation project(":ryzen-plugin:ryzen-plugin-aliyun-oss")
+    implementation project(":ryzen-ims:ryzen-ims-lib-service")
 
     implementation 'org.springframework.boot:spring-boot-starter'
     implementation 'org.springframework.boot:spring-boot-starter-actuator'
     implementation 'org.springframework.cloud:spring-cloud-starter-consul-config'
     implementation 'org.springframework.cloud:spring-cloud-starter-consul-discovery'
     implementation 'org.springframework.cloud:spring-cloud-stream-binder-kafka'
-
-    implementation project(":ryzen-framework:ryzen-framework-common")
-    implementation project(":ryzen-ims:ryzen-ims-lib-service")
 
     implementation libs.gson
     implementation libs.mybatis.plus.jsqlparser

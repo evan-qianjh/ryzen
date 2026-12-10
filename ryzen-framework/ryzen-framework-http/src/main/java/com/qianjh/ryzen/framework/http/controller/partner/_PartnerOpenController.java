@@ -11,6 +11,7 @@ import com.qianjh.ryzen.framework.http.controller._Controller;
 public abstract class _PartnerOpenController extends _Controller {
     public static final String PATH_PREFIX = "/partner/open";
     public static final String PUBLIC_PATH_PREFIX = PATH_PREFIX + PUBLIC;
+    public static final String OPERATOR_NAME = "OPENAPI";
 
     /**
      * 构建操作者
