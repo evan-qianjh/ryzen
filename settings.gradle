@@ -34,7 +34,6 @@ include 'ryzen-plugin:ryzen-plugin-wecom-app'
 
 // gateway (port:70XX)
 //include 'ryzen-gateway:ryzen-gateway-oem-app'
-include 'ryzen-gateway:ryzen-gateway-partner'
 include 'ryzen-gateway:ryzen-gateway-partner-open'
 //include 'ryzen-gateway:ryzen-gateway-saas-app'
 include 'ryzen-gateway:ryzen-gateway-tenant-app'
