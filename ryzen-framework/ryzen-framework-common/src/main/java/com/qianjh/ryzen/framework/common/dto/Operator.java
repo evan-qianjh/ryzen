@@ -52,5 +52,13 @@ public class Operator {
          * 用户APIKEY
          */
         USER_APIKEY,
+        /**
+         * 合作方账户
+         */
+        PARTNER_ACCOUNT,
+        /**
+         * 合作方APIKEY
+         */
+        PARTNER_APIKEY,
     }
 }
