@@ -2,7 +2,7 @@ package com.qianjh.ryzen.filter.global;
 
 import com.qianjh.ryzen.entity.Oem;
 import com.qianjh.ryzen.entity.OemDomain;
-import com.qianjh.ryzen.framework.common.header.GatewayHeaderUser;
+import com.qianjh.ryzen.framework.common.header.GatewayHeaderUserOpen;
 import com.qianjh.ryzen.framework.gateway.filter.ForgedRequestGlobalFilter;
 import com.qianjh.ryzen.framework.gateway.util.DomainUtils;
 import com.qianjh.ryzen.service.DomainService;
@@ -69,21 +69,21 @@ public class OemGlobalFilter implements GlobalFilter, Ordered {
 
         // resolve domain
         DomainOwner domainOwner = domainService.resolve(domain);
-        if(domainOwner == null) {
+        if (domainOwner == null) {
             log.warn("解析domain失败 ::: {}", domain);
             exchange.getResponse().setStatusCode(HttpStatus.FORBIDDEN);
             return Mono.empty();
         }
         // Oem
         Oem oem = domainOwner.oem();
-        if(oem == null || !oem.getEnabled()) {
+        if (oem == null || !oem.getEnabled()) {
             log.warn("oem不可用 ::: {}", domainOwner);
             exchange.getResponse().setStatusCode(HttpStatus.FORBIDDEN);
             return Mono.empty();
         }
         // OemDomain
         OemDomain oemDomain = domainOwner.oemDomain();
-        if(oemDomain == null || !oemDomain.getEnabled()) {
+        if (oemDomain == null || !oemDomain.getEnabled()) {
             log.warn("oemDomain不可用 ::: {}", domainOwner);
             exchange.getResponse().setStatusCode(HttpStatus.FORBIDDEN);
             return Mono.empty();
@@ -91,7 +91,7 @@ public class OemGlobalFilter implements GlobalFilter, Ordered {
 
         // next
         ServerHttpRequest.Builder nextRequestBuilder = request.mutate();
-        nextRequestBuilder.header(GatewayHeaderUser.OEM_ID, oem.getId().toString());
+        nextRequestBuilder.header(GatewayHeaderUserOpen.OEM_ID, oem.getId().toString());
 
         return chain.filter(exchange.mutate().request(nextRequestBuilder.build()).build());
     }

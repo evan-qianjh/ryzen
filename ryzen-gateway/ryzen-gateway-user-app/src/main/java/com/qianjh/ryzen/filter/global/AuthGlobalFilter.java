@@ -1,6 +1,6 @@
 package com.qianjh.ryzen.filter.global;
 
-import com.qianjh.ryzen.framework.common.header.GatewayHeaderUser;
+import com.qianjh.ryzen.framework.common.header.GatewayHeaderUserApp;
 import com.qianjh.ryzen.framework.gateway.filter.ForgedRequestGlobalFilter;
 import com.qianjh.ryzen.framework.security.config.RsaProperties;
 import com.qianjh.ryzen.framework.security.config.SecurityProperties;
@@ -53,7 +53,7 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
         // tenant
         HttpHeaders headers = request.getHeaders();
         String tokenStr = headers.getFirst(HEADER_TOKEN_KEY);
-        String oemIdStr = headers.getFirst(GatewayHeaderUser.OEM_ID);
+        String oemIdStr = headers.getFirst(GatewayHeaderUserApp.OEM_ID);
         Long oemId = Objects.nonNull(oemIdStr) ? Long.parseLong(oemIdStr) : null;
 
         //
@@ -87,15 +87,15 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
                 return Mono.empty();
             }
 
-            nextRequestBuilder.header(GatewayHeaderUser.TENANT_ID, tokenPayload.getTenantId());
-            nextRequestBuilder.header(GatewayHeaderUser.ACCOUNT_ID, tokenPayload.getAccountId());
+            nextRequestBuilder.header(GatewayHeaderUserApp.TENANT_ID, tokenPayload.getTenantId());
+            nextRequestBuilder.header(GatewayHeaderUserApp.ACCOUNT_ID, tokenPayload.getAccountId());
 
             // ACCOUNT_NAME 因为有中文乱码问题，这里需要base64.encode，下游需要base64.decode
             if (StringUtils.hasText(tokenPayload.getAccountName())) {
                 String accountName = Base64.getUrlEncoder()
                         .withoutPadding()
                         .encodeToString(tokenPayload.getAccountName().getBytes(StandardCharsets.UTF_8));
-                nextRequestBuilder.header(GatewayHeaderUser.ACCOUNT_NAME, accountName);
+                nextRequestBuilder.header(GatewayHeaderUserApp.ACCOUNT_NAME, accountName);
             }
         }
         // remove header
