@@ -5,9 +5,12 @@ import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.qianjh.ryzen.config.ExecutorProperties;
+import com.qianjh.ryzen.framework.common.util.GsonUtils;
 import com.qianjh.ryzen.ims.dto.Assignment;
 import com.qianjh.ryzen.ims.dto.ExecutorMessage;
+import com.qianjh.ryzen.ims.dto.MessageCard;
 import com.qianjh.ryzen.ims.enums.ImType;
+import com.qianjh.ryzen.ims.enums.MessageCardType;
 import com.qianjh.ryzen.ims.enums.MessageContentType;
 import com.qianjh.ryzen.ims.enums.MessageDirection;
 import com.qianjh.ryzen.util.MessageUtils;
@@ -238,7 +241,14 @@ public class PlaywrightBrowserSession implements BrowserSession {
                     content = parseEmotionContent(node.locator(".im-card_emotion-message-content"));
                 }
             }
-
+            // 卡片
+            if (contentType == null) {
+                Locator node = message.locator(".im-card_case-send-card");
+                if (node.count() > 0) {
+                    contentType = MessageContentType.CARD;
+                    content = parseCardContent(node);
+                }
+            }
 
             // 未知消息类型
             if (contentType == null) {
@@ -279,6 +289,49 @@ public class PlaywrightBrowserSession implements BrowserSession {
         result.sort(Comparator.comparing(ExecutorMessage::messageCode));
 
         return result;
+    }
+
+    /**
+     * 解析卡片
+     *
+     * @param locator 解析器
+     * @return 内容
+     */
+    private String parseCardContent(Locator locator) {
+        MessageCard<?> payload = null;
+
+        // 商品卡
+        Locator item = locator.locator(".tuan-content");
+        if (item.count() > 0) {
+            // coverImage
+            String coverImage = item.locator(".tuan-img > img").getAttribute("src");
+            // title
+            String title = item.locator(".tuan-name").textContent();
+            // price
+            String salePrice = item.locator(".sale-price").textContent();
+            //
+            payload = MessageCard.<MessageCard.Goods>builder()
+                    .type(MessageCardType.GOODS)
+                    .coverImage(coverImage)
+                    .title(title)
+                    .subTitle(null)
+                    .link(null)
+                    .extra(
+                            MessageCard.Goods.builder()
+                                    .salePrice(salePrice)
+                                    .build()
+                    )
+                    .build();
+        }
+
+        // 其他
+
+        // 没有解析出来
+        if (payload == null) {
+            throw new RuntimeException("采集卡片内容异常");
+        }
+
+        return GsonUtils.toJson(payload);
     }
 
     private String parseEmotionContent(Locator locator) {

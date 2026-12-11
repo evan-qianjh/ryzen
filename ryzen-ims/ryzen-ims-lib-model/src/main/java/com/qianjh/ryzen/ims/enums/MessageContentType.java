@@ -4,5 +4,6 @@ public enum MessageContentType {
     TEXT,
     IMAGE,
     VIDEO,
-    FILE
+    FILE,
+    CARD,
 }
