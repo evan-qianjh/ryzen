@@ -56,7 +56,7 @@ public class AliyunOss_FactoryAppController extends _TenantAppController {
         }
 
         String fileName = body.getFileName();
-        AliyunOssUploadToken entity = pluginAliyunOssService.createToken(oemId, tenantId, OSS_DOMAIN.getSymbol(), accountId, category, fileName);
+        AliyunOssUploadToken entity = pluginAliyunOssService.createMixedToken(oemId, category, fileName);
         return Resp.successOf(entity);
     }
 }
