@@ -12,7 +12,7 @@ public enum OssTenantAccountCategory {
     /**
      * 聚合聊天文件
      */
-    IMS_FILE("ims_file"),
+    IMS_MESSAGE_FILE("ims_message_file"),
 
     ;
     private final String symbol;
