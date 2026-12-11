@@ -118,6 +118,7 @@ public class SchedulerTaskServiceImpl implements SchedulerTaskService {
                             .taskId(task.getId())
                             .conversationCode(task.getConversationCode())
                             .content(task.getContent())
+                            .contentType(task.getContentType())
                             .build()
             );
             log.info("Task dispatched: taskId={}, executorId={}, assignmentId={}",

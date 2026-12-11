@@ -3,6 +3,7 @@ package com.qianjh.ryzen.browser;
 
 import com.qianjh.ryzen.ims.dto.ExecutorMessage;
 
+import java.nio.file.Path;
 import java.util.List;
 
 /**
@@ -30,12 +31,21 @@ public interface BrowserSession extends AutoCloseable {
     List<ExecutorMessage> collectMessages();
 
     /**
-     * 发送消息
+     * 发送文本
      *
-     * @param conversationCode 对话ID
+     * @param conversationCode 对话
      * @param content        内容
+     * @return 回执
      */
-    String sendMessage(String conversationCode, String content);
+    String sendText(String conversationCode, String content);
+
+    /**
+     * 发送图片
+     * @param conversationCode 对话
+     * @param file 文件
+     * @return 回执
+     */
+    String sendImage(String conversationCode, Path file);
 
     @Override
     void close();

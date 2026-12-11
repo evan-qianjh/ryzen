@@ -2,6 +2,7 @@ package com.qianjh.ryzen.ims.stream.scheduler_to_executor.command;
 
 import com.qianjh.ryzen.framework.stream.publisher.StreamPublisher;
 import com.qianjh.ryzen.framework.stream.subscriber.StreamSubscriber;
+import com.qianjh.ryzen.ims.enums.MessageContentType;
 import com.qianjh.ryzen.ims.stream.scheduler_to_executor.SchedulerToExecutorTask;
 import lombok.Builder;
 
@@ -23,7 +24,8 @@ public interface SchedulerToExecutorTaskRequest<T> extends SchedulerToExecutorTa
             Long assignmentId,
             String executorCode,
             String conversationCode,
-            String content
+            String content,
+            MessageContentType contentType
     ) {
     }
 

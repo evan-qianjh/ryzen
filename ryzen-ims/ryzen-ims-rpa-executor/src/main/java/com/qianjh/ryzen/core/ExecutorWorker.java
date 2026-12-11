@@ -2,6 +2,7 @@ package com.qianjh.ryzen.core;
 
 import com.qianjh.ryzen.browser.BrowserSession;
 import com.qianjh.ryzen.browser.BrowserSessionFactory;
+import com.qianjh.ryzen.browser.FileDownloader;
 import com.qianjh.ryzen.config.ExecutorProperties;
 import com.qianjh.ryzen.ims.dto.Assignment;
 import com.qianjh.ryzen.ims.dto.ExecutorMessage;
@@ -21,6 +22,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,6 +51,7 @@ public class ExecutorWorker {
 
     private final ExecutorTransport transport;
     private final ExecutorProperties properties;
+    private final FileDownloader fileDownloader;
     private final BrowserSessionFactory browserSessionFactory;
 
     /**
@@ -501,9 +506,20 @@ public class ExecutorWorker {
                 .result(ExecutorToSchedulerTaskResult.RUNNING)
                 .build()
         );
+        Path filePath = null;
         try {
             // 执行并拿到回执(消息ID)
-            String receiptCode = session.sendMessage(task.conversationCode(), task.content());
+            String receiptCode = null;
+
+            switch (task.contentType()) {
+                // 文本
+                case TEXT -> receiptCode = session.sendText(task.conversationCode(), task.content());
+                // 图片
+                case IMAGE -> {
+                    filePath = fileDownloader.download(task.content());
+                    receiptCode = session.sendImage(task.conversationCode(), filePath);
+                }
+            }
 
             transport.taskResponse(ExecutorToSchedulerTaskResponse.Body.builder()
                     .assignmentId(assignment.id())
@@ -530,6 +546,14 @@ public class ExecutorWorker {
             currentTaskId = null;
             currentOperation = ExecutorOperationType.NONE;
             status = ExecutorStatus.READY;
+
+            if (filePath != null) {
+                try {
+                    Files.deleteIfExists(filePath);
+                } catch (IOException e) {
+                    log.error("删除文件失败 ::: filePath={}", filePath, e);
+                }
+            }
         }
     }
 

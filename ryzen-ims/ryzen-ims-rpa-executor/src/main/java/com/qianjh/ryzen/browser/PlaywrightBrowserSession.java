@@ -19,6 +19,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.slf4j.event.Level;
 import org.springframework.util.StringUtils;
 
+import java.nio.file.Path;
 import java.util.*;
 
 /**
@@ -117,6 +118,88 @@ public class PlaywrightBrowserSession implements BrowserSession {
         log.info("采集消息 ::: size={}", result.size());
 
         return result;
+    }
+
+
+    @Override
+    public String sendText(String conversationCode, String content) {
+        // 左侧会话面板
+        Locator sessionsPanel = page.locator("#session-list-panel");
+        sessionsPanel.waitFor();
+
+        log.debug("点击“全部接待”");
+        Locator tabAll = sessionsPanel.getByText("全部接待");
+        tabAll.waitFor();
+        tabAll.click();
+
+        // 获取二级tab
+        page.waitForTimeout(200);
+        Locator subTabs = sessionsPanel.locator("span[class*='style-module_filterChip_']");
+
+        log.debug("点击“全部”");
+        Locator subTabUnread = subTabs.getByText("全部");
+        subTabUnread.waitFor();
+        subTabUnread.click();
+
+        /* *************************************** */
+        // 获取对话列表
+        page.waitForTimeout(1000);
+        Locator chat = page.locator("div[data-conversation-id='" + conversationCode + "']");
+        if (chat.count() == 0) {
+            log.error("未定位到聊天对话 ::: chatCode={}", conversationCode);
+            throw new RuntimeException("未定位到聊天对话");
+        }
+        chat.click();
+
+        // 等待消息列表加载完毕
+        page.locator("#imMessageList").waitFor();
+
+
+        // 输入消息
+        page.waitForTimeout(1000);
+        Locator input = page.locator(".roo-input-textarea");
+//        input.pressSequentially("还在吗？？");
+        input.fill(content);
+
+        // 发送消息
+        page.waitForTimeout(1000);
+        page.locator(".roo-btn").click();
+
+        log.info("send {}", content);
+
+        page.waitForTimeout(1000);
+
+        // 获取回执(发出消息的消息ID)
+        return getReceiptMessageId(conversationCode, content);
+    }
+
+    @Override
+    public String sendImage(String conversationCode, Path file) {
+        // 找到图片上传 input
+        Locator fileInput = page.locator(
+                "input[type='file'][accept='image/*']"
+        );
+
+        // 设置本地文件，相当于选择了文件
+        fileInput.setInputFiles(file);
+
+        // 等待图片预览出现
+        page.locator(".confirm-send-image-modal").waitFor();
+
+        // 点击发送按钮
+        page.locator("button[class*=roo-btn-brand]").click();
+
+        // 获取回执(发出消息的消息ID)
+        return getReceiptMessageId(conversationCode, file.toString());
+    }
+
+    @Override
+    public void close() {
+        try {
+            context.close();
+        } finally {
+            playwright.close();
+        }
     }
 
     // TODO 编辑昵称？
@@ -345,6 +428,33 @@ public class PlaywrightBrowserSession implements BrowserSession {
     }
 
     /**
+     * 获取消息回执
+     * @param conversationCode 对话
+     * @param content 内容
+     * @return 回执
+     */
+    private String getReceiptMessageId(String conversationCode, String content) {
+        // 已发出的消息
+        Locator outboundMessages = page.locator("div[class*=right-message]");
+        if (outboundMessages.count() == 0) {
+            log.error("获取回执失败 ::: 获取发出消息列表失败 ::: conversationCode={}, content={}", conversationCode, content);
+            return null;
+        }
+        Locator outboundMessage = outboundMessages.nth(0);
+        Locator message = outboundMessage.locator("xpath=ancestor::div[@data-msg-id][1]");
+        if (message.count() == 0) {
+            log.error("获取回执失败 ::: 获取最新发出消息失败 ::: conversationCode={}, content={}", conversationCode, content);
+            return null;
+        }
+        String messageId = message.getAttribute("data-msg-id");
+        if (messageId == null) {
+            log.error("获取回执失败 ::: 获取最新发出消息id失败 ::: conversationCode={}, content={}", conversationCode, content);
+            return null;
+        }
+        return messageId;
+    }
+
+    /**
      * 解析文本内容
      *
      * @param locator 节点
@@ -500,84 +610,5 @@ public class PlaywrightBrowserSession implements BrowserSession {
                 }
                 """);
         return evaluate == null ? null : evaluate.toString();
-    }
-
-    @Override
-    public String sendMessage(String conversationCode, String content) {
-        // 左侧会话面板
-        Locator sessionsPanel = page.locator("#session-list-panel");
-        sessionsPanel.waitFor();
-
-        log.debug("点击“全部接待”");
-        Locator tabAll = sessionsPanel.getByText("全部接待");
-        tabAll.waitFor();
-        tabAll.click();
-
-        // 获取二级tab
-        page.waitForTimeout(200);
-        Locator subTabs = sessionsPanel.locator("span[class*='style-module_filterChip_']");
-
-        log.debug("点击“全部”");
-        Locator subTabUnread = subTabs.getByText("全部");
-        subTabUnread.waitFor();
-        subTabUnread.click();
-
-        /* *************************************** */
-        // 获取对话列表
-        page.waitForTimeout(1000);
-        Locator chat = page.locator("div[data-conversation-id='" + conversationCode + "']");
-        if (chat.count() == 0) {
-            log.error("未定位到聊天对话 ::: chatCode={}", conversationCode);
-            throw new RuntimeException("未定位到聊天对话");
-        }
-        chat.click();
-
-        // 等待消息列表加载完毕
-        page.locator("#imMessageList").waitFor();
-
-
-        // 输入消息
-        page.waitForTimeout(1000);
-        Locator input = page.locator(".roo-input-textarea");
-//        input.pressSequentially("还在吗？？");
-        input.fill(content);
-
-        // 发送消息
-        page.waitForTimeout(1000);
-        page.locator(".roo-btn").click();
-
-        log.info("send {}", content);
-
-        page.waitForTimeout(1000);
-
-        // 获取回执(发出消息的消息ID)
-
-        // 已发出消息
-        Locator outboundMessages = page.locator("div[class*=right-message]");
-        if (outboundMessages.count() == 0) {
-            log.error("获取回执失败 ::: 获取发出消息列表失败 ::: conversationCode={}, content={}", conversationCode, content);
-            return null;
-        }
-        Locator outboundMessage = outboundMessages.nth(0);
-        Locator message = outboundMessage.locator("xpath=ancestor::div[@data-msg-id][1]");
-        if (message.count() == 0) {
-            log.error("获取回执失败 ::: 获取最新发出消息失败 ::: conversationCode={}, content={}", conversationCode, content);
-            return null;
-        }
-        String messageId = message.getAttribute("data-msg-id");
-        if (messageId == null) {
-            log.error("获取回执失败 ::: 获取最新发出消息id失败 ::: conversationCode={}, content={}", conversationCode, content);
-            return null;
-        }
-        return messageId;
-    }
-
-    @Override
-    public void close() {
-        try {
-            context.close();
-        } finally {
-            playwright.close();
-        }
     }
 }
