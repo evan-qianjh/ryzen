@@ -3,6 +3,7 @@ package com.qianjh.ryzen.ims.stream.app_to_scheduler.task;
 import com.qianjh.ryzen.framework.stream.publisher.StreamPublisher;
 import com.qianjh.ryzen.framework.stream.subscriber.StreamSubscriber;
 import com.qianjh.ryzen.ims.enums.MessageContentType;
+import com.qianjh.ryzen.ims.enums.SchedulerTaskType;
 import com.qianjh.ryzen.ims.stream.app_to_scheduler.AppToSchedulerTask;
 import lombok.Builder;
 
@@ -21,6 +22,7 @@ public interface AppToSchedulerTaskRequest<T> extends AppToSchedulerTask<T> {
     @Builder(toBuilder = true)
     record Body(
             String code,
+            SchedulerTaskType type,
             Long assignmentId,
             String conversationCode,
             String content,

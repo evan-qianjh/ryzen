@@ -8,6 +8,7 @@ import com.qianjh.ryzen.entity.ImConversation;
 import com.qianjh.ryzen.entity.ServiceAccount;
 import com.qianjh.ryzen.framework.common.dto.Operator;
 import com.qianjh.ryzen.ims.enums.SchedulerTaskStatus;
+import com.qianjh.ryzen.ims.enums.SchedulerTaskType;
 import com.qianjh.ryzen.ims.stream.scheduler.scheduler_task.SchedulerTaskCreated;
 import com.qianjh.ryzen.mapper.SchedulerTaskMapper;
 import com.qianjh.ryzen.service.SchedulerTaskService;
@@ -34,12 +35,14 @@ public class SchedulerTaskServiceImpl extends ServiceImpl<SchedulerTaskMapper, S
 
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public SchedulerTask create(ServiceAccount serviceAccount, ImAccount imAccount, ImConversation imConversation, AppToSchedulerTaskContent content) {
+    public SchedulerTask create(ServiceAccount serviceAccount, ImAccount imAccount, ImConversation imConversation,
+                                SchedulerTaskType type, AppToSchedulerTaskContent content) {
         SchedulerTask entity = SchedulerTask.builder()
                 .oemId(imAccount.getOemId())
                 .tenantId(imAccount.getTenantId())
                 .executorAssignmentId(imAccount.getExecutorAssignmentId())
                 .conversationId(imConversation.getId())
+                .type(type)
                 .content(content.content())
                 .contentType(content.contentType())
                 .status(SchedulerTaskStatus.PENDING)

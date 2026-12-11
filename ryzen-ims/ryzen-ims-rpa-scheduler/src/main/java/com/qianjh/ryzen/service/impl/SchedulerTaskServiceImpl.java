@@ -57,7 +57,7 @@ public class SchedulerTaskServiceImpl implements SchedulerTaskService {
         ExecutorTask task = executorTaskService.getByUk(request.code());
         if (task == null) {
             result = SchedulerToAppTaskResponseResult.ACCEPTED;
-            task = executorTaskService.create(request.code(), request.assignmentId(), request.conversationCode(),
+            task = executorTaskService.create(request.code(), request.type(), request.assignmentId(), request.conversationCode(),
                     request.content(), request.contentType(), deadlineTime);
         } else {
             result = SchedulerToAppTaskResponseResult.DUPLICATE;
@@ -116,6 +116,7 @@ public class SchedulerTaskServiceImpl implements SchedulerTaskService {
                             .assignmentId(assignmentId)
                             .executorCode(executor.getCode())
                             .taskId(task.getId())
+                            .type(task.getType())
                             .conversationCode(task.getConversationCode())
                             .content(task.getContent())
                             .contentType(task.getContentType())

@@ -19,6 +19,7 @@ import com.qianjh.ryzen.framework.http.webmvc.util.PageUtils;
 import com.qianjh.ryzen.ims.enums.ImAccountAssignStatus;
 import com.qianjh.ryzen.ims.enums.ImAccountExecutorStatus;
 import com.qianjh.ryzen.ims.enums.MessageContentType;
+import com.qianjh.ryzen.ims.enums.SchedulerTaskType;
 import com.qianjh.ryzen.service.*;
 import com.qianjh.ryzen.service.dto.AppToSchedulerTaskContent;
 import io.swagger.v3.oas.annotations.Operation;
@@ -118,7 +119,7 @@ public class ImMessage_TenantAppController extends _TenantAppController {
                 .content(body.content())
                 .contentType(contentType != null ? contentType : MessageContentType.TEXT)
                 .build();
-        schedulerService.createTask(serviceAccount, imAccount, imConversation, content);
+        schedulerService.createTask(serviceAccount, imAccount, imConversation, SchedulerTaskType.SEND_MESSAGE, content);
 
         return Resp.success();
     }

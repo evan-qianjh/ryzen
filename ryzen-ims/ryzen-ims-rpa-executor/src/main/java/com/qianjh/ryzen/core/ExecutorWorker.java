@@ -244,7 +244,7 @@ public class ExecutorWorker {
                     // ------------------------------------------
                     QueuedTask queued = taskQueue.poll();
                     if (queued != null) {
-                        executeSend(session, queued.task());
+                        executeTask(session, queued.task());
                         continue;
                     }
 
@@ -495,7 +495,7 @@ public class ExecutorWorker {
      * @param session 会话
      * @param task    任务
      */
-    private void executeSend(BrowserSession session, SchedulerToExecutorTaskRequest.Body task) {
+    private void executeTask(BrowserSession session, SchedulerToExecutorTaskRequest.Body task) {
         status = ExecutorStatus.BUSY;
         currentOperation = ExecutorOperationType.SEND;
         currentTaskId = task.taskId();
@@ -511,13 +511,19 @@ public class ExecutorWorker {
             // 执行并拿到回执(消息ID)
             String receiptCode = null;
 
-            switch (task.contentType()) {
-                // 文本
-                case TEXT -> receiptCode = session.sendText(task.conversationCode(), task.content());
-                // 图片
-                case IMAGE -> {
-                    filePath = fileDownloader.download(task.content());
-                    receiptCode = session.sendImage(task.conversationCode(), filePath);
+            // 根据任务类型
+            switch (task.type()) {
+                // 发消息
+                case SEND_MESSAGE -> {
+                    switch (task.contentType()) {
+                        // 文本
+                        case TEXT -> receiptCode = session.sendText(task.conversationCode(), task.content());
+                        // 图片
+                        case IMAGE -> {
+                            filePath = fileDownloader.download(task.content());
+                            receiptCode = session.sendImage(task.conversationCode(), filePath);
+                        }
+                    }
                 }
             }
 

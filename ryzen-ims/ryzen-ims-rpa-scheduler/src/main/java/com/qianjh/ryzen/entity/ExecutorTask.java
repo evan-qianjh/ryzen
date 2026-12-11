@@ -5,6 +5,7 @@ import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.qianjh.ryzen.ims.enums.ExecutorTaskStatus;
 import com.qianjh.ryzen.ims.enums.MessageContentType;
+import com.qianjh.ryzen.ims.enums.SchedulerTaskType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -22,6 +23,7 @@ public class ExecutorTask {
     private Long id;
 
     private String code;
+    private SchedulerTaskType type;
     private Long assignmentId;
     private Long executorId;
     private String conversationCode;

@@ -3,6 +3,7 @@ package com.qianjh.ryzen.service.impl;
 import com.qianjh.ryzen.entity.*;
 import com.qianjh.ryzen.framework.common.util.IdUtils;
 import com.qianjh.ryzen.ims.enums.SchedulerCommandType;
+import com.qianjh.ryzen.ims.enums.SchedulerTaskType;
 import com.qianjh.ryzen.ims.stream.app_to_scheduler.command.AppToSchedulerCommandRequest;
 import com.qianjh.ryzen.ims.stream.app_to_scheduler.task.AppToSchedulerTaskRequest;
 import com.qianjh.ryzen.service.SchedulerCommandService;
@@ -46,10 +47,11 @@ public class SchedulerServiceImpl implements SchedulerService {
 
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public SchedulerTask createTask(ServiceAccount serviceAccount, ImAccount imAccount, ImConversation imConversation, AppToSchedulerTaskContent content) {
+    public SchedulerTask createTask(ServiceAccount serviceAccount, ImAccount imAccount, ImConversation imConversation,
+                                    SchedulerTaskType type, AppToSchedulerTaskContent content) {
 
         // create
-        SchedulerTask task = toSchedulerTaskService.create(serviceAccount, imAccount, imConversation, content);
+        SchedulerTask task = toSchedulerTaskService.create(serviceAccount, imAccount, imConversation, type, content);
 
         log.info("创建任务 ::: task={}", task);
 
@@ -57,6 +59,7 @@ public class SchedulerServiceImpl implements SchedulerService {
         appToSchedulerTaskRequestPublisher.publish(
                 AppToSchedulerTaskRequest.Body.builder()
                         .code(IdUtils.toString(task.getId()))
+                        .type(task.getType())
                         .assignmentId(imAccount.getExecutorAssignmentId())
                         .conversationCode(imConversation.getCode())
                         .content(content.content())
