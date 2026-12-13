@@ -1,9 +1,6 @@
 package com.qianjh.ryzen.browser;
 
-import com.microsoft.playwright.BrowserContext;
-import com.microsoft.playwright.Locator;
-import com.microsoft.playwright.Page;
-import com.microsoft.playwright.Playwright;
+import com.microsoft.playwright.*;
 import com.qianjh.ryzen.config.ExecutorProperties;
 import com.qianjh.ryzen.framework.common.util.GsonUtils;
 import com.qianjh.ryzen.ims.dto.Assignment;
@@ -184,10 +181,19 @@ public class PlaywrightBrowserSession implements BrowserSession {
         fileInput.setInputFiles(file);
 
         // 等待图片预览出现
-        page.locator(".confirm-send-image-modal").waitFor();
+        Locator dialog = page.locator(".confirm-send-image-modal");
+        dialog.waitFor();
 
-        // 点击发送按钮
-        page.locator("button[class*=roo-btn-brand]").click();
+        // 等待图片上传接口响应
+        Response response = waitForImageUpload(() -> dialog.locator("button[class*=roo-btn-brand]").click());
+        if (response.ok()) {
+            log.info("图片上传成功 ::: file={}, response={}", file, response.text());
+        } else {
+            log.error("图片上传失败 ::: file={}, response={}", file, response.status());
+            throw new RuntimeException("图片上传失败 ::: HTTP status: " + response.status());
+        }
+
+        page.waitForTimeout(1000);
 
         // 获取回执(发出消息的消息ID)
         return getReceiptMessageId(conversationCode, file.toString());
@@ -200,6 +206,18 @@ public class PlaywrightBrowserSession implements BrowserSession {
         } finally {
             playwright.close();
         }
+    }
+
+    /**
+     * 等待图片上传
+     * @param action 动作
+     * @return 响应
+     */
+    private Response waitForImageUpload(Runnable action) {
+        return page.waitForResponse(response ->
+                        response.url().contains("/extrastorage/mim") && response.request().method().equals("POST"),
+                action
+        );
     }
 
     // TODO 编辑昵称？
