@@ -203,8 +203,62 @@ public class PlaywrightBrowserSession implements BrowserSession {
     @Override
     public String sendCard(String conversationCode, String content) {
         CardMessageTaskContent payload = GsonUtils.GSON.fromJson(content, CardMessageTaskContent.class);
-        // TODO
-        return "";
+
+        // panel
+        Locator panel = page.locator("#reception-util-panel");
+
+        switch (payload.type()) {
+            case GOODS -> {
+                // tab
+                Locator tab = panel.locator("div[class*='style-module_tabItem_']:has-text('商品')");
+                tab.click();
+
+                page.waitForTimeout(1000);
+
+                // goods
+                Locator goods = panel.locator("div[data-scroll-group='goods']");
+                goods.waitFor();
+
+                // good
+                Locator good;
+                if (StringUtils.hasText(payload.subTitle())) {
+                    good = goods.locator("div:has-text('" + payload.title() + "'):has-text('" + payload.subTitle() + "')").first();
+                } else {
+                    good = goods.locator("div:has-text('" + payload.title() + "')").first();
+                }
+
+                // click
+                good.locator("button:has-text('发送')").click();
+            }
+            case COUPON -> {
+                // tab
+                Locator tab = panel.locator("div[class*='style-module_tabItem_']:has-text('促销')");
+                tab.click();
+
+                page.waitForTimeout(1000);
+
+                // coupons
+                Locator coupons = panel.locator("div[data-scroll-group='voucher']");
+                coupons.waitFor();
+
+                // coupon
+                Locator coupon;
+                if (StringUtils.hasText(payload.subTitle())) {
+                    coupon = coupons.locator("div:has-text('" + payload.title() + "'):has-text('" + payload.subTitle() + "')").first();
+                } else {
+                    coupon = coupons.locator("div:has-text('" + payload.title() + "')").first();
+                }
+
+                // click
+                coupon.locator("button:has-text('发送')").click();
+            }
+            default -> throw new UnsupportedOperationException("不支持的卡片类型");
+        }
+
+        page.waitForTimeout(1000);
+
+        // 获取回执(发出消息的消息ID)
+        return getReceiptMessageId(conversationCode, content);
     }
 
     @Override
