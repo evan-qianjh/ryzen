@@ -14,6 +14,7 @@ import com.qianjh.ryzen.framework.http.model.Resp;
 import com.qianjh.ryzen.framework.http.model.RespMc;
 import com.qianjh.ryzen.framework.http.webmvc.util.McUtils;
 import com.qianjh.ryzen.framework.http.webmvc.util.PageUtils;
+import com.qianjh.ryzen.ims.dto.CardMessageTaskContent;
 import com.qianjh.ryzen.ims.enums.ImAccountAssignStatus;
 import com.qianjh.ryzen.ims.enums.ImAccountExecutorStatus;
 import com.qianjh.ryzen.ims.enums.MessageContentType;
@@ -158,7 +159,7 @@ public class ImMessage_TenantAppController extends _TenantAppController {
                     return null;
                 }
                 contentText = GsonUtils.toJson(
-                        AppToSchedulerTaskContent.CardContent.builder()
+                        CardMessageTaskContent.builder()
                                 .type(imCard.getType())
                                 .coverImage(pluginAliyunOssService.getObjectUrl(oemId, imCard.getCoverImage()))
                                 .title(imCard.getTitle())

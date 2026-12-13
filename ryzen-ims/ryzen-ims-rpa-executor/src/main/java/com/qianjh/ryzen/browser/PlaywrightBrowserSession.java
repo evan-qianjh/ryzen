@@ -4,6 +4,7 @@ import com.microsoft.playwright.*;
 import com.qianjh.ryzen.config.ExecutorProperties;
 import com.qianjh.ryzen.framework.common.util.GsonUtils;
 import com.qianjh.ryzen.ims.dto.Assignment;
+import com.qianjh.ryzen.ims.dto.CardMessageTaskContent;
 import com.qianjh.ryzen.ims.dto.ExecutorMessage;
 import com.qianjh.ryzen.ims.dto.MessageCard;
 import com.qianjh.ryzen.ims.enums.ImType;
@@ -197,6 +198,13 @@ public class PlaywrightBrowserSession implements BrowserSession {
 
         // 获取回执(发出消息的消息ID)
         return getReceiptMessageId(conversationCode, file.toString());
+    }
+
+    @Override
+    public String sendCard(String conversationCode, String content) {
+        CardMessageTaskContent payload = GsonUtils.GSON.fromJson(content, CardMessageTaskContent.class);
+        // TODO
+        return "";
     }
 
     @Override

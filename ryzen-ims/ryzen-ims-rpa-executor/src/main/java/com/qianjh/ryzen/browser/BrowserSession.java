@@ -47,6 +47,14 @@ public interface BrowserSession extends AutoCloseable {
      */
     String sendImage(String conversationCode, Path file);
 
+    /**
+     * 发送卡片
+     * @param conversationCode 对话
+     * @param content 内容
+     * @return 回执
+     */
+    String sendCard(String conversationCode, String content);
+
     @Override
     void close();
 }

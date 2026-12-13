@@ -11,7 +11,7 @@ import com.qianjh.ryzen.framework.http.controller.tenant._TenantAppController;
 import com.qianjh.ryzen.framework.http.model.Resp;
 import com.qianjh.ryzen.framework.http.model.RespMc;
 import com.qianjh.ryzen.framework.http.webmvc.util.McUtils;
-import com.qianjh.ryzen.ims.enums.ImCardType;
+import com.qianjh.ryzen.ims.enums.MessageCardType;
 import com.qianjh.ryzen.plugin.aliyun.oss.service.PluginAliyunOssService;
 import com.qianjh.ryzen.service.ImAccountService;
 import com.qianjh.ryzen.service.ImCardService;
@@ -47,7 +47,7 @@ public class ImCard_TenantAppController extends _TenantAppController {
                                            @RequestHeader(GatewayHeaderTenant.TENANT_ID) Long tenantId,
                                            @RequestHeader(GatewayHeaderTenant.ACCOUNT_ID) Long accountId,
                                            Long conversationId,
-                                           ImCardType type) {
+                                           MessageCardType type) {
         ImConversation imConversation = imConversationService.getById(oemId, tenantId, conversationId);
         if (imConversation == null) {
             return Resp.failure(McUtils.i18n(RespMc.ILLEGAL_ARGUMENT));
@@ -58,8 +58,8 @@ public class ImCard_TenantAppController extends _TenantAppController {
         }
 
         List<ImCard> entities = imCardService.list(new LambdaQueryWrapper<ImCard>()
-                .eq(ImCard::getImType, imAccount.getImType())
-                .eq(ImCard::getType, type)
+                        .eq(ImCard::getImType, imAccount.getImType())
+                        .eq(ImCard::getType, type)
                 // TODO orderBy
         );
 

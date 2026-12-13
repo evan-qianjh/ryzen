@@ -1,4 +1,4 @@
-package com.qianjh.ryzen.browser;
+package com.qianjh.ryzen.core;
 
 import org.springframework.stereotype.Component;
 

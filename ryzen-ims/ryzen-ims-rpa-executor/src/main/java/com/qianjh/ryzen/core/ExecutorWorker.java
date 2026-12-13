@@ -2,7 +2,6 @@ package com.qianjh.ryzen.core;
 
 import com.qianjh.ryzen.browser.BrowserSession;
 import com.qianjh.ryzen.browser.BrowserSessionFactory;
-import com.qianjh.ryzen.browser.FileDownloader;
 import com.qianjh.ryzen.config.ExecutorProperties;
 import com.qianjh.ryzen.ims.dto.Assignment;
 import com.qianjh.ryzen.ims.dto.ExecutorMessage;
@@ -523,6 +522,10 @@ public class ExecutorWorker {
                             filePath = fileDownloader.download(task.content());
                             receiptCode = session.sendImage(task.conversationCode(), filePath);
                         }
+                        // 卡片
+                        case CARD -> session.sendCard(task.conversationCode(), task.content());
+                        // 兜底
+                        default -> receiptCode = session.sendText(task.conversationCode(), task.content());
                     }
                 }
             }
