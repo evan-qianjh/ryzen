@@ -3,13 +3,11 @@ package com.qianjh.ryzen.controller.tenant.app;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.qianjh.ryzen.controller.tenant.app.dto.GetMessagesResp;
 import com.qianjh.ryzen.controller.tenant.app.dto.PostMessageReq;
-import com.qianjh.ryzen.entity.ImAccount;
-import com.qianjh.ryzen.entity.ImConversation;
-import com.qianjh.ryzen.entity.ImMessage;
-import com.qianjh.ryzen.entity.ServiceAccount;
+import com.qianjh.ryzen.entity.*;
 import com.qianjh.ryzen.framework.common.dto.CursorPage;
 import com.qianjh.ryzen.framework.common.header.GatewayHeaderTenant;
 import com.qianjh.ryzen.framework.common.util.DateTimeUtils;
+import com.qianjh.ryzen.framework.common.util.GsonUtils;
 import com.qianjh.ryzen.framework.common.util.IdUtils;
 import com.qianjh.ryzen.framework.http.controller.tenant._TenantAppController;
 import com.qianjh.ryzen.framework.http.model.Resp;
@@ -20,12 +18,14 @@ import com.qianjh.ryzen.ims.enums.ImAccountAssignStatus;
 import com.qianjh.ryzen.ims.enums.ImAccountExecutorStatus;
 import com.qianjh.ryzen.ims.enums.MessageContentType;
 import com.qianjh.ryzen.ims.enums.SchedulerTaskType;
+import com.qianjh.ryzen.plugin.aliyun.oss.service.PluginAliyunOssService;
 import com.qianjh.ryzen.service.*;
 import com.qianjh.ryzen.service.dto.AppToSchedulerTaskContent;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,11 +40,13 @@ import static com.qianjh.ryzen.framework.http.controller.tenant._TenantAppContro
 @RequiredArgsConstructor
 public class ImMessage_TenantAppController extends _TenantAppController {
 
+    private final ImCardService imCardService;
     private final ImMessageService messageService;
     private final ImAccountService imAccountService;
     private final SchedulerService schedulerService;
     private final ImConversationService conversationService;
     private final ServiceAccountService serviceAccountService;
+    private final PluginAliyunOssService pluginAliyunOssService;
 
     @Operation(summary = "分页查询对话(管理)")
     @GetMapping("/manage/messages")
@@ -126,15 +128,54 @@ public class ImMessage_TenantAppController extends _TenantAppController {
             return Resp.failure("请先启动执行器");
         }
 
+        // 转换内容
+        AppToSchedulerTaskContent content = convertContent(oemId, tenantId, body.contentType(), body.content());
+        if (content == null) {
+            return Resp.failure(McUtils.i18n(RespMc.ILLEGAL_ARGUMENT));
+        }
         // 创建任务
-        MessageContentType contentType = body.contentType();
-        AppToSchedulerTaskContent content = AppToSchedulerTaskContent.builder()
-                .content(body.content())
-                .contentType(contentType != null ? contentType : MessageContentType.TEXT)
-                .build();
         schedulerService.createTask(serviceAccount, imAccount, imConversation, SchedulerTaskType.SEND_MESSAGE, content);
 
         return Resp.success();
     }
 
+    /**
+     * 转换内容
+     * @param oemId OEM
+     * @param tenantId 租户
+     * @param contentType 内容类型
+     * @param content 内容
+     * @return 任务内容
+     */
+    private AppToSchedulerTaskContent convertContent(Long oemId, Long tenantId, MessageContentType contentType, String content) {
+        String contentText;
+        switch (contentType) {
+            case IMAGE, VIDEO, FILE -> contentText = pluginAliyunOssService.getObjectUrl(oemId, content);
+            case CARD -> {
+                ImCard imCard = imCardService.getById(oemId, tenantId, IdUtils.ofString(content));
+                if (imCard == null) {
+                    log.error("IM卡片不存在 ::: content={}", content);
+                    return null;
+                }
+                contentText = GsonUtils.toJson(
+                        AppToSchedulerTaskContent.CardContent.builder()
+                                .type(imCard.getType())
+                                .coverImage(pluginAliyunOssService.getObjectUrl(oemId, imCard.getCoverImage()))
+                                .title(imCard.getTitle())
+                                .subTitle(imCard.getSubTitle())
+                                .build()
+                );
+            }
+            // TEXT
+            default -> contentText = content;
+        }
+        if (StringUtils.isBlank(contentText)) {
+            log.error("转换内容失败 ::: contentType={}, content={}", contentType, content);
+            return null;
+        }
+        return AppToSchedulerTaskContent.builder()
+                .content(contentText)
+                .contentType(contentType)
+                .build();
+    }
 }
