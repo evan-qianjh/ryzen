@@ -404,12 +404,20 @@ public class PlaywrightBrowserSession implements BrowserSession {
                     content = parseEmotionContent(node.locator(".im-card_emotion-message-content"));
                 }
             }
-            // 卡片
+            // 卡片-商品
             if (contentType == null) {
                 Locator node = message.locator(".im-card_case-send-card");
                 if (node.count() > 0) {
                     contentType = MessageContentType.CARD;
-                    content = parseCardContent(node);
+                    content = parseGoodsCardContent(node);
+                }
+            }
+            // 卡片-优惠券
+            if (contentType == null) {
+                Locator node = message.locator(".im-card_service-retail-redenvelope");
+                if (node.count() > 0) {
+                    contentType = MessageContentType.CARD;
+                    content = parseCouponCardContent(node);
                 }
             }
 
@@ -455,12 +463,12 @@ public class PlaywrightBrowserSession implements BrowserSession {
     }
 
     /**
-     * 解析卡片
+     * 解析商品卡片
      *
      * @param locator 解析器
      * @return 内容
      */
-    private String parseCardContent(Locator locator) {
+    private String parseGoodsCardContent(Locator locator) {
         MessageCard<?> payload = null;
 
         // 商品卡
@@ -477,7 +485,7 @@ public class PlaywrightBrowserSession implements BrowserSession {
                     .type(MessageCardType.GOODS)
                     .coverImage(coverImage)
                     .title(title)
-                    .subTitle(null)
+                    .subTitle(salePrice)
                     .link(null)
                     .extra(
                             MessageCard.Goods.builder()
@@ -487,15 +495,46 @@ public class PlaywrightBrowserSession implements BrowserSession {
                     .build();
         }
 
-        // 其他
-
         // 没有解析出来
         if (payload == null) {
-            throw new RuntimeException("采集卡片内容异常");
+            throw new RuntimeException("采集商品卡片内容异常");
         }
 
         return GsonUtils.toJson(payload);
     }
+
+    /**
+     * 解析优惠券卡片
+     *
+     * @param locator 解析器
+     * @return 内容
+     */
+    private String parseCouponCardContent(Locator locator) {
+        MessageCard<?> payload = null;
+
+        // 商品卡
+        Locator item = locator.locator(".redpacket-coupon-card");
+        if (item.count() > 0) {
+            // title
+            String title = item.locator(".redpacket-coupon-title").textContent();
+            // subTitle
+            String subTitle = item.locator(".redpacket-coupon-amount").textContent();
+            //
+            payload = MessageCard.<MessageCard.Goods>builder()
+                    .type(MessageCardType.COUPON)
+                    .title(title)
+                    .subTitle(subTitle)
+                    .build();
+        }
+
+        // 没有解析出来
+        if (payload == null) {
+            throw new RuntimeException("采集优惠券卡片内容异常");
+        }
+
+        return GsonUtils.toJson(payload);
+    }
+
 
     private String parseEmotionContent(Locator locator) {
         Object evaluate = locator.evaluate("""

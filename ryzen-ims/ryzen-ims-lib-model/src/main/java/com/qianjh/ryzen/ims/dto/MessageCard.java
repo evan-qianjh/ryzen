@@ -6,9 +6,9 @@ import lombok.Builder;
 @Builder(toBuilder = true)
 public record MessageCard<T>(
         MessageCardType type,
-        String coverImage,
         String title,
         String subTitle,
+        String coverImage,
         String link,
         T extra
 ) {
