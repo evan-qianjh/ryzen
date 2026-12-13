@@ -42,11 +42,24 @@ public class ImMessage_TenantAppController extends _TenantAppController {
 
     private final ImMessageService messageService;
     private final ImAccountService imAccountService;
+    private final SchedulerService schedulerService;
     private final ImConversationService conversationService;
     private final ServiceAccountService serviceAccountService;
-    private final SchedulerService schedulerService;
 
-    @Operation(summary = "分页查询对话")
+    @Operation(summary = "分页查询对话(管理)")
+    @GetMapping("/manage/messages")
+    public Resp<CursorPage<GetMessagesResp>> managePage(@RequestHeader(GatewayHeaderTenant.OEM_ID) Long oemId,
+                                                        @RequestHeader(GatewayHeaderTenant.TENANT_ID) Long tenantId,
+                                                        @RequestHeader(GatewayHeaderTenant.ACCOUNT_ID) Long accountId,
+                                                        //
+                                                        @RequestParam(required = false) Long conversationId,
+                                                        @RequestParam(required = false) Long fromId,
+                                                        @RequestParam(required = false) Integer limit) {
+        // TODO
+        return Resp.successOf(null);
+    }
+
+    @Operation(summary = "分页查询对话(客服)")
     @GetMapping("/messages")
     public Resp<CursorPage<GetMessagesResp>> page(@RequestHeader(GatewayHeaderTenant.OEM_ID) Long oemId,
                                                   @RequestHeader(GatewayHeaderTenant.TENANT_ID) Long tenantId,
