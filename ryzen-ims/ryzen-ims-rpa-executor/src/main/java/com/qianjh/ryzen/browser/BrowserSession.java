@@ -34,48 +34,43 @@ public interface BrowserSession extends AutoCloseable {
 
     /**
      * 发送文本
-     * @param assignment 分配
      * @param conversationCode 对话
      * @param content        内容
      * @return 回执
      */
-    String sendText(Assignment assignment, String conversationCode, String content);
+    String sendText(String conversationCode, String content);
 
     /**
      * 发送图片
-     * @param assignment 分配
      * @param conversationCode 对话
      * @param file 文件
      * @return 回执
      */
-    String sendImage(Assignment assignment, String conversationCode, Path file);
+    String sendImage(String conversationCode, Path file);
 
     /**
      * 发送视频
-     * @param assignment 分配
      * @param conversationCode 对话
      * @param file 文件
      * @return 回执
      */
-    String sendVideo(Assignment assignment, String conversationCode, Path file);
+    String sendVideo(String conversationCode, Path file);
 
     /**
      * 发送文件
-     * @param assignment 分配
      * @param conversationCode 对话
      * @param file 文件
      * @return 回执
      */
-    String sendFile(Assignment assignment, String conversationCode, Path file);
+    String sendFile(String conversationCode, Path file);
 
     /**
      * 发送卡片
-     * @param assignment 分配
      * @param conversationCode 对话
      * @param content 内容
      * @return 回执
      */
-    String sendCard(Assignment assignment, String conversationCode, CardMessageTaskContent content);
+    String sendCard(String conversationCode, CardMessageTaskContent content);
 
     @Override
     void close();

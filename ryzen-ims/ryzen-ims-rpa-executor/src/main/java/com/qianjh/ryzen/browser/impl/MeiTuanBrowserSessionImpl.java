@@ -1,6 +1,7 @@
-package com.qianjh.ryzen.browser;
+package com.qianjh.ryzen.browser.impl;
 
 import com.microsoft.playwright.*;
+import com.qianjh.ryzen.browser.BrowserSession;
 import com.qianjh.ryzen.config.ExecutorProperties;
 import com.qianjh.ryzen.framework.common.util.GsonUtils;
 import com.qianjh.ryzen.ims.dto.Assignment;
@@ -32,7 +33,7 @@ import java.util.*;
  */
 @Slf4j
 @RequiredArgsConstructor
-public class PlaywrightBrowserSession implements BrowserSession {
+public class MeiTuanBrowserSessionImpl implements BrowserSession {
     private final Page page;
     private final Playwright playwright;
     private final Assignment assignment;
@@ -120,7 +121,7 @@ public class PlaywrightBrowserSession implements BrowserSession {
 
 
     @Override
-    public String sendText(Assignment assignment, String conversationCode, String content) {
+    public String sendText(String conversationCode, String content) {
         // 左侧会话面板
         Locator sessionsPanel = page.locator("#session-list-panel");
         sessionsPanel.waitFor();
@@ -172,7 +173,7 @@ public class PlaywrightBrowserSession implements BrowserSession {
     }
 
     @Override
-    public String sendImage(Assignment assignment, String conversationCode, Path file) {
+    public String sendImage(String conversationCode, Path file) {
         // 找到图片上传 input
         Locator fileInput = page.locator(
                 "input[type='file'][accept='image/*']"
@@ -201,17 +202,17 @@ public class PlaywrightBrowserSession implements BrowserSession {
     }
 
     @Override
-    public String sendVideo(Assignment assignment, String conversationCode, Path file) {
+    public String sendVideo(String conversationCode, Path file) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public String sendFile(Assignment assignment, String conversationCode, Path file) {
+    public String sendFile(String conversationCode, Path file) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public String sendCard(Assignment assignment, String conversationCode, CardMessageTaskContent content) {
+    public String sendCard(String conversationCode, CardMessageTaskContent content) {
         // panel
         Locator panel = page.locator("#reception-util-panel");
 

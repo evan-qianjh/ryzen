@@ -529,27 +529,27 @@ public class ExecutorWorker {
                     switch (task.contentType()) {
                         // 文本
                         case TEXT ->
-                                receiptCode = session.sendText(assignment, task.conversationCode(), task.content());
+                                receiptCode = session.sendText(task.conversationCode(), task.content());
                         // 图片
                         case IMAGE -> {
                             filePath = fileDownloader.download(task.content());
-                            receiptCode = session.sendImage(assignment, task.conversationCode(), filePath);
+                            receiptCode = session.sendImage(task.conversationCode(), filePath);
                         }
                         case VIDEO -> {
                             filePath = fileDownloader.download(task.content());
-                            receiptCode = session.sendVideo(assignment, task.conversationCode(), filePath);
+                            receiptCode = session.sendVideo(task.conversationCode(), filePath);
                         }
                         case FILE -> {
                             filePath = fileDownloader.download(task.content());
-                            receiptCode = session.sendFile(assignment, task.conversationCode(), filePath);
+                            receiptCode = session.sendFile(task.conversationCode(), filePath);
                         }
                         // 卡片
                         case CARD -> {
                             CardMessageTaskContent content = GsonUtils.GSON.fromJson(task.content(), CardMessageTaskContent.class);
-                            receiptCode = session.sendCard(assignment, task.conversationCode(), content);
+                            receiptCode = session.sendCard(task.conversationCode(), content);
                         }
                         // 兜底
-                        default -> receiptCode = session.sendText(assignment, task.conversationCode(), task.content());
+                        default -> receiptCode = session.sendText(task.conversationCode(), task.content());
                     }
                 }
             }

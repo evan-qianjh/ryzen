@@ -1,10 +1,12 @@
-package com.qianjh.ryzen.browser;
+package com.qianjh.ryzen.browser.impl;
 
 import com.microsoft.playwright.BrowserContext;
 import com.microsoft.playwright.BrowserType;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.LoadState;
+import com.qianjh.ryzen.browser.BrowserSession;
+import com.qianjh.ryzen.browser.BrowserSessionFactory;
 import com.qianjh.ryzen.config.ExecutorProperties;
 import com.qianjh.ryzen.ims.dto.Assignment;
 import com.qianjh.ryzen.ims.enums.ImType;
@@ -23,7 +25,7 @@ import java.util.List;
  */
 @Component
 @RequiredArgsConstructor
-public class PlaywrightBrowserSessionFactory implements BrowserSessionFactory {
+public class BrowserSessionFactoryImpl implements BrowserSessionFactory {
     private final ExecutorProperties properties;
 
     @Override
@@ -72,7 +74,12 @@ public class PlaywrightBrowserSessionFactory implements BrowserSessionFactory {
             // 导航至配置的页面
             page.navigate(imType.getPlatformUrl());
             page.waitForLoadState(LoadState.DOMCONTENTLOADED);
-            return new PlaywrightBrowserSession(page, playwright, assignment, context, properties);
+
+            // 美团
+            if (assignment.imType() == ImType.MEI_TUAN) {
+                return new MeiTuanBrowserSessionImpl(page, playwright, assignment, context, properties);
+            }
+            return null;
         } catch (Exception e) {
             if (context != null) {
                 context.close();
