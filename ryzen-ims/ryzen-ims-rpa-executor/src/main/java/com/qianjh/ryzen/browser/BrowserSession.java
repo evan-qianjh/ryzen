@@ -1,6 +1,7 @@
 package com.qianjh.ryzen.browser;
 
 
+import com.qianjh.ryzen.ims.dto.Assignment;
 import com.qianjh.ryzen.ims.dto.CardMessageTaskContent;
 import com.qianjh.ryzen.ims.dto.ExecutorMessage;
 
@@ -26,51 +27,55 @@ public interface BrowserSession extends AutoCloseable {
 
     /**
      * 采集消息
-     *
+     * @param assignment 分配
      * @return 消息集合
      */
-    List<ExecutorMessage> collectMessages();
+    List<ExecutorMessage> collectMessages(Assignment assignment);
 
     /**
      * 发送文本
-     *
+     * @param assignment 分配
      * @param conversationCode 对话
      * @param content        内容
      * @return 回执
      */
-    String sendText(String conversationCode, String content);
+    String sendText(Assignment assignment, String conversationCode, String content);
 
     /**
      * 发送图片
+     * @param assignment 分配
      * @param conversationCode 对话
      * @param file 文件
      * @return 回执
      */
-    String sendImage(String conversationCode, Path file);
+    String sendImage(Assignment assignment, String conversationCode, Path file);
 
     /**
      * 发送视频
+     * @param assignment 分配
      * @param conversationCode 对话
      * @param file 文件
      * @return 回执
      */
-    String sendVideo(String conversationCode, Path file);
+    String sendVideo(Assignment assignment, String conversationCode, Path file);
 
     /**
      * 发送文件
+     * @param assignment 分配
      * @param conversationCode 对话
      * @param file 文件
      * @return 回执
      */
-    String sendFile(String conversationCode, Path file);
+    String sendFile(Assignment assignment, String conversationCode, Path file);
 
     /**
      * 发送卡片
+     * @param assignment 分配
      * @param conversationCode 对话
      * @param content 内容
      * @return 回执
      */
-    String sendCard(String conversationCode, CardMessageTaskContent content);
+    String sendCard(Assignment assignment, String conversationCode, CardMessageTaskContent content);
 
     @Override
     void close();

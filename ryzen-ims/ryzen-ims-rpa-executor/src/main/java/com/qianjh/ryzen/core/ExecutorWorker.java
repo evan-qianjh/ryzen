@@ -253,7 +253,7 @@ public class ExecutorWorker {
                     // ------------------------------------------
                     QueuedTask queued = taskQueue.poll();
                     if (queued != null) {
-                        executeTask(session, queued.task());
+                        executeTask(assignment, session, queued.task());
                         continue;
                     }
 
@@ -265,7 +265,7 @@ public class ExecutorWorker {
                     // 超过了采集间隔
                     if (now.isAfter(lastCollectedAt.plusSeconds(properties.getCollectIntervalSeconds()))) {
                         // 采集
-                        executeCollect(session);
+                        executeCollect(assignment, session);
 
                         lastCollectedAt = Instant.now();
                     } else {
@@ -479,14 +479,15 @@ public class ExecutorWorker {
     /**
      * 执行采集
      *
+     * @param assignment 分配
      * @param session 会话
      */
-    private void executeCollect(BrowserSession session) {
+    private void executeCollect(Assignment assignment, BrowserSession session) {
         status = ExecutorStatus.BUSY;
         currentOperation = ExecutorOperationType.COLLECT;
         currentTaskId = null;
         try {
-            for (ExecutorMessage message : session.collectMessages()) {
+            for (ExecutorMessage message : session.collectMessages(assignment)) {
                 transport.reportMessage(message);
             }
         } catch (Exception e) {
@@ -501,10 +502,11 @@ public class ExecutorWorker {
     /**
      * 执行发消息
      *
+     * @param assignment 分派
      * @param session 会话
      * @param task    任务
      */
-    private void executeTask(BrowserSession session, SchedulerToExecutorTaskRequest.Body task) {
+    private void executeTask(Assignment assignment, BrowserSession session, SchedulerToExecutorTaskRequest.Body task) {
         status = ExecutorStatus.BUSY;
         currentOperation = ExecutorOperationType.SEND;
         currentTaskId = task.taskId();
@@ -526,27 +528,28 @@ public class ExecutorWorker {
                 case SEND_MESSAGE -> {
                     switch (task.contentType()) {
                         // 文本
-                        case TEXT -> receiptCode = session.sendText(task.conversationCode(), task.content());
+                        case TEXT ->
+                                receiptCode = session.sendText(assignment, task.conversationCode(), task.content());
                         // 图片
                         case IMAGE -> {
                             filePath = fileDownloader.download(task.content());
-                            receiptCode = session.sendImage(task.conversationCode(), filePath);
+                            receiptCode = session.sendImage(assignment, task.conversationCode(), filePath);
                         }
                         case VIDEO -> {
                             filePath = fileDownloader.download(task.content());
-                            receiptCode = session.sendVideo(task.conversationCode(), filePath);
+                            receiptCode = session.sendVideo(assignment, task.conversationCode(), filePath);
                         }
                         case FILE -> {
                             filePath = fileDownloader.download(task.content());
-                            receiptCode = session.sendFile(task.conversationCode(), filePath);
+                            receiptCode = session.sendFile(assignment, task.conversationCode(), filePath);
                         }
                         // 卡片
                         case CARD -> {
                             CardMessageTaskContent content = GsonUtils.GSON.fromJson(task.content(), CardMessageTaskContent.class);
-                            receiptCode = session.sendCard(task.conversationCode(), content);
+                            receiptCode = session.sendCard(assignment, task.conversationCode(), content);
                         }
                         // 兜底
-                        default -> receiptCode = session.sendText(task.conversationCode(), task.content());
+                        default -> receiptCode = session.sendText(assignment, task.conversationCode(), task.content());
                     }
                 }
             }

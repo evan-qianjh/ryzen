@@ -52,7 +52,7 @@ public class PlaywrightBrowserSession implements BrowserSession {
     }
 
     @Override
-    public List<ExecutorMessage> collectMessages() {
+    public List<ExecutorMessage> collectMessages(Assignment assignment) {
         // 采集的消息
         List<ExecutorMessage> result = new ArrayList<>();
 
@@ -120,7 +120,7 @@ public class PlaywrightBrowserSession implements BrowserSession {
 
 
     @Override
-    public String sendText(String conversationCode, String content) {
+    public String sendText(Assignment assignment, String conversationCode, String content) {
         // 左侧会话面板
         Locator sessionsPanel = page.locator("#session-list-panel");
         sessionsPanel.waitFor();
@@ -172,7 +172,7 @@ public class PlaywrightBrowserSession implements BrowserSession {
     }
 
     @Override
-    public String sendImage(String conversationCode, Path file) {
+    public String sendImage(Assignment assignment, String conversationCode, Path file) {
         // 找到图片上传 input
         Locator fileInput = page.locator(
                 "input[type='file'][accept='image/*']"
@@ -201,17 +201,17 @@ public class PlaywrightBrowserSession implements BrowserSession {
     }
 
     @Override
-    public String sendVideo(String conversationCode, Path file) {
+    public String sendVideo(Assignment assignment, String conversationCode, Path file) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public String sendFile(String conversationCode, Path file) {
+    public String sendFile(Assignment assignment, String conversationCode, Path file) {
         throw new UnsupportedOperationException();
     }
 
     @Override
-    public String sendCard(String conversationCode, CardMessageTaskContent content) {
+    public String sendCard(Assignment assignment, String conversationCode, CardMessageTaskContent content) {
         // panel
         Locator panel = page.locator("#reception-util-panel");
 
