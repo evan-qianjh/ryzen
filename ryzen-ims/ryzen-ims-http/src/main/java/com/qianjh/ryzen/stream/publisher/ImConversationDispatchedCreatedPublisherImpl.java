@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-public class ImConversationDispatchedCreatedEvent_PublisherImpl implements ImConversationDispatchedCreated.Publisher {
+public class ImConversationDispatchedCreatedPublisherImpl implements ImConversationDispatchedCreated.Publisher {
     private final ImConversationStreamProducer producer;
 
     @Override

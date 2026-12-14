@@ -14,7 +14,6 @@ public record GetMessagesResp(
         Long sentTime,
         String content,
         MessageContentType contentType,
-        Boolean read,
         Long readTime
 ) {
 }

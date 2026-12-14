@@ -80,7 +80,7 @@ public class ImMessage_TenantAppController extends _TenantAppController {
                 .eq(ImMessage::getConversationId, conversationId)
                 //
                 .lt(fromId != null, ImMessage::getMessageSeq, fromId)
-                .eq(read != null, ImMessage::getRead, read)
+                .isNotNull(read != null, ImMessage::getReadTime)
                 .orderByDesc(ImMessage::getMessageSeq)
                 .last("limit " + pageSize)
         );
@@ -95,7 +95,6 @@ public class ImMessage_TenantAppController extends _TenantAppController {
                         .sentTime(DateTimeUtils.getTime(e.getSentTime()))
                         .content(e.getContent())
                         .contentType(e.getContentType())
-                        .read(e.getRead())
                         .readTime(DateTimeUtils.getTime(e.getReadTime()))
                         .build()
                 ).toList();

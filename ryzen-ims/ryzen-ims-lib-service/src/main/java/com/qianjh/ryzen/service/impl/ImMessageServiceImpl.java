@@ -8,6 +8,7 @@ import com.qianjh.ryzen.framework.common.util.IdUtils;
 import com.qianjh.ryzen.ims.enums.MessageDirection;
 import com.qianjh.ryzen.ims.stream.im_message.im_message.ImMessageCreated;
 import com.qianjh.ryzen.ims.stream.im_message.im_message.ImMessageFillReceipt;
+import com.qianjh.ryzen.ims.stream.im_message.im_message.ImMessageRead;
 import com.qianjh.ryzen.ims.stream.scheduler_to_app.report.SchedulerToAppReportMessage;
 import com.qianjh.ryzen.mapper.ImMessageMapper;
 import com.qianjh.ryzen.service.ImMessageService;
@@ -21,7 +22,8 @@ import java.time.LocalDateTime;
 @RequiredArgsConstructor
 public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage> implements ImMessageService {
 
-    private final ImMessageCreated.Publisher imMessageCreatedEventPublisher;
+    private final ImMessageRead.Publisher imMessageReadPublisher;
+    private final ImMessageCreated.Publisher imMessageCreatedPublisher;
     private final ImMessageFillReceipt.Publisher imMessageFillReceiptPublisher;
 
     @Override
@@ -63,12 +65,11 @@ public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage
                 .content(message.content())
                 .contentType(message.contentType())
                 .fromReceipt(false)
-                .read(direction == MessageDirection.INBOUND ? false : null)
                 .createdTime(LocalDateTime.now())
                 .build();
         save(entity);
 
-        imMessageCreatedEventPublisher.publish(ImMessageCreated.Body.builder()
+        imMessageCreatedPublisher.publish(ImMessageCreated.Body.builder()
                 .id(entity.getId())
                 .oemId(entity.getOemId())
                 .tenantId(entity.getTenantId())
@@ -106,12 +107,11 @@ public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage
                 .content(task.getContent())
                 .contentType(task.getContentType())
                 .fromReceipt(true)
-                .read(null)
                 .createdTime(LocalDateTime.now())
                 .build();
         save(entity);
 
-        imMessageCreatedEventPublisher.publish(ImMessageCreated.Body.builder()
+        imMessageCreatedPublisher.publish(ImMessageCreated.Body.builder()
                 .id(entity.getId())
                 .oemId(entity.getOemId())
                 .tenantId(entity.getTenantId())
@@ -154,14 +154,24 @@ public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage
     @Transactional(rollbackFor = Exception.class)
     @Override
     public boolean read(ImMessage entity, ServiceAccount serviceAccount) {
-        return lambdaUpdate()
-                .set(ImMessage::getRead, true)
-                .set(ImMessage::getReadTime, LocalDateTime.now())
+        LocalDateTime now = LocalDateTime.now();
+        boolean success = lambdaUpdate()
+                .set(ImMessage::getReadTime, now)
                 //
                 .eq(ImMessage::getId, entity.getId())
                 .eq(ImMessage::getOemId, entity.getOemId())
                 .eq(ImMessage::getTenantId, entity.getTenantId())
                 .isNull(ImMessage::getReadTime)
                 .update();
+        if (success) {
+            // 发布事件
+            imMessageReadPublisher.publish(ImMessageRead.Body.builder()
+                    .id(entity.getId())
+                    .oemId(entity.getOemId())
+                    .tenantId(entity.getTenantId())
+                    .time(DateTimeUtils.getTime(now))
+                    .build());
+        }
+        return success;
     }
 }

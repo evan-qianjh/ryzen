@@ -44,7 +44,6 @@ public class ImMessage {
     private MessageContentType contentType;
 
     private boolean fromReceipt;
-    private Boolean read;
     private LocalDateTime readTime;
 
     private LocalDateTime createdTime;

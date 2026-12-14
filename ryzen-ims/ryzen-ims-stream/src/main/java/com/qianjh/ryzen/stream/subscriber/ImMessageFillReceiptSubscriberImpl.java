@@ -85,7 +85,6 @@ public class ImMessageFillReceiptSubscriberImpl implements ImMessageFillReceipt.
                 .content(imMessage.getContent())
                 .contentType(contentType == null ? null : contentType.name())
                 .sentTime(DateTimeUtils.getTime(imMessage.getSentTime()))
-                .read(imMessage.getRead())
                 .readTime(DateTimeUtils.getTime(imMessage.getReadTime()))
                 .conversation(conversation)
                 .version(2L)
