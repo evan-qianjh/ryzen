@@ -1,10 +1,10 @@
 package com.qianjh.ryzen.framework.websocket.netty.handler;
 
 import com.qianjh.ryzen.framework.common.exception.BusinessException;
+import com.qianjh.ryzen.framework.common.util.IdUtils;
 import com.qianjh.ryzen.framework.websocket.login.TokenParsed;
 import com.qianjh.ryzen.framework.websocket.login.TokenParser;
 import com.qianjh.ryzen.framework.websocket.login.TokenParserHolder;
-import com.qianjh.ryzen.framework.common.util.IdUtils;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.channel.ChannelInboundHandlerAdapter;
@@ -27,13 +27,13 @@ import java.util.Objects;
 public class HeaderHandler extends ChannelInboundHandlerAdapter {
 
     public static final String GATEWAY = "gateway";
-    public static final String TENANT_ID = "ga-tenant-id";
+    public static final String OEM_ID = "ga-oem-id";
     public static final String ACCOUNT_ID = "ga-account-id";
     public static final String CLIENT_IP = "ga-client-ip";
     public static final String UPSTREAM_IP = "ga-upstream-ip";
     public static final String TOKEN = "token";
 
-    private static final Long TENANT_COMPATIBLE_ID = 1L;
+    private static final Long OEM_COMPATIBLE_ID = 1L;
 
     /**
      * 精准IP头
@@ -79,23 +79,23 @@ public class HeaderHandler extends ChannelInboundHandlerAdapter {
 
             // 租户
             String gateway = headers.get(GATEWAY);
-            String tenantId = headers.get(TENANT_ID);
+            String oemId = headers.get(OEM_ID);
 
             // 如果非来自网关（只有平台自己出于性能考虑）
             if (StringUtils.isBlank(gateway)) {
-                tenantId = String.valueOf(TENANT_COMPATIBLE_ID);
-                log.debug("获取租户失败, 非来自网关请求, 默认{}={}", TENANT_ID, tenantId);
+                oemId = String.valueOf(OEM_COMPATIBLE_ID);
+                log.debug("获取租户失败, 非来自网关请求, 默认{}={}", OEM_ID, oemId);
             } else {
-                if (StringUtils.isBlank(tenantId)) {
+                if (StringUtils.isBlank(oemId)) {
                     log.error("获取租户失败, {}={}, headers={}", GATEWAY, gateway, headers);
                     throw new RuntimeException("parse domain error");
                 } else {
-                    log.debug("获取租户成功, {}={}, {}={}", GATEWAY, gateway, TENANT_ID, tenantId);
+                    log.debug("获取租户成功, {}={}, {}={}", GATEWAY, gateway, OEM_ID, oemId);
                 }
             }
 
             // header获取到网关给的租户ID放到attr中
-            ctx.channel().attr(AttributeKey.valueOf(TENANT_ID)).set(tenantId);
+            ctx.channel().attr(AttributeKey.valueOf(OEM_ID)).set(oemId);
 
 
             // 获取token
@@ -166,11 +166,11 @@ public class HeaderHandler extends ChannelInboundHandlerAdapter {
      * @param channel 渠道
      * @return 租户ID
      */
-    public static Long getTenantId(Channel channel) {
-        Object tenantIdObj = channel.attr(AttributeKey.valueOf(TENANT_ID)).get();
-        if (Objects.isNull(tenantIdObj)) {
+    public static Long getOemId(Channel channel) {
+        Object oemIdObj = channel.attr(AttributeKey.valueOf(OEM_ID)).get();
+        if (Objects.isNull(oemIdObj)) {
             return null;
         }
-        return Long.parseLong(tenantIdObj.toString());
+        return Long.parseLong(oemIdObj.toString());
     }
 }

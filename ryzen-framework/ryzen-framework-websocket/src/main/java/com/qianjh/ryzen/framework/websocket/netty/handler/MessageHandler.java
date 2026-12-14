@@ -78,9 +78,9 @@ public class MessageHandler extends SimpleChannelInboundHandler<WebSocketFrame> 
 //        ClientManager.close(ctx.channel());
 //
 //        // 往上层抛
-////        super.exceptionCaught(ctx, cause);
-//    }
 
+    ////        super.exceptionCaught(ctx, cause);
+//    }
     @Override
     protected void channelRead0(ChannelHandlerContext ctx, WebSocketFrame frame) throws Exception {
         // ping
@@ -123,13 +123,13 @@ public class MessageHandler extends SimpleChannelInboundHandler<WebSocketFrame> 
     }
 
     /**
-     * 获取租户ID
+     * 获取OEM
      *
      * @param ctx 上下文
-     * @return 租户ID
+     * @return OEM
      */
-    public static Long getTenantId(ChannelHandlerContext ctx) {
-        Attribute<Object> attr = ctx.channel().attr(AttributeKey.valueOf(HeaderHandler.TENANT_ID));
+    public static Long getOemId(ChannelHandlerContext ctx) {
+        Attribute<Object> attr = ctx.channel().attr(AttributeKey.valueOf(HeaderHandler.OEM_ID));
         Object obj = attr.get();
         if (Objects.isNull(obj)) {
             return null;
@@ -151,7 +151,7 @@ public class MessageHandler extends SimpleChannelInboundHandler<WebSocketFrame> 
      */
     private void handleMessage(ChannelHandlerContext ctx, ChannelId clientId, String message) throws Exception {
         //
-        Long tenantId = getTenantId(ctx);
+        Long tenantId = getOemId(ctx);
 
         // ping
         if (PING.equalsIgnoreCase(message)) {

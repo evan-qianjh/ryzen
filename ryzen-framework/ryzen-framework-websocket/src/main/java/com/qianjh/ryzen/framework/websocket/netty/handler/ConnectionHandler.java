@@ -26,10 +26,10 @@ public class ConnectionHandler extends ChannelInboundHandlerAdapter {
         if (evt instanceof WebSocketServerProtocolHandler.HandshakeComplete) {
             ClientManager.add(ctx.channel());
 
-            WEBSOCKET_CONNECT_LOGGER.debug("[+][{}]->[{}], tenant={}, ip={}",
+            WEBSOCKET_CONNECT_LOGGER.debug("[+][{}]->[{}], oem={}, ip={}",
                     ctx.channel().id().asShortText(),
                     ClientManager.getOnline(),
-                    MessageHandler.getTenantId(ctx),
+                    MessageHandler.getOemId(ctx),
                     MessageHandler.getClientIp(ctx)
             );
             return;
@@ -40,7 +40,12 @@ public class ConnectionHandler extends ChannelInboundHandlerAdapter {
             IdleState state = event.state();
 
             if (state == IdleState.ALL_IDLE || state == IdleState.READER_IDLE) {
-                log.info("clientId Idle ::: state={}, clientId={}", state, ctx.channel().id().asShortText());
+                WEBSOCKET_CONNECT_LOGGER.debug("[IDLE][{}], oem={}, ip={}, state={}",
+                        ctx.channel().id().asShortText(),
+                        MessageHandler.getOemId(ctx),
+                        MessageHandler.getClientIp(ctx),
+                        state
+                );
                 ClientManager.close(ctx.channel());
             }
             return;
@@ -51,10 +56,10 @@ public class ConnectionHandler extends ChannelInboundHandlerAdapter {
 
     @Override
     public void channelInactive(ChannelHandlerContext ctx) throws Exception {
-        WEBSOCKET_CONNECT_LOGGER.debug("[-][{}]->[{}], tenant={}, ip={}",
+        WEBSOCKET_CONNECT_LOGGER.debug("[-][{}]->[{}], oem={}, ip={}",
                 ctx.channel().id().asShortText(),
                 ClientManager.getOnline(),
-                MessageHandler.getTenantId(ctx),
+                MessageHandler.getOemId(ctx),
                 MessageHandler.getClientIp(ctx)
         );
 
@@ -65,9 +70,9 @@ public class ConnectionHandler extends ChannelInboundHandlerAdapter {
 
     @Override
     public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) {
-        WEBSOCKET_ERROR_LOGGER.error("[error] [{}], tenant={}, ip={}",
+        WEBSOCKET_ERROR_LOGGER.error("[error] [{}], oem={}, ip={}",
                 ctx.channel().id().asShortText(),
-                MessageHandler.getTenantId(ctx),
+                MessageHandler.getOemId(ctx),
                 MessageHandler.getClientIp(ctx),
                 cause
         );
