@@ -108,6 +108,7 @@ public class ImsMessagePusherImpl implements ImsMessagePusher {
         return ReadData.builder()
                 .id(IdUtils.toString(message.id()))
                 .seq(IdUtils.toString(message.seq()))
+                .conversationId(IdUtils.toString(message.conversationId()))
                 .readTime(message.readTime())
                 .build();
     }

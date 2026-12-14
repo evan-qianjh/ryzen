@@ -15,7 +15,6 @@ public record InsertData(
         String content,
         String contentType,
         Long sentTime,
-        Boolean read,
         Long readTime,
         Long version,
         Boolean preview,

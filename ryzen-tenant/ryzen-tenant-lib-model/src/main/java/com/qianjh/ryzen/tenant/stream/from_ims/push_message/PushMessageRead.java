@@ -25,6 +25,7 @@ public interface PushMessageRead<T> extends PushMessage<T> {
             Long readTime,
 
             //
+            Long conversationId,
             Long serviceAccountId
     ) {
 

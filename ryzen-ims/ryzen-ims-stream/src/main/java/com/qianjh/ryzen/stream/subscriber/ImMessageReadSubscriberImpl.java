@@ -48,6 +48,7 @@ public class ImMessageReadSubscriberImpl implements ImMessageRead.Subscriber {
                 .id(imMessage.getId())
                 .seq(imMessage.getMessageSeq())
                 .readTime(DateTimeUtils.getTime(imMessage.getReadTime()))
+                .conversationId(imConversation.getId())
                 .serviceAccountId(imConversation.getServiceAccountId())
                 .build();
         pushMessageReadPublisher.publish(message);

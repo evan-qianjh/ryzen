@@ -7,6 +7,7 @@ import lombok.Builder;
 public record ReadData(
         String id,
         String seq,
-        Long readTime
+        Long readTime,
+        String conversationId
 ) {
 }
