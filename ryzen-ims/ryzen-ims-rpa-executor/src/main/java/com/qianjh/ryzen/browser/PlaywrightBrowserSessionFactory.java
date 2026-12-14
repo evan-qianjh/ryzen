@@ -6,8 +6,8 @@ import com.microsoft.playwright.Page;
 import com.microsoft.playwright.Playwright;
 import com.microsoft.playwright.options.LoadState;
 import com.qianjh.ryzen.config.ExecutorProperties;
-import com.qianjh.ryzen.ims.enums.ImType;
 import com.qianjh.ryzen.ims.dto.Assignment;
+import com.qianjh.ryzen.ims.enums.ImType;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.util.StringUtils;
@@ -72,7 +72,7 @@ public class PlaywrightBrowserSessionFactory implements BrowserSessionFactory {
             // 导航至配置的页面
             page.navigate(imType.getPlatformUrl());
             page.waitForLoadState(LoadState.DOMCONTENTLOADED);
-            return new PlaywrightBrowserSession(playwright, context, page, properties, assignment);
+            return new PlaywrightBrowserSession(page, playwright, assignment, context, properties);
         } catch (Exception e) {
             if (context != null) {
                 context.close();
