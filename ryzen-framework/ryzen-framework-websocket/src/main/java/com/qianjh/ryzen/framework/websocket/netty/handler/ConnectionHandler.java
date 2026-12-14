@@ -40,7 +40,7 @@ public class ConnectionHandler extends ChannelInboundHandlerAdapter {
             IdleState state = event.state();
 
             if (state == IdleState.ALL_IDLE || state == IdleState.READER_IDLE) {
-                log.debug("clientId {} ::: {}", state, ctx.channel().id().asShortText());
+                log.info("clientId Idle ::: state={}, clientId={}", state, ctx.channel().id().asShortText());
                 ClientManager.close(ctx.channel());
             }
             return;
