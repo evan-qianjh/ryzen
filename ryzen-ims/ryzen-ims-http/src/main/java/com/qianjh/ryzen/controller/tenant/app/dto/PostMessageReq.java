@@ -10,6 +10,7 @@ public record PostMessageReq(
         @NotNull
         String content,
 
+        @NotNull
         MessageContentType contentType
 ) {
 }

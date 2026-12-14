@@ -1,6 +1,6 @@
 logging:
   level:
-    com.qianjh.ryzen: info
+    com.qianjh.ryzen: debug
 
 spring:
   kafka:
@@ -14,6 +14,6 @@ spring:
         username="ims_executor"
         password="executor@r0n3V#hLNEOPXI!qDxVMNDo";
       ssl.truststore.type: PKCS12
-      ssl.truststore.location: /home/qianjh/Downloads/kafka.jietaitai-test.com.truststore.p12
+      ssl.truststore.location: C:\Users\QianJH\Documents\kafka.jietaitai-test.com.truststore.p12
       ssl.truststore.password: qianjh@qq.com
       ssl.endpoint.identification.algorithm: https

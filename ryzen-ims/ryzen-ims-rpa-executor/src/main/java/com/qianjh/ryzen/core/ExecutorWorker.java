@@ -3,7 +3,9 @@ package com.qianjh.ryzen.core;
 import com.qianjh.ryzen.browser.BrowserSession;
 import com.qianjh.ryzen.browser.BrowserSessionFactory;
 import com.qianjh.ryzen.config.ExecutorProperties;
+import com.qianjh.ryzen.framework.common.util.GsonUtils;
 import com.qianjh.ryzen.ims.dto.Assignment;
+import com.qianjh.ryzen.ims.dto.CardMessageTaskContent;
 import com.qianjh.ryzen.ims.dto.ExecutorMessage;
 import com.qianjh.ryzen.ims.dto.ExecutorSnapshot;
 import com.qianjh.ryzen.ims.enums.ExecutorOperationType;
@@ -119,18 +121,26 @@ public class ExecutorWorker {
         }
 
         Assignment current = assignment;
-        if (current == null || session == null || status != ExecutorStatus.READY) {
-            log.warn("忽略任务-未分配、未初始化浏览器、非就绪状态 ::: task={}", task);
+        if (current == null) {
+            log.debug("忽略任务-未分配 ::: task={}", task);
             return;
         }
-
-        // 忽略其他执行器任务
-        if (!properties.getCode().equals(task.executorCode()) || !current.id().equals(task.assignmentId())
-        ) {
+        if (session == null) {
+            log.debug("忽略任务-未初始化浏览器 ::: task={}", task);
+            return;
+        }
+        if (status != ExecutorStatus.READY) {
+            log.debug("忽略任务-非就绪状态 ::: task={}", task);
+            return;
+        }
+        if (!properties.getCode().equals(task.executorCode())) {
             log.debug("忽略任务-非当前执行器 ::: task={}", task);
             return;
         }
-        // 忽略重复
+        if (!current.id().equals(task.assignmentId())) {
+            log.debug("忽略任务-非当前执行器分配 ::: task={}", task);
+            return;
+        }
         if (!knownTaskIds.add(task.taskId())) {
             log.warn("忽略任务-重复 ::: task={}", task);
             return;
@@ -522,8 +532,19 @@ public class ExecutorWorker {
                             filePath = fileDownloader.download(task.content());
                             receiptCode = session.sendImage(task.conversationCode(), filePath);
                         }
+                        case VIDEO -> {
+                            filePath = fileDownloader.download(task.content());
+                            receiptCode = session.sendVideo(task.conversationCode(), filePath);
+                        }
+                        case FILE -> {
+                            filePath = fileDownloader.download(task.content());
+                            receiptCode = session.sendFile(task.conversationCode(), filePath);
+                        }
                         // 卡片
-                        case CARD -> session.sendCard(task.conversationCode(), task.content());
+                        case CARD -> {
+                            CardMessageTaskContent content = GsonUtils.GSON.fromJson(task.content(), CardMessageTaskContent.class);
+                            receiptCode = session.sendCard(task.conversationCode(), content);
+                        }
                         // 兜底
                         default -> receiptCode = session.sendText(task.conversationCode(), task.content());
                     }

@@ -33,11 +33,11 @@ import java.util.*;
 @Slf4j
 @RequiredArgsConstructor
 public class PlaywrightBrowserSession implements BrowserSession {
-    private final Playwright playwright;
-    private final BrowserContext context;
     private final Page page;
-    private final ExecutorProperties properties;
+    private final Playwright playwright;
     private final Assignment assignment;
+    private final BrowserContext context;
+    private final ExecutorProperties properties;
 
     // 对话最后一条消息ID
     private final Map<String, Long> CHAT_LAST_MSG = new HashMap<>();
@@ -201,13 +201,21 @@ public class PlaywrightBrowserSession implements BrowserSession {
     }
 
     @Override
-    public String sendCard(String conversationCode, String content) {
-        CardMessageTaskContent payload = GsonUtils.GSON.fromJson(content, CardMessageTaskContent.class);
+    public String sendVideo(String conversationCode, Path file) {
+        throw new UnsupportedOperationException();
+    }
 
+    @Override
+    public String sendFile(String conversationCode, Path file) {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override
+    public String sendCard(String conversationCode, CardMessageTaskContent content) {
         // panel
         Locator panel = page.locator("#reception-util-panel");
 
-        switch (payload.type()) {
+        switch (content.type()) {
             case GOODS -> {
                 // tab
                 Locator tab = panel.locator("div[class*='style-module_tabItem_']:has-text('商品')");
@@ -221,10 +229,10 @@ public class PlaywrightBrowserSession implements BrowserSession {
 
                 // good
                 Locator good;
-                if (StringUtils.hasText(payload.subTitle())) {
-                    good = goods.locator("div:has-text('" + payload.title() + "'):has-text('" + payload.subTitle() + "')").first();
+                if (StringUtils.hasText(content.subTitle())) {
+                    good = goods.locator("div:has-text('" + content.title() + "'):has-text('" + content.subTitle() + "')").first();
                 } else {
-                    good = goods.locator("div:has-text('" + payload.title() + "')").first();
+                    good = goods.locator("div:has-text('" + content.title() + "')").first();
                 }
 
                 // click
@@ -243,10 +251,10 @@ public class PlaywrightBrowserSession implements BrowserSession {
 
                 // coupon
                 Locator coupon;
-                if (StringUtils.hasText(payload.subTitle())) {
-                    coupon = coupons.locator("div:has-text('" + payload.title() + "'):has-text('" + payload.subTitle() + "')").first();
+                if (StringUtils.hasText(content.subTitle())) {
+                    coupon = coupons.locator("div:has-text('" + content.title() + "'):has-text('" + content.subTitle() + "')").first();
                 } else {
-                    coupon = coupons.locator("div:has-text('" + payload.title() + "')").first();
+                    coupon = coupons.locator("div:has-text('" + content.title() + "')").first();
                 }
 
                 // click
@@ -258,7 +266,7 @@ public class PlaywrightBrowserSession implements BrowserSession {
         page.waitForTimeout(1000);
 
         // 获取回执(发出消息的消息ID)
-        return getReceiptMessageId(conversationCode, content);
+        return getReceiptMessageId(conversationCode, GsonUtils.toJson(content));
     }
 
     @Override

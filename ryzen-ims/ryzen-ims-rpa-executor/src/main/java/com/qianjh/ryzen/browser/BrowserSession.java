@@ -1,6 +1,7 @@
 package com.qianjh.ryzen.browser;
 
 
+import com.qianjh.ryzen.ims.dto.CardMessageTaskContent;
 import com.qianjh.ryzen.ims.dto.ExecutorMessage;
 
 import java.nio.file.Path;
@@ -48,12 +49,28 @@ public interface BrowserSession extends AutoCloseable {
     String sendImage(String conversationCode, Path file);
 
     /**
+     * 发送视频
+     * @param conversationCode 对话
+     * @param file 文件
+     * @return 回执
+     */
+    String sendVideo(String conversationCode, Path file);
+
+    /**
+     * 发送文件
+     * @param conversationCode 对话
+     * @param file 文件
+     * @return 回执
+     */
+    String sendFile(String conversationCode, Path file);
+
+    /**
      * 发送卡片
      * @param conversationCode 对话
      * @param content 内容
      * @return 回执
      */
-    String sendCard(String conversationCode, String content);
+    String sendCard(String conversationCode, CardMessageTaskContent content);
 
     @Override
     void close();
