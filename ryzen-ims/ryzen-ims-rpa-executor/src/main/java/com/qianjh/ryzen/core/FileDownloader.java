@@ -38,7 +38,7 @@ public class FileDownloader {
         URI uri = URI.create(fileUrl);
 
         if (!"https".equalsIgnoreCase(uri.getScheme())) {
-            throw new IllegalArgumentException("图片 URL 必须使用 HTTPS");
+            throw new IllegalArgumentException("文件 URL 必须使用 HTTPS");
         }
 
         HttpRequest request = HttpRequest.newBuilder(uri)
@@ -63,7 +63,7 @@ public class FileDownloader {
 
             String suffix = resolveSuffix(contentType);
 
-            Path file = Files.createTempFile("ryzen-ims-", suffix);
+            Path file = Files.createTempFile("ryzen-ims-rpa-executor-", suffix);
 
             try (OutputStream output = Files.newOutputStream(file)) {
                 byte[] buffer = new byte[8192];
@@ -95,13 +95,28 @@ public class FileDownloader {
      * @return 后缀
      */
     private String resolveSuffix(String contentType) {
-        return switch (contentType.toLowerCase(Locale.ROOT)
-                .split(";")[0].trim()) {
+        return switch (contentType.toLowerCase(Locale.ROOT).split(";")[0].trim()) {
+            // 图片
             case "image/jpeg" -> ".jpg";
             case "image/png" -> ".png";
             case "image/gif" -> ".gif";
             case "image/webp" -> ".webp";
+
+            // 视频
+            case "video/mp4" -> ".mp4";
+            case "video/mpeg" -> ".mpeg";
+            case "video/quicktime" -> ".mov";
+            case "video/webm" -> ".webm";
+            case "video/x-msvideo" -> ".avi";
+            case "video/x-matroska" -> ".mkv";
+            case "video/3gpp" -> ".3gp";
+            case "video/x-flv" -> ".flv";
+            case "video/ogg" -> ".ogv";
+
+            // 文档
             case "application/pdf" -> ".pdf";
+
+            // 未知
             default -> throw new IllegalArgumentException(
                     "不支持的文件类型：" + contentType
             );

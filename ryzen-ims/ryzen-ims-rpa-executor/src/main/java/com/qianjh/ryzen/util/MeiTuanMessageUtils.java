@@ -6,7 +6,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.temporal.TemporalAdjusters;
 import java.util.Locale;
 
-public class MessageUtils {
+public class MeiTuanMessageUtils {
 
     private static final ZoneId ZONE_ID = ZoneId.systemDefault();
 

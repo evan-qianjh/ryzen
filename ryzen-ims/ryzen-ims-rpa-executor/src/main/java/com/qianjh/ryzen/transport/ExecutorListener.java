@@ -45,7 +45,7 @@ public class ExecutorListener {
 
         //
         if (StringUtils.isBlank(domain) || StringUtils.isBlank(type)) {
-            log.error("受到异常消息 ::: {}", message);
+            log.error("收到异常消息 ::: {}", message);
             return;
         }
 

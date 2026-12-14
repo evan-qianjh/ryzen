@@ -11,7 +11,7 @@ import com.qianjh.ryzen.ims.enums.ImType;
 import com.qianjh.ryzen.ims.enums.MessageCardType;
 import com.qianjh.ryzen.ims.enums.MessageContentType;
 import com.qianjh.ryzen.ims.enums.MessageDirection;
-import com.qianjh.ryzen.util.MessageUtils;
+import com.qianjh.ryzen.util.MeiTuanMessageUtils;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.event.Level;
@@ -382,7 +382,7 @@ public class PlaywrightBrowserSession implements BrowserSession {
             // 发送时间
             Locator timeNode = message.locator(".message-formattime");
             String time = timeNode.textContent();
-            Long sentTime = MessageUtils.toTimestamp(time);
+            Long sentTime = MeiTuanMessageUtils.toTimestamp(time);
 
 
             String content = null;
