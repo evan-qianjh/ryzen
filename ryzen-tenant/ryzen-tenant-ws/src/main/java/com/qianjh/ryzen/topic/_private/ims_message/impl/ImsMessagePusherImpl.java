@@ -63,6 +63,8 @@ public class ImsMessagePusherImpl implements ImsMessagePusher {
                 .content(message.content())
                 .contentType(message.contentType())
                 .sentTime(message.sentTime())
+                .read(message.read())
+                .readTime(message.readTime())
                 .version(message.version())
                 .preview(message.preview())
                 .conversation(

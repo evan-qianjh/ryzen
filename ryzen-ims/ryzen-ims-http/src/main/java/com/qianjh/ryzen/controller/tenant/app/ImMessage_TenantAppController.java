@@ -42,8 +42,8 @@ import static com.qianjh.ryzen.framework.http.controller.tenant._TenantAppContro
 public class ImMessage_TenantAppController extends _TenantAppController {
 
     private final ImCardService imCardService;
-    private final ImMessageService messageService;
     private final ImAccountService imAccountService;
+    private final ImMessageService imMessageService;
     private final SchedulerService schedulerService;
     private final ImConversationService conversationService;
     private final ServiceAccountService serviceAccountService;
@@ -56,6 +56,7 @@ public class ImMessage_TenantAppController extends _TenantAppController {
                                                         @RequestHeader(GatewayHeaderTenant.ACCOUNT_ID) Long accountId,
                                                         //
                                                         @RequestParam(required = false) Long conversationId,
+                                                        @RequestParam(required = false) Boolean read,
                                                         @RequestParam(required = false) Long fromId,
                                                         @RequestParam(required = false) Integer limit) {
         // TODO
@@ -69,15 +70,17 @@ public class ImMessage_TenantAppController extends _TenantAppController {
                                                   @RequestHeader(GatewayHeaderTenant.ACCOUNT_ID) Long accountId,
                                                   //
                                                   Long conversationId,
+                                                  @RequestParam(required = false) Boolean read,
                                                   @RequestParam(required = false) Long fromId,
                                                   @RequestParam(required = false) Integer limit) {
         int pageSize = safePageSize(limit);
-        List<ImMessage> entities = messageService.list(new LambdaQueryWrapper<ImMessage>()
+        List<ImMessage> entities = imMessageService.list(new LambdaQueryWrapper<ImMessage>()
                 .eq(ImMessage::getOemId, oemId)
                 .eq(ImMessage::getTenantId, tenantId)
                 .eq(ImMessage::getConversationId, conversationId)
                 //
                 .lt(fromId != null, ImMessage::getMessageSeq, fromId)
+                .eq(read != null, ImMessage::getRead, read)
                 .orderByDesc(ImMessage::getMessageSeq)
                 .last("limit " + pageSize)
         );
@@ -92,6 +95,8 @@ public class ImMessage_TenantAppController extends _TenantAppController {
                         .sentTime(DateTimeUtils.getTime(e.getSentTime()))
                         .content(e.getContent())
                         .contentType(e.getContentType())
+                        .read(e.getRead())
+                        .readTime(DateTimeUtils.getTime(e.getReadTime()))
                         .build()
                 ).toList();
 
@@ -138,6 +143,27 @@ public class ImMessage_TenantAppController extends _TenantAppController {
         schedulerService.createTask(serviceAccount, imAccount, imConversation, SchedulerTaskType.SEND_MESSAGE, content);
 
         return Resp.success();
+    }
+
+    @Operation(summary = "标记已读")
+    @PostMapping("/message/{id}/read")
+    public Resp<?> postRead(@RequestHeader(GatewayHeaderTenant.OEM_ID) Long oemId,
+                            @RequestHeader(GatewayHeaderTenant.TENANT_ID) Long tenantId,
+                            @RequestHeader(GatewayHeaderTenant.ACCOUNT_ID) Long accountId,
+                            @PathVariable Long id) {
+        ImMessage message = imMessageService.getById(oemId, tenantId, id);
+        if (message == null) {
+            return Resp.failure(McUtils.i18n(RespMc.TARGET_NOT_EXIST));
+        }
+
+        ServiceAccount serviceAccount = serviceAccountService.getByUk(oemId, tenantId, accountId);
+        if (serviceAccount == null) {
+            return Resp.failure(McUtils.i18n(RespMc.ILLEGAL_ARGUMENT));
+        }
+
+        boolean success = imMessageService.read(message, serviceAccount);
+
+        return success ? Resp.success() : Resp.failure();
     }
 
     /**

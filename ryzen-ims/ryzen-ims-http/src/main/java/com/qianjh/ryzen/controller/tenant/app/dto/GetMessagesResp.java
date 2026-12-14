@@ -13,6 +13,8 @@ public record GetMessagesResp(
         String senderAvatar,
         Long sentTime,
         String content,
-        MessageContentType contentType
+        MessageContentType contentType,
+        Boolean read,
+        Long readTime
 ) {
 }
