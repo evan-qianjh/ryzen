@@ -1,8 +1,10 @@
 package com.qianjh.ryzen.stream.subscriber;
 
+import com.qianjh.ryzen.entity.ImConversation;
 import com.qianjh.ryzen.entity.ImMessage;
 import com.qianjh.ryzen.framework.common.util.DateTimeUtils;
 import com.qianjh.ryzen.ims.stream.im_message.im_message.ImMessageRead;
+import com.qianjh.ryzen.service.ImConversationService;
 import com.qianjh.ryzen.service.ImMessageService;
 import com.qianjh.ryzen.tenant.stream.from_ims.push_message.PushMessageRead;
 import lombok.RequiredArgsConstructor;
@@ -18,6 +20,7 @@ import org.springframework.stereotype.Component;
 public class ImMessageReadSubscriberImpl implements ImMessageRead.Subscriber {
 
     private final ImMessageService imMessageService;
+    private final ImConversationService imConversationService;
     private final PushMessageRead.Publisher pushMessageReadPublisher;
 
     @Override
@@ -32,6 +35,12 @@ public class ImMessageReadSubscriberImpl implements ImMessageRead.Subscriber {
             return;
         }
 
+        ImConversation imConversation = imConversationService.getById(oemId, tenantId, imMessage.getConversationId());
+        if (imConversation == null) {
+            log.error("ImConversation不存在 ::: {}", body);
+            return;
+        }
+
         // build message
         PushMessageRead.Body message = PushMessageRead.Body.builder()
                 .oemId(oemId)
@@ -39,6 +48,7 @@ public class ImMessageReadSubscriberImpl implements ImMessageRead.Subscriber {
                 .id(imMessage.getId())
                 .seq(imMessage.getMessageSeq())
                 .readTime(DateTimeUtils.getTime(imMessage.getReadTime()))
+                .serviceAccountId(imConversation.getServiceAccountId())
                 .build();
         pushMessageReadPublisher.publish(message);
 

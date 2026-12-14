@@ -19,6 +19,6 @@ public class PushMessageInsertSubscriberImpl implements PushMessageInsert.Subscr
     @Override
     public void subscribe(PushMessageInsert.Body body) {
         log.info("消费 PushMessageInsert ::: {}", body);
-        imsMessagePusher.push(body);
+        imsMessagePusher.pushInsert(body);
     }
 }

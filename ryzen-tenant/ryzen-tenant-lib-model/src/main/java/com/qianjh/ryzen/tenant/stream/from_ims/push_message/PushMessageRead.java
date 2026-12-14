@@ -22,7 +22,10 @@ public interface PushMessageRead<T> extends PushMessage<T> {
             Long tenantId,
             Long id,
             Long seq,
-            Long readTime
+            Long readTime,
+
+            //
+            Long serviceAccountId
     ) {
 
     }

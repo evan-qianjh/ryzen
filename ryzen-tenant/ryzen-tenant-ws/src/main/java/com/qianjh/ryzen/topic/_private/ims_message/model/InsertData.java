@@ -6,7 +6,7 @@ import java.util.List;
 
 
 @Builder(toBuilder = true)
-public record PushData(
+public record InsertData(
         String id,
         String seq,
         String direction,
