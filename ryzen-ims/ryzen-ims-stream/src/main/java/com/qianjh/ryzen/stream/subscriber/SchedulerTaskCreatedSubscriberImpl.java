@@ -3,6 +3,7 @@ package com.qianjh.ryzen.stream.subscriber;
 import com.qianjh.ryzen.entity.ImAccount;
 import com.qianjh.ryzen.entity.ImConversation;
 import com.qianjh.ryzen.entity.SchedulerTask;
+import com.qianjh.ryzen.ims.enums.MessageContentType;
 import com.qianjh.ryzen.ims.enums.MessageDirection;
 import com.qianjh.ryzen.ims.stream.scheduler.scheduler_task.SchedulerTaskCreated;
 import com.qianjh.ryzen.service.ImAccountService;
@@ -70,6 +71,8 @@ public class SchedulerTaskCreatedSubscriberImpl implements SchedulerTaskCreated.
                 .serviceAccountId(task.getServiceAccountId())
                 .build();
 
+        MessageContentType contentType = task.getContentType();
+
         // build message
         PushMessageInsert.Body message = PushMessageInsert.Body.builder()
                 .oemId(oemId)
@@ -80,6 +83,7 @@ public class SchedulerTaskCreatedSubscriberImpl implements SchedulerTaskCreated.
                 .senderName(null)
                 .senderAvatar(null)
                 .content(task.getContent())
+                .contentType(contentType == null ? null : contentType.name())
                 .sentTime(null)
                 .conversation(conversation)
                 .version(0L)
