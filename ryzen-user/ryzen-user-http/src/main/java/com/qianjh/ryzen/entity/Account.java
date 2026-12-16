@@ -18,7 +18,6 @@ public class Account {
     @TableId
     private Long id;
     private Long oemId;
-    private Long tenantId;
 
     // TODO
 

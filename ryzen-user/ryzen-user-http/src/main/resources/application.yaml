@@ -88,7 +88,7 @@ springdoc:
       display-name: '用户-APP'
       paths-to-match:
         - '/user/app/**'
-    - group: 'tenant-app'
-      display-name: '租户-APP'
+    - group: 'oem-app'
+      display-name: 'OEM-APP'
       paths-to-match:
-        - '/tenant/app/**'
+        - '/oem/app/**'

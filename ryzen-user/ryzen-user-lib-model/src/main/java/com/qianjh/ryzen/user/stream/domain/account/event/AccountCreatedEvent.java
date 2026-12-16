@@ -3,10 +3,7 @@ package com.qianjh.ryzen.user.stream.domain.account.event;
 import com.qianjh.ryzen.framework.stream.publisher.StreamPublisher;
 import com.qianjh.ryzen.framework.stream.subscriber.StreamSubscriber;
 import com.qianjh.ryzen.user.stream.domain.account.AccountEvent;
-import lombok.AllArgsConstructor;
 import lombok.Builder;
-import lombok.Data;
-import lombok.NoArgsConstructor;
 
 /**
  * 账户创建事件
@@ -20,14 +17,8 @@ public interface AccountCreatedEvent<T> extends AccountEvent<T> {
     /**
      * 报文体
      */
-    @Data
-    @AllArgsConstructor
-    @NoArgsConstructor
     @Builder(toBuilder = true)
-    class Body {
-        private Long id;
-        private Long oemId;
-        private Long tenantId;
+    record Body(Long id, Long oemId) {
     }
 
     /**

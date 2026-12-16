@@ -5,11 +5,11 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.qianjh.ryzen.controller.oem.app.dto.GetTenantsResp;
 import com.qianjh.ryzen.entity.Tenant;
 import com.qianjh.ryzen.framework.common.dto.OffsetPage;
-import com.qianjh.ryzen.framework.common.header.GatewayHeaderOem;
+import com.qianjh.ryzen.framework.common.header.GatewayHeaderTenant;
 import com.qianjh.ryzen.framework.common.util.DateTimeUtils;
 import com.qianjh.ryzen.framework.common.util.IdUtils;
-import com.qianjh.ryzen.framework.http.model.Resp;
 import com.qianjh.ryzen.framework.http.controller.oem._OemAppController;
+import com.qianjh.ryzen.framework.http.model.Resp;
 import com.qianjh.ryzen.framework.http.webmvc.util.PageUtils;
 import com.qianjh.ryzen.service.TenantService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -34,8 +34,8 @@ public class Tenant_OemAppController extends _OemAppController {
 
     @Operation(summary = "分页查询")
     @GetMapping("/tenants")
-    public Resp<OffsetPage<GetTenantsResp>> page(@RequestHeader(GatewayHeaderOem.OEM_ID) Long oemId,
-                                                 @RequestHeader(GatewayHeaderOem.ACCOUNT_ID) Long accountId,
+    public Resp<OffsetPage<GetTenantsResp>> page(@RequestHeader(GatewayHeaderTenant.OEM_ID) Long oemId,
+                                                 @RequestHeader(GatewayHeaderTenant.ACCOUNT_ID) Long accountId,
                                                  //
                                                  @RequestParam(required = false) Boolean enabled,
                                                  @RequestParam(required = false, defaultValue = DEFAULT_PAGE_INDEX) Integer pageIndex,

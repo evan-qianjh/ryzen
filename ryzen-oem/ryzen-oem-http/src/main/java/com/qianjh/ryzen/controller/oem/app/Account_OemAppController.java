@@ -2,9 +2,9 @@ package com.qianjh.ryzen.controller.oem.app;
 
 import com.qianjh.ryzen.controller.oem.app.dto.GetAccountsResp;
 import com.qianjh.ryzen.framework.common.dto.OffsetPage;
-import com.qianjh.ryzen.framework.common.header.GatewayHeaderOem;
-import com.qianjh.ryzen.framework.http.model.Resp;
+import com.qianjh.ryzen.framework.common.header.GatewayHeaderOemApp;
 import com.qianjh.ryzen.framework.http.controller.oem._OemAppController;
+import com.qianjh.ryzen.framework.http.model.Resp;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
@@ -24,8 +24,8 @@ public class Account_OemAppController extends _OemAppController {
 
     @Operation(summary = "分页查询")
     @GetMapping("/accounts")
-    public Resp<OffsetPage<GetAccountsResp>> page(@RequestHeader(GatewayHeaderOem.OEM_ID) Long oemId,
-                                                  @RequestHeader(GatewayHeaderOem.ACCOUNT_ID) Long accountId,
+    public Resp<OffsetPage<GetAccountsResp>> page(@RequestHeader(GatewayHeaderOemApp.OEM_ID) Long oemId,
+                                                  @RequestHeader(GatewayHeaderOemApp.ACCOUNT_ID) Long accountId,
                                                   //
                                                   @RequestParam(required = false) String username,
                                                   @RequestParam(required = false) Boolean enabled,
