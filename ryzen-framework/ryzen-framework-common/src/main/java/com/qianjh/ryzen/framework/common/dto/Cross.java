@@ -15,7 +15,7 @@ import lombok.NoArgsConstructor;
 @Builder(toBuilder = true)
 public class Cross {
 
-    private Long tenantId;
+    private Long oemId;
 
     private String accountType;
     private String accountId;
