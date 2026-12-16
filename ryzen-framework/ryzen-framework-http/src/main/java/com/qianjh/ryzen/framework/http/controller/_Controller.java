@@ -1,10 +1,7 @@
 package com.qianjh.ryzen.framework.http.controller;
 
 import com.qianjh.ryzen.framework.common.dto.Operator;
-import org.apache.commons.lang3.StringUtils;
-
-import java.nio.charset.StandardCharsets;
-import java.util.Base64;
+import com.qianjh.ryzen.framework.common.util.Base64Utils;
 
 /**
  * 基础Controller
@@ -54,9 +51,7 @@ public abstract class _Controller {
     }
 
     public Operator buildOperator(Long id, String name, Operator.Identity identity) {
-        name = StringUtils.isNotBlank(name)
-                ? new String(Base64.getUrlDecoder().decode(name), StandardCharsets.UTF_8)
-                : name;
+        name = Base64Utils.decodeWithPrefix(name);
 
         return Operator.builder()
                 .identity(identity)
