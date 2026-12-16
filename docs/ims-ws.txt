@@ -10,6 +10,7 @@
   "id": "1",
   "action":"subscribe",
   "params": [
-    "private#ims_message"
+    "private#ims_message",
+    "private#ims_conversation"
   ]
 }
