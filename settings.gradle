@@ -54,11 +54,7 @@ include 'ryzen-manage:ryzen-manage-lib-entity'
 include 'ryzen-manage:ryzen-manage-lib-model'
 include 'ryzen-manage:ryzen-manage-lib-service'
 
-
-// ryzen-oem (port:801X)
-//include 'ryzen-oem:ryzen-oem-http'
-
-// ryzen-console (port:802X)
+// ryzen-console (port:801X)
 include 'ryzen-console:ryzen-console-http'
 include 'ryzen-console:ryzen-console-lib-entity'
 include 'ryzen-console:ryzen-console-lib-model'
