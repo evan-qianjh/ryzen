@@ -47,6 +47,14 @@ include 'ryzen-tenant:ryzen-tenant-lib-entity'
 include 'ryzen-tenant:ryzen-tenant-lib-model'
 include 'ryzen-tenant:ryzen-tenant-lib-service'
 
+// ryzen-manage (port:800X)
+include 'ryzen-manage:ryzen-manage-http'
+include 'ryzen-manage:ryzen-manage-ws'
+include 'ryzen-manage:ryzen-manage-lib-entity'
+include 'ryzen-manage:ryzen-manage-lib-model'
+include 'ryzen-manage:ryzen-manage-lib-service'
+
+
 // ryzen-oem (port:801X)
 //include 'ryzen-oem:ryzen-oem-http'
 
