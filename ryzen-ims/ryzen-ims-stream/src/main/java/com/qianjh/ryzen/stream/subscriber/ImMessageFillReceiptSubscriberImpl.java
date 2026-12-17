@@ -6,12 +6,12 @@ import com.qianjh.ryzen.entity.ImMessage;
 import com.qianjh.ryzen.framework.common.util.DateTimeUtils;
 import com.qianjh.ryzen.ims.enums.MessageContentType;
 import com.qianjh.ryzen.ims.stream.im_message.im_message.ImMessageFillReceipt;
+import com.qianjh.ryzen.manage.stream.from_ims.push_message.PushMessageInsert;
 import com.qianjh.ryzen.service.ImAccountService;
 import com.qianjh.ryzen.service.ImConversationService;
 import com.qianjh.ryzen.service.ImMessageService;
 import com.qianjh.ryzen.service.MatchTagImAccountService;
 import com.qianjh.ryzen.service.dto.MatchTagImAccountWithMatchTagView;
-import com.qianjh.ryzen.tenant.stream.from_ims.push_message.PushMessageInsert;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -76,7 +76,6 @@ public class ImMessageFillReceiptSubscriberImpl implements ImMessageFillReceipt.
         // build message
         PushMessageInsert.Body message = PushMessageInsert.Body.builder()
                 .oemId(oemId)
-                .tenantId(tenantId)
                 .id(imMessage.getId())
                 .seq(imMessage.getMessageSeq())
                 .direction(imMessage.getDirection().name())

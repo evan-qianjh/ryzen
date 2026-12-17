@@ -2,8 +2,8 @@ package com.qianjh.ryzen.stream.publisher;
 
 import com.qianjh.ryzen.framework.common.util.IdUtils;
 import com.qianjh.ryzen.framework.stream.model.StreamPayload;
-import com.qianjh.ryzen.stream.producer.ToTenantTopic_StreamProducer;
-import com.qianjh.ryzen.tenant.stream.from_ims.push_message.PushMessageRead;
+import com.qianjh.ryzen.manage.stream.from_ims.push_message.PushMessageRead;
+import com.qianjh.ryzen.stream.producer.ToManageTopic_StreamProducer;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class PushMessageReadPublisherImpl implements PushMessageRead.Publisher {
-    private final ToTenantTopic_StreamProducer producer;
+    private final ToManageTopic_StreamProducer producer;
 
     @Override
     public void publish(PushMessageRead.Body body) {
@@ -23,6 +23,6 @@ public class PushMessageReadPublisherImpl implements PushMessageRead.Publisher {
                 .type(getType())
                 .body(body)
                 .build();
-        producer.publish(payload, IdUtils.toString(body.id()), body.tenantId());
+        producer.publish(payload, IdUtils.toString(body.id()), body.oemId());
     }
 }

@@ -7,9 +7,9 @@ import com.qianjh.ryzen.entity.ServiceAccount;
 import com.qianjh.ryzen.framework.common.util.DateTimeUtils;
 import com.qianjh.ryzen.ims.enums.MessageContentType;
 import com.qianjh.ryzen.ims.stream.im_message.im_message.ImMessageCreated;
+import com.qianjh.ryzen.manage.stream.from_ims.push_message.PushMessageInsert;
 import com.qianjh.ryzen.service.*;
 import com.qianjh.ryzen.service.dto.MatchTagImAccountWithMatchTagView;
-import com.qianjh.ryzen.tenant.stream.from_ims.push_message.PushMessageInsert;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -82,7 +82,6 @@ public class ImMessageCreatedSubscriberImpl implements ImMessageCreated.Subscrib
         // build message
         PushMessageInsert.Body message = PushMessageInsert.Body.builder()
                 .oemId(oemId)
-                .tenantId(tenantId)
                 .id(imMessage.getId())
                 .seq(imMessage.getMessageSeq())
                 .direction(imMessage.getDirection().name())

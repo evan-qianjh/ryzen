@@ -25,7 +25,7 @@ spring:
           enabled: true
           delay: 3000
     function:
-      definition: 'imMessageSink;imConversationSink;toTenantSink;schedulerSource;imMessageSource;imConversationSource;schedulerToAppSource;appToSchedulerSource;'
+      definition: 'imMessageSink;imConversationSink;toManageSink;schedulerSource;imMessageSource;imConversationSource;schedulerToAppSource;appToSchedulerSource;'
     stream:
       kafka:
         binder:
@@ -40,8 +40,8 @@ spring:
         imConversationSink-out-0:
           destination: ims.im-conversation
           content-type: application/json
-        toTenantSink-out-0:
-          destination: tenant.from-ims
+        toManageSink-out-0:
+          destination: manage.from-ims
           content-type: application/json
         # ------------------------------------- source -------------------------------------
         schedulerSource-in-0:

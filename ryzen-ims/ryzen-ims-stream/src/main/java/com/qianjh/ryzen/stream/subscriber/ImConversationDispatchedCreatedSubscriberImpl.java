@@ -5,11 +5,11 @@ import com.qianjh.ryzen.entity.ImConversation;
 import com.qianjh.ryzen.framework.common.util.DateTimeUtils;
 import com.qianjh.ryzen.ims.enums.MessageContentType;
 import com.qianjh.ryzen.ims.stream.im_conversation.im_conversation_dispatched.ImConversationDispatchedCreated;
+import com.qianjh.ryzen.manage.stream.from_ims.push_conversation.PushConversationDispatched;
 import com.qianjh.ryzen.service.ImAccountService;
 import com.qianjh.ryzen.service.ImConversationService;
 import com.qianjh.ryzen.service.MatchTagImAccountService;
 import com.qianjh.ryzen.service.dto.MatchTagImAccountWithMatchTagView;
-import com.qianjh.ryzen.tenant.stream.from_ims.push_conversation.PushConversationDispatched;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -48,7 +48,6 @@ public class ImConversationDispatchedCreatedSubscriberImpl implements ImConversa
         PushConversationDispatched.Body message = PushConversationDispatched.Body.builder()
                 .id(imConversationId)
                 .oemId(oemId)
-                .tenantId(tenantId)
                 .imType(imAccount.getImType().name())
                 .title(conversation.getTitle())
                 .subTitle(conversation.getSubTitle())

@@ -19,14 +19,14 @@ import java.util.function.Supplier;
 @Component
 @Configuration
 @RequiredArgsConstructor
-public class ToTenantTopic_StreamProducer implements StreamProducer {
+public class ToManageTopic_StreamProducer implements StreamProducer {
     private final Producer producer;
 
     private final Sinks.Many<Message<String>> sinks =
             Sinks.many().multicast().onBackpressureBuffer();
 
     @Bean
-    Supplier<Flux<Message<String>>> toTenantSink() {
+    Supplier<Flux<Message<String>>> toManageSink() {
         return sinks::asFlux;
     }
 

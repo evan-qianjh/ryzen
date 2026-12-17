@@ -6,12 +6,12 @@ import com.qianjh.ryzen.entity.SchedulerTask;
 import com.qianjh.ryzen.ims.enums.MessageContentType;
 import com.qianjh.ryzen.ims.enums.MessageDirection;
 import com.qianjh.ryzen.ims.stream.scheduler.scheduler_task.SchedulerTaskCreated;
+import com.qianjh.ryzen.manage.stream.from_ims.push_message.PushMessageInsert;
 import com.qianjh.ryzen.service.ImAccountService;
 import com.qianjh.ryzen.service.ImConversationService;
 import com.qianjh.ryzen.service.MatchTagImAccountService;
 import com.qianjh.ryzen.service.SchedulerTaskService;
 import com.qianjh.ryzen.service.dto.MatchTagImAccountWithMatchTagView;
-import com.qianjh.ryzen.tenant.stream.from_ims.push_message.PushMessageInsert;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -26,10 +26,10 @@ import java.util.List;
 @RequiredArgsConstructor
 public class SchedulerTaskCreatedSubscriberImpl implements SchedulerTaskCreated.Subscriber {
 
-    private final MatchTagImAccountService matchTagImAccountService;
+    private final ImAccountService imAccountService;
     private final SchedulerTaskService schedulerTaskService;
     private final ImConversationService imConversationService;
-    private final ImAccountService imAccountService;
+    private final MatchTagImAccountService matchTagImAccountService;
     private final PushMessageInsert.Publisher pushMessageInsertPublisher;
 
     @Override
@@ -76,7 +76,6 @@ public class SchedulerTaskCreatedSubscriberImpl implements SchedulerTaskCreated.
         // build message
         PushMessageInsert.Body message = PushMessageInsert.Body.builder()
                 .oemId(oemId)
-                .tenantId(tenantId)
                 .id(task.getId())
                 .seq(null)
                 .direction(MessageDirection.OUTBOUND.name())
