@@ -6,6 +6,7 @@ import com.qianjh.ryzen.framework.http.controller._Controller;
 /**
  * OEM
  */
+@Deprecated // 去除tenant概念后，Tenant演化为manage,oem不存在了
 public abstract class _OemAppController extends _Controller {
     public static final String PATH_PREFIX = "/oem/app";
     public static final String PUBLIC_PATH_PREFIX = PATH_PREFIX + PUBLIC;

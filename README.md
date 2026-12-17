@@ -143,6 +143,9 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
 # TODO
 
 - 去Tenant概念。OEM对任何一种软件平台都是存在的抽象概念，而Tenant只是一种抽象，在不同的系统中对应不同主体，它不是一个具体的存在。例如：美发沙龙储值SaaS平台的tenant是入驻的美发沙龙，O2O SaaS平台的tenant可能是代理商。
+- 删除ryzen-oem
+- ryzen-saas -> ryzen-console
+- ryzen-tenant -> ryzen-manage
 - 接口鉴权
 - 操作留痕
 

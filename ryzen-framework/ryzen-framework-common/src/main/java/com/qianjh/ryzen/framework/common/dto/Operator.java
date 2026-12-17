@@ -44,11 +44,17 @@ public class Operator {
         /**
          * OEM账户
          */
+        @Deprecated // 废弃
         OEM_ACCOUNT,
         /**
          * 租户账户
          */
-        TENANT_ACCOUNT,
+        @Deprecated
+        TENANT_ACCOUNT, // MANAGE_ACCOUNT
+        /**
+         * 管理系统账户
+         */
+        MANAGE_ACCOUNT,
         /**
          * 用户账户
          */
