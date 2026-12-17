@@ -3,11 +3,7 @@ package com.qianjh.ryzen.framework.common.header;
 /**
  * 
  */
-public class GatewayHeaderPartnerOpen extends GatewayHeader {
-    /**
-     * OEM ID
-     */
-    public static final String OEM_ID = PREFIX + "oem-id";
+public class GatewayHeaderPartnerOpen extends GatewayHeaderPartner {
     /**
      * PARTNER ID
      */

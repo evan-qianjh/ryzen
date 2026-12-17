@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: ryzen-gateway-oem-app
+    name: ryzen-gateway-console-app
   profiles:
     active: dev
   output:
@@ -58,16 +58,16 @@ spring:
             response-timeout: 30000
           routes:
             # ----------------------------------------------------------------------
-            - id: oem
+            - id: console
               order: 3
               metadata:
-                remarks: oem
+                remarks: console
               predicates:
-                - Path=/oem/**
+                - Path=/console/**
               filters:
                 - StripPrefix=1
-                - PrefixPath=/oem/app
-              uri: lb://ryzen-oem-http
+                - PrefixPath=/console/app
+              uri: lb://ryzen-console-http
             # ----------------------------------------------------------------------
             - id: user
               order: 3
@@ -77,5 +77,5 @@ spring:
                 - Path=/user/**
               filters:
                 - StripPrefix=1
-                - PrefixPath=/oem/app
+                - PrefixPath=/console/app
               uri: lb://ryzen-user-http

@@ -9,8 +9,8 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
  */
 @EnableDiscoveryClient
 @SpringBootApplication
-public class RyzenGatewayOemApp {
+public class RyzenGatewayConsoleApp {
     static void main(String[] args) {
-        SpringApplication.run(RyzenGatewayOemApp.class, args);
+        SpringApplication.run(RyzenGatewayConsoleApp.class, args);
     }
 }

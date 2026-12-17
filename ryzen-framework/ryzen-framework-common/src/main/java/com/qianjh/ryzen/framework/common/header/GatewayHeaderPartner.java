@@ -3,7 +3,6 @@ package com.qianjh.ryzen.framework.common.header;
 /**
  * 
  */
-@Deprecated
 public class GatewayHeaderPartner extends GatewayHeader {
     /**
      * OEM ID

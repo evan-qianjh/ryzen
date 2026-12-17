@@ -1,6 +1,6 @@
 package com.qianjh.ryzen.filter.global;
 
-import com.qianjh.ryzen.framework.common.header.GatewayHeaderOem;
+import com.qianjh.ryzen.framework.common.header.GatewayHeaderConsoleApp;
 import com.qianjh.ryzen.framework.gateway.filter.HeaderAddClientIpGlobalFilter;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
@@ -40,7 +40,6 @@ public class RequestLogGlobalFilter implements GlobalFilter, Ordered {
     public static final Integer ORDER =
             Collections.max(
                     List.of(
-                            OemGlobalFilter.ORDER,
                             HeaderAddClientIpGlobalFilter.ORDER
                     )
             ) + 1;
@@ -50,8 +49,7 @@ public class RequestLogGlobalFilter implements GlobalFilter, Ordered {
         ServerHttpRequest request = exchange.getRequest();
         HttpHeaders headers = request.getHeaders();
 
-        String oemId = headers.getFirst(GatewayHeaderOem.OEM_ID);
-        String clientIp = headers.getFirst(GatewayHeaderOem.CLIENT_IP);
+        String clientIp = headers.getFirst(GatewayHeaderConsoleApp.CLIENT_IP);
 
         // 请求URL
         String path = request.getPath().toString();
@@ -62,7 +60,7 @@ public class RequestLogGlobalFilter implements GlobalFilter, Ordered {
             return chain.filter(exchange);
         }
 
-        REQUEST_LOGGER.info("OEM={}, IP={}, API={}|{}", oemId, clientIp, method, path);
+        REQUEST_LOGGER.info("IP={}, API={}|{}", clientIp, method, path);
 
         exchange.getAttributes().put(LOG_START_TIME, System.currentTimeMillis());
         return chain.filter(exchange).then(Mono.fromRunnable(() -> {
@@ -70,7 +68,7 @@ public class RequestLogGlobalFilter implements GlobalFilter, Ordered {
             if (startTime != null) {
                 long executeTime = (System.currentTimeMillis() - startTime);
                 if (executeTime >= maxLongRequestMs) {
-                    REQUEST_LOGGER.warn("slow ::: OEM={}, IP={}, API={}|{}, ms={}", oemId, clientIp, method, path, executeTime);
+                    REQUEST_LOGGER.warn("slow ::: IP={}, API={}|{}, ms={}", clientIp, method, path, executeTime);
                 }
             }
         }));

@@ -1,7 +1,6 @@
 package com.qianjh.ryzen.filter.global;
 
-import com.qianjh.ryzen.framework.common.header.GatewayHeaderOem;
-import com.qianjh.ryzen.framework.common.header.GatewayHeaderOemApp;
+import com.qianjh.ryzen.framework.common.header.GatewayHeaderConsoleApp;
 import com.qianjh.ryzen.framework.common.util.Base64Utils;
 import com.qianjh.ryzen.framework.gateway.filter.ForgedRequestGlobalFilter;
 import com.qianjh.ryzen.framework.security.config.RsaProperties;
@@ -35,7 +34,7 @@ import java.util.regex.Pattern;
 @RequiredArgsConstructor
 public class AuthGlobalFilter implements GlobalFilter, Ordered {
 
-    public static final Integer ORDER = Math.max(ForgedRequestGlobalFilter.ORDER, OemGlobalFilter.ORDER) + 1;
+    public static final Integer ORDER = ForgedRequestGlobalFilter.ORDER + 1;
 
     private final static Pattern AUTH_PATH_PATTERN = Pattern.compile("^/[a-zA-Z0-9_-]+/public/");
 
@@ -50,11 +49,8 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
         ServerHttpRequest request = exchange.getRequest();
         ServerHttpResponse response = exchange.getResponse();
 
-        // oem
         HttpHeaders headers = request.getHeaders();
         String tokenStr = headers.getFirst(HEADER_TOKEN_KEY);
-        String oemIdStr = headers.getFirst(GatewayHeaderOem.OEM_ID);
-        Long oemId = Objects.nonNull(oemIdStr) ? Long.parseLong(oemIdStr) : null;
 
         //
         String path = request.getPath().value();
@@ -79,21 +75,13 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
 
         // header add
         ServerHttpRequest.Builder nextRequestBuilder = request.mutate();
-        if (Objects.nonNull(oemId) && Objects.nonNull(tokenPayload)) {
-            Long tokenOemId = Objects.nonNull(tokenPayload.getOemId()) ? Long.parseLong(tokenPayload.getOemId()) : null;
-            if (!oemId.equals(tokenOemId)) {
-                log.warn("发现跨域OEM的token ::: oemId={}, tokenOemId={}", oemId, tokenOemId);
-                response.setStatusCode(HttpStatus.FORBIDDEN);
-                return Mono.empty();
-            }
-
-            nextRequestBuilder.header(GatewayHeaderOemApp.OEM_ID, tokenPayload.getOemId());
-            nextRequestBuilder.header(GatewayHeaderOemApp.ACCOUNT_ID, tokenPayload.getAccountId());
+        if (Objects.nonNull(tokenPayload)) {
+            nextRequestBuilder.header(GatewayHeaderConsoleApp.ACCOUNT_ID, tokenPayload.getAccountId());
 
             // ACCOUNT_NAME 因为有中文乱码问题，这里需要base64.encode，下游需要base64.decode
             if (StringUtils.hasText(tokenPayload.getAccountName())) {
                 String accountName = Base64Utils.encodeWithPrefix(tokenPayload.getAccountName());
-                nextRequestBuilder.header(GatewayHeaderOemApp.ACCOUNT_NAME, accountName);
+                nextRequestBuilder.header(GatewayHeaderConsoleApp.ACCOUNT_NAME, accountName);
             }
         }
         // remove header

@@ -3,6 +3,7 @@ package com.qianjh.ryzen.framework.common.header;
 /**
  *
  */
+@Deprecated
 public class GatewayHeaderSaas extends GatewayHeader {
     /**
      * 账户ID
