@@ -1,0 +1,10 @@
+spring:
+  config:
+    import: optional:consul:172.30.11.1:8500
+  cloud:
+    inetutils:
+      preferred-networks:
+        - 172.30
+logging:
+  level:
+    com.meituan.sdk: WARN

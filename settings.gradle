@@ -63,7 +63,9 @@ include 'ryzen-console:ryzen-console-lib-service'
 // ryzen-user (port:803X)
 include 'ryzen-user:ryzen-user-http'
 include 'ryzen-user:ryzen-user-stream'
+include 'ryzen-user:ryzen-user-job'
 include 'ryzen-user:ryzen-user-lib-model'
+include 'ryzen-user:ryzen-user-lib-entity'
 include 'ryzen-user:ryzen-user-lib-service'
 
 // ryzen-ims(port: 804X)
