@@ -4,6 +4,7 @@ package com.qianjh.ryzen.framework.common.header;
  *
  * @author QianJH
  */
+@Deprecated // GatewayHeaderManageApp
 public class GatewayHeaderTenant extends GatewayHeader {
     /**
      * OEM ID
