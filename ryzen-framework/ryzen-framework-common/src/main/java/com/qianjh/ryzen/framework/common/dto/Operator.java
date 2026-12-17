@@ -33,8 +33,13 @@ public class Operator {
      */
     public enum Identity {
         /**
+         * 控制台账户
+         */
+        CONSOLE_ACCOUNT,
+        /**
          * SAAS账户
          */
+        @Deprecated // CONSOLE_ACCOUNT
         SAAS_ACCOUNT,
         /**
          * OEM账户

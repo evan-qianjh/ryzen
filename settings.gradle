@@ -40,7 +40,7 @@ include 'ryzen-gateway:ryzen-gateway-tenant-app'
 include 'ryzen-gateway:ryzen-gateway-user-app'
 include 'ryzen-gateway:ryzen-gateway-user-open'
 
-// ryzen-tenant (port:800X)
+// ryzen-tenant (port:800X)  TODO rename ryzen-manage
 include 'ryzen-tenant:ryzen-tenant-http'
 include 'ryzen-tenant:ryzen-tenant-ws'
 include 'ryzen-tenant:ryzen-tenant-lib-entity'
@@ -48,11 +48,13 @@ include 'ryzen-tenant:ryzen-tenant-lib-model'
 include 'ryzen-tenant:ryzen-tenant-lib-service'
 
 // ryzen-oem (port:801X)
-include 'ryzen-oem:ryzen-oem-http'
-include 'ryzen-oem:ryzen-oem-lib-model'
+//include 'ryzen-oem:ryzen-oem-http'
 
-// ryzen-saas (port:802X)
-include 'ryzen-saas:ryzen-saas-http'
+// ryzen-console (port:802X)
+include 'ryzen-console:ryzen-console-http'
+include 'ryzen-console:ryzen-console-lib-entity'
+include 'ryzen-console:ryzen-console-lib-model'
+include 'ryzen-console:ryzen-console-lib-service'
 
 // ryzen-user (port:803X)
 include 'ryzen-user:ryzen-user-http'

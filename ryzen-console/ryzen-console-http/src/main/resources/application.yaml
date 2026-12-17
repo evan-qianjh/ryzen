@@ -3,7 +3,7 @@ server:
 
 spring:
   application:
-    name: ryzen-saas-http
+    name: ryzen-console-http
   profiles:
     active: dev
   cloud:

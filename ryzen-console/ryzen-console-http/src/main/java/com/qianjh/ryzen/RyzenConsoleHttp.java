@@ -9,8 +9,8 @@ import org.springframework.cloud.client.discovery.EnableDiscoveryClient;
  */
 @EnableDiscoveryClient
 @SpringBootApplication
-public class RyzenSaasHttp {
+public class RyzenConsoleHttp {
     static void main(String[] args) {
-        SpringApplication.run(RyzenSaasHttp.class, args);
+        SpringApplication.run(RyzenConsoleHttp.class, args);
     }
 }

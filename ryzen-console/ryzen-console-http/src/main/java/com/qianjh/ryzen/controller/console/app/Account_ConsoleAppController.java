@@ -1,15 +1,15 @@
-package com.qianjh.ryzen.controller.saas.app;
+package com.qianjh.ryzen.controller.console.app;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
-import com.qianjh.ryzen.controller.saas.app.dto.GetAccountsResp;
+import com.qianjh.ryzen.controller.console.app.dto.GetAccountsResp;
 import com.qianjh.ryzen.entity.Account;
 import com.qianjh.ryzen.framework.common.dto.OffsetPage;
 import com.qianjh.ryzen.framework.common.header.GatewayHeaderSaas;
 import com.qianjh.ryzen.framework.common.util.DateTimeUtils;
 import com.qianjh.ryzen.framework.common.util.IdUtils;
+import com.qianjh.ryzen.framework.http.controller.console._ConsoleAppController;
 import com.qianjh.ryzen.framework.http.model.Resp;
-import com.qianjh.ryzen.framework.http.controller.saas._SaasAppController;
 import com.qianjh.ryzen.framework.http.webmvc.util.PageUtils;
 import com.qianjh.ryzen.service.AccountService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -29,7 +29,7 @@ import static com.qianjh.ryzen.framework.http.controller.saas._SaasAppController
 @RestController
 @RequestMapping(PATH_PREFIX)
 @RequiredArgsConstructor
-public class Account_SaasAppController extends _SaasAppController {
+public class Account_ConsoleAppController extends _ConsoleAppController {
 
     private final AccountService accountService;
 

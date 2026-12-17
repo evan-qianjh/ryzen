@@ -1,4 +1,4 @@
-package com.qianjh.ryzen.controller.saas.app.dto;
+package com.qianjh.ryzen.controller.console.app.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
