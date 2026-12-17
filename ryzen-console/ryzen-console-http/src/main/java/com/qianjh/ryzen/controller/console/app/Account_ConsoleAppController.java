@@ -5,7 +5,7 @@ import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.qianjh.ryzen.controller.console.app.dto.GetAccountsResp;
 import com.qianjh.ryzen.entity.Account;
 import com.qianjh.ryzen.framework.common.dto.OffsetPage;
-import com.qianjh.ryzen.framework.common.header.GatewayHeaderSaas;
+import com.qianjh.ryzen.framework.common.header.GatewayHeaderConsoleApp;
 import com.qianjh.ryzen.framework.common.util.DateTimeUtils;
 import com.qianjh.ryzen.framework.common.util.IdUtils;
 import com.qianjh.ryzen.framework.http.controller.console._ConsoleAppController;
@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-import static com.qianjh.ryzen.framework.http.controller.saas._SaasAppController.PATH_PREFIX;
+import static com.qianjh.ryzen.framework.http.controller.console._ConsoleAppController.PATH_PREFIX;
 
 @Slf4j
 @Tag(name = "账户")
@@ -37,7 +37,7 @@ public class Account_ConsoleAppController extends _ConsoleAppController {
     @Operation(summary = "分页查询")
     @GetMapping("/accounts")
     public Resp<OffsetPage<GetAccountsResp>> page(
-            @RequestHeader(GatewayHeaderSaas.ACCOUNT_ID) Long accountId,
+            @RequestHeader(GatewayHeaderConsoleApp.ACCOUNT_ID) Long accountId,
             //
             @RequestParam(required = false) String username,
             @RequestParam(required = false) Boolean enabled,

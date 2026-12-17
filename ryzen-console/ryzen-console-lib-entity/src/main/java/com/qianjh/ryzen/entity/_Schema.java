@@ -2,7 +2,7 @@ package com.qianjh.ryzen.entity;
 
 public interface _Schema {
     /**
-     * 租户
+     *
      */
-    String TABLE_PREFIX = "saas_";
+    String TABLE_PREFIX = "console_";
 }
