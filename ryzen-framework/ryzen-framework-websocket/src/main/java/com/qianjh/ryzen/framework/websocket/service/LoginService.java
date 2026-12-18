@@ -13,10 +13,10 @@ public interface LoginService {
      * 登录
      *
      * @param clientId 客户端ID
-     * @param tenantId 租户ID
+     * @param oemId 租户ID
      * @param token    token
      */
-    void login(ChannelId clientId, Long tenantId, String token);
+    void login(ChannelId clientId, Long oemId, String token);
 
     /**
      * 登出

@@ -24,7 +24,7 @@ import java.util.Map;
 public class LoginServiceImpl implements LoginService {
 
     @Override
-    public void login(ChannelId clientId, Long tenantId, String token) {
+    public void login(ChannelId clientId, Long oemId, String token) {
         TokenParser tokenParser = TokenParserHolder.get();
         if (tokenParser == null) {
             log.error("未注册TokenParser");

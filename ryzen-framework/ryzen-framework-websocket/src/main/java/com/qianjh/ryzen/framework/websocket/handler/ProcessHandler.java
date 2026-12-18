@@ -13,8 +13,8 @@ public interface ProcessHandler {
      * 处理
      *
      * @param clientId 客户端ID
-     * @param tenantId 租户ID
+     * @param oemId 租户ID
      * @param request  请求
      */
-    void handle(ChannelId clientId, Long tenantId, RequestMessage request);
+    void handle(ChannelId clientId, Long oemId, RequestMessage request);
 }

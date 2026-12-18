@@ -3,19 +3,7 @@ package com.qianjh.ryzen.framework.common.header;
 /**
  *
  */
-public class GatewayHeaderUserApp extends GatewayHeader {
-    /**
-     * OEM ID
-     */
-    public static final String OEM_ID = PREFIX + "oem-id";
-    /**
-     * 租户ID
-     */
-    public static final String TENANT_ID = PREFIX + "tenant-id";
-    /**
-     * 账户ID
-     */
-    public static final String ACCOUNT_ID = PREFIX + "account-id";
+public class GatewayHeaderUserApp extends GatewayHeaderUser {
     /**
      * 账户名称
      */

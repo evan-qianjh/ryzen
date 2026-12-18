@@ -4,7 +4,6 @@ import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.qianjh.ryzen.controller.manage.app.dto.GetPermissionsResp;
 import com.qianjh.ryzen.entity.Permission;
 import com.qianjh.ryzen.framework.common.header.GatewayHeaderManageApp;
-import com.qianjh.ryzen.framework.common.header.GatewayHeaderTenant;
 import com.qianjh.ryzen.framework.common.util.IdUtils;
 import com.qianjh.ryzen.framework.http.controller.manage._ManageAppController;
 import com.qianjh.ryzen.framework.http.model.Resp;

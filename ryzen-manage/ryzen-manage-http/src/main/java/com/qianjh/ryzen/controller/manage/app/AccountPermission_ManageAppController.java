@@ -45,10 +45,7 @@ public class AccountPermission_ManageAppController extends _ManageAppController 
         // 超管
         Account account = accountService.getById(oemId, accountId);
         if (account.isAdministrator()) {
-            List<Permission> permissions = permissionService.list(new LambdaQueryWrapper<Permission>()
-//                    .eq(Permission::getOemId, oemId)
-//                    .eq(Permission::getTenantId, tenantId)
-            );
+            List<Permission> permissions = permissionService.list(new LambdaQueryWrapper<>());
             result.addAll(
                     permissions.stream().map(this::map).toList()
             );
@@ -88,9 +85,8 @@ public class AccountPermission_ManageAppController extends _ManageAppController 
         // permissions
         List<Long> permissionIds = rolePermissions.stream().map(RolePermission::getPermissionId).distinct().toList();
         List<Permission> permissions = permissionService.list(new LambdaQueryWrapper<Permission>()
-//                .eq(Permission::getTenantId, tenantId)
-                        .eq(Permission::getEnabled, true)
-                        .in(Permission::getId, permissionIds)
+                .eq(Permission::getEnabled, true)
+                .in(Permission::getId, permissionIds)
         );
         result.addAll(
                 permissions.stream().map(this::map).toList()

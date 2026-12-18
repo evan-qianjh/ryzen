@@ -17,14 +17,13 @@ public interface PluginAliyunOssService extends IService<PluginAliyunOss>, Plugi
      * 创建SaaS结构存储token
      *
      * @param oemId    OEM ID
-     * @param tenantId 租户ID
      * @param domain   领域
      * @param domainId 领域ID
      * @param category 类目
      * @param fileName 文件名
      * @return token
      */
-    AliyunOssUploadToken createToken(Long oemId, Long tenantId, String domain, Long domainId, String category, String fileName);
+    AliyunOssUploadToken createToken(Long oemId, String domain, Long domainId, String category, String fileName);
 
     /**
      * 创建混合存储token

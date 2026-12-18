@@ -27,23 +27,23 @@ public class ActionHandlerImpl implements ActionHandler {
     private final TopicManager topicManager;
 
     @Override
-    public void handle(Channel client, Long tenantId, RequestMessage request) {
+    public void handle(Channel client, Long oemId, RequestMessage request) {
         ChannelId clientId = client.id();
         Action action = request.getAction();
         LoginService loginService = SpringUtils.getApplicationContext().getBean(LoginService.class);
 
         // 订阅
         if (Action.subscribe == action) {
-            topicManager.subscribe(tenantId, clientId, request.getParams());
+            topicManager.subscribe(oemId, clientId, request.getParams());
         }
         // 取消订阅
         else if (Action.unsubscribe == action) {
-            topicManager.unsubscribe(tenantId, clientId, request.getParams());
+            topicManager.unsubscribe(oemId, clientId, request.getParams());
         }
         // LOGIN
         else if (Action.login == action) {
             Assert.isTrue(Objects.nonNull(request.getParams()) && !request.getParams().isEmpty(), "required token");
-            loginService.login(clientId, tenantId, request.getParams().getFirst());
+            loginService.login(clientId, oemId, request.getParams().getFirst());
         }
         // LOGOUT
         else if (Action.logout == action) {

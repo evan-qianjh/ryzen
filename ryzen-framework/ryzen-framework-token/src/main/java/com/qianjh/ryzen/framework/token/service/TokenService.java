@@ -18,26 +18,24 @@ public interface TokenService {
      * 创建刷新token
      *
      * @param oemId      OEM ID
-     * @param tenantId   租户ID
      * @param subjectId  主体ID
      * @param accountId  账户ID
      * @param duration   有效时长
      * @param privateKey 私钥
      * @return 刷新token
      */
-    RefreshToken generateRefreshToken(Long oemId, Long tenantId, Long subjectId, Long accountId, String accountName, Duration duration, RSAPrivateKey privateKey);
+    RefreshToken generateRefreshToken(Long oemId, Long subjectId, Long accountId, String accountName, Duration duration, RSAPrivateKey privateKey);
 
     /**
      * 创建刷新token
      *
      * @param oemId      OEM ID
-     * @param tenantId   租户ID
      * @param subjectId  主体ID
      * @param accountId  账户ID
      * @param privateKey 私钥
      * @return 刷新token
      */
-    RefreshToken generateRefreshToken(Long oemId, Long tenantId, Long subjectId, Long accountId, String accountName, RSAPrivateKey privateKey);
+    RefreshToken generateRefreshToken(Long oemId, Long subjectId, Long accountId, String accountName, RSAPrivateKey privateKey);
 
     /**
      * 创建访问token

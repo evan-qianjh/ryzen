@@ -49,7 +49,7 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
         ServerHttpRequest request = exchange.getRequest();
         ServerHttpResponse response = exchange.getResponse();
 
-        // tenant
+        // oem
         HttpHeaders headers = request.getHeaders();
         String tokenStr = headers.getFirst(HEADER_TOKEN_KEY);
         String oemIdStr = headers.getFirst(GatewayHeaderUserApp.OEM_ID);
@@ -86,7 +86,6 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
                 return Mono.empty();
             }
 
-            nextRequestBuilder.header(GatewayHeaderUserApp.TENANT_ID, tokenPayload.getTenantId());
             nextRequestBuilder.header(GatewayHeaderUserApp.ACCOUNT_ID, tokenPayload.getAccountId());
 
             // ACCOUNT_NAME 因为有中文乱码问题，这里需要base64.encode，下游需要base64.decode

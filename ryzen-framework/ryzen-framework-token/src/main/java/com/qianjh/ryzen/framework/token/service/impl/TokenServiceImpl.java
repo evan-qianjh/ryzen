@@ -40,7 +40,7 @@ public class TokenServiceImpl implements TokenService {
     private final JwtConfig jwtConfig;
 
     @Override
-    public RefreshToken generateRefreshToken(Long oemId, Long tenantId, Long subjectId, Long accountId, String accountName,
+    public RefreshToken generateRefreshToken(Long oemId, Long subjectId, Long accountId, String accountName,
                                              Duration duration, RSAPrivateKey privateKey) {
         // 构建token
         long generatedTime = System.currentTimeMillis();
@@ -50,7 +50,6 @@ public class TokenServiceImpl implements TokenService {
         TokenPayload payload = TokenPayload.builder()
                 .id(UUID.randomUUID().toString())
                 .oemId(IdUtils.toString(oemId))
-                .tenantId(IdUtils.toString(tenantId))
                 .subjectId(IdUtils.toString(subjectId))
                 .accountId(IdUtils.toString(accountId))
                 .accountName(accountName)
@@ -72,9 +71,9 @@ public class TokenServiceImpl implements TokenService {
     }
 
     @Override
-    public RefreshToken generateRefreshToken(Long oemId, Long tenantId, Long subjectId, Long accountId, String accountName, RSAPrivateKey privateKey) {
+    public RefreshToken generateRefreshToken(Long oemId, Long subjectId, Long accountId, String accountName, RSAPrivateKey privateKey) {
         Duration duration = Duration.ofDays(jwtConfig.getRefreshTokenDurationOfDays());
-        return generateRefreshToken(oemId, tenantId, subjectId, accountId, accountName, duration, privateKey);
+        return generateRefreshToken(oemId, subjectId, accountId, accountName, duration, privateKey);
     }
 
     @Override
@@ -92,7 +91,6 @@ public class TokenServiceImpl implements TokenService {
         TokenPayload payload = TokenPayload.builder()
                 .id(UUID.randomUUID().toString())
                 .oemId(tokenPayload.getOemId())
-                .tenantId(tokenPayload.getTenantId())
                 .subjectId(tokenPayload.getSubjectId())
                 .accountId(tokenPayload.getAccountId())
                 .accountName(tokenPayload.getAccountName())

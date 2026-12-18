@@ -38,10 +38,9 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
         - ryzen-plugin-oss [OSS]
         - ryzen-plugin-sms [短信]
     - ryzen-gateway [网关]
-        - ryzen-gateway-oem-app [OEM APP]
-        - ryzen-gateway-partner-open [合作方 OpenAPI]
-        - ryzen-gateway-saas-app [SaaS APP]
-        - ryzen-gateway-tenant-app [租户APP]
+        - ryzen-gateway-partner-open [Partner OpenAPI]
+        - ryzen-gateway-console-app [Console APP]
+        - ryzen-gateway-manage-app [Manage APP]
         - ryzen-gateway-user-app [用户APP]
         - ryzen-gateway-user-open [用户OpenAPI]
     - ryzen-user [用户]
@@ -52,9 +51,8 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
         - ryzen-user-lib-entity [数据库实体]
         - ryzen-user-lib-model [开放模型]
         - ryzen-user-lib-service [业务代码]
-    - ryzen-oem [OEM] （同ryzen-user）
-    - ryzen-saas [SaaS]（同ryzen-user）
-    - ryzen-tenant [租户]（同ryzen-user）
+    - ryzen-manage [Manage] （同ryzen-user）
+    - ryzen-console [Console]（同ryzen-user）
     - ryzen-ims [聚合聊天]
         - ryzen-ims-http [接口]
         - ryzen-ims-stream [事件流]
@@ -84,23 +82,20 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
 | /partner/open[/public]/** | 面向合作方 (如支付宝/微信支付回调、三方通知、合作系统) |
 | /user/app[/public]/**     | 面向用户APP接口                                        |
 | /user/open[/public]/**    | 面向用户OpenAPI接口                                    |
-| /tenant/app[/public]/**   | 面向租户APP接口                                        |
-| /oem/app[/public]/**      | 面向OEM APP接口                                        |
-| /saas/app[/public]/**     | 面向SaaS APP接口                                       |
+| /manage/app[/public]/**   | 面向管理系统 APP接口                                   |
+| /console/app[/public]/**  | 面向Console APP接口                                    |
 
 # 域名规则
 
-| 参与者 | 接入方式 | 域名                                                       | Controller前缀 | 备注       |
-|--------|----------|------------------------------------------------------------|----------------|------------|
-| 合作方 | Open API | https://partner-openapi.qianjh.com/{service}/{partner}/xxx | /partner/open  |            |
-| 用户端 | APP      | https://user-appapi.qianjh.com/{service}[/public]/xxx      | /user/app      |            |
-| 用户端 | Open API | https://user-openapi.qianjh.com/{service}[/public]/xxx     | /user/open     |            |
-| 租户端 | APP      | https://tenant-appapi.qianjh.com/{service}[/public]/xxx    | /tenant/app    |            |
-| 租户端 | APP      | https://tenant.qianjh.com/api/{service}[/public]/xxx       | /tenant/app    | 无跨域方式 |
-| OEM端  | APP      | https://oem-appapi.qianjh.com/{service}[/public]/xxx       | /oem/app       |            |
-| OEM端  | APP      | https://oem.qianjh.com/api/{service}[/public]/xxx          | /oem/app       | 无跨域方式 |
-| SaaS端 | APP      | https://saas-appapi.qianjh.com/{service}[/public]/xxx      | /saas/app      |            |
-| SaaS端 | APP      | https://saas.qianjh.com/api/{service}[/public]/xxx         | /saas/app      | 无跨域方式 |
+| 参与者  | 接入方式 | 域名                                                       | Controller前缀 | 备注       |
+|---------|----------|------------------------------------------------------------|----------------|------------|
+| 合作方  | OPEN     | https://partner-openapi.qianjh.com/{service}/{partner}/xxx | /partner/open  |            |
+| 用户端  | APP      | https://user-appapi.qianjh.com/{service}[/public]/xxx      | /user/app      |            |
+| 用户端  | OPEN     | https://user-openapi.qianjh.com/{service}[/public]/xxx     | /user/open     |            |
+| Manage  | APP      | https://manage-appapi.qianjh.com/{service}[/public]/xxx    | /manage/app    |            |
+| Manage  | APP      | https://manage.qianjh.com/api/{service}[/public]/xxx       | /manage/app    | 无跨域方式 |
+| Console | APP      | https://console-appapi.qianjh.com/{service}[/public]/xxx   | /console/app   |            |
+| Console | APP      | https://console.qianjh.com/api/{service}[/public]/xxx      | /console/app   | 无跨域方式 |
 
 # 代码公约
 
@@ -112,8 +107,8 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
 - 数据库查询（含连表查询）优先使用mybatis-plus/mybatis-plus-join，如果难以实现，在class Mapper上用注解实现，不用xml
 - 单表以外的复杂操作，不要在xxxService中直接操作，应该拔高一层去操作。例如：CreateAccountService.create() ->
   AccountService.create()/AccountSecretService.create()
-- Service应尽量做到跨Controller复用，业务系统service的方法入参一般都含（oemId, tenantId）。
-- 一般不用service.getById(id)，而是自己封装service.getById(oemId, tenantId, id),后者支持按照租户分库分表
+- Service应尽量做到跨Controller复用，业务系统service的方法入参一般都含（oemId）。
+- 一般不用service.getById(id)，而是自己封装service.getById(oemId, id),后者支持按照租户分库分表
 
 # RESTful
 
@@ -142,10 +137,6 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
 
 # TODO
 
-- 去Tenant概念。OEM对任何一种软件平台都是存在的抽象概念，而Tenant只是一种抽象，在不同的系统中对应不同主体，它不是一个具体的存在。例如：美发沙龙储值SaaS平台的tenant是入驻的美发沙龙，O2O SaaS平台的tenant可能是代理商。
-- 删除ryzen-oem
-- ryzen-saas -> ryzen-console
-- ryzen-tenant -> ryzen-manage
 - 接口鉴权
 - 操作留痕
 

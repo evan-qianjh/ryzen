@@ -10,22 +10,22 @@ import java.util.List;
  */
 public interface TopicManager {
 
-    void subscribe(Long tenantId, ChannelId clientId, String topicKey);
+    void subscribe(Long oemId, ChannelId clientId, String topicKey);
 
-    default void subscribe(Long tenantId, ChannelId clientId, List<String> topicKeys) {
+    default void subscribe(Long oemId, ChannelId clientId, List<String> topicKeys) {
         for (String topicKey : topicKeys) {
-            subscribe(tenantId, clientId, topicKey);
+            subscribe(oemId, clientId, topicKey);
         }
     }
 
-    void unsubscribe(Long tenantId, ChannelId clientId, String topicKey);
+    void unsubscribe(Long oemId, ChannelId clientId, String topicKey);
 
-    default void unsubscribe(Long tenantId, ChannelId clientId, List<String> topicKeys) {
+    default void unsubscribe(Long oemId, ChannelId clientId, List<String> topicKeys) {
         for (String topicKey : topicKeys) {
-            unsubscribe(tenantId, clientId, topicKey);
+            unsubscribe(oemId, clientId, topicKey);
         }
     }
 
-    void unsubscribe(Long tenantId, ChannelId clientId);
+    void unsubscribe(Long oemId, ChannelId clientId);
 
 }

@@ -240,7 +240,6 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
 
         //
         ServerHttpRequest nextRequest = request.mutate()
-                .header(GatewayHeaderUserOpen.TENANT_ID, String.valueOf(apiKey.getTenantId()))
                 .header(GatewayHeaderUserOpen.ACCOUNT_ID, String.valueOf(apiKey.getAccountId()))
                 .header(GatewayHeaderUserOpen.APIKEY_ID, String.valueOf(apiKey.getId()))
                 .build();

@@ -28,7 +28,7 @@ public abstract class _Controller {
     private static final int MAX_PAGE_SIZE = 100;
 
     /**
-     * 安全的页面大小。若默认的不满足，子类可以重写，参考_TenantController
+     * 安全的页面大小。若默认的不满足，子类可以重写
      *
      * @param pageSize 页面大小
      * @return limit

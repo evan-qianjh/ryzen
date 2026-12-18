@@ -17,17 +17,17 @@ public interface StreamExchangeClient {
      *
      * @param type     类型
      * @param body     报文
-     * @param tenantId 租户
+     * @param oemId    租户
      * @param <T>      报文泛型
      */
-    <T> void publish(String type, T body, Long tenantId);
+    <T> void publish(String type, T body, Long oemId);
 
     /**
      * 订阅
      *
      * @param type        类型
      * @param payloadJson 报文
-     * @param tenantId    租户
+     * @param oemId    租户
      */
-    void subscribe(String type, String payloadJson, Long tenantId);
+    void subscribe(String type, String payloadJson, Long oemId);
 }

@@ -55,7 +55,7 @@ public class MessageHandler extends SimpleChannelInboundHandler<WebSocketFrame> 
 //    public void channelActive(ChannelHandlerContext ctx) throws Exception {
 //        try {
 //            ClientManager.add(ctx.channel()); //  取不到IP,改为IdleHandler.HandshakeComplete
-//            WEBSOCKET_CONNECT_LOGGER.debug("[+][{}]->[{}], tenant={}, ip={}", ctx.channel().id().asShortText(), ClientManager.getOnline(), getTenantId(ctx), getClientIp(ctx));
+//            WEBSOCKET_CONNECT_LOGGER.debug("[+][{}]->[{}], oem={}, ip={}", ctx.channel().id().asShortText(), ClientManager.getOnline(), getOemId(ctx), getClientIp(ctx));
 //        } finally {
 //            super.channelActive(ctx);
 //        }
@@ -66,7 +66,7 @@ public class MessageHandler extends SimpleChannelInboundHandler<WebSocketFrame> 
 //    public void channelInactive(ChannelHandlerContext ctx) throws Exception {
 //        try {
 //            ClientManager.onClosed(ctx.channel());
-//            WEBSOCKET_CONNECT_LOGGER.debug("[-][{}]->[{}], tenant={}, ip={}", ctx.channel().id().asShortText(), ClientManager.getOnline(), getTenantId(ctx), getClientIp(ctx));
+//            WEBSOCKET_CONNECT_LOGGER.debug("[-][{}]->[{}], oem={}, ip={}", ctx.channel().id().asShortText(), ClientManager.getOnline(), getOemId(ctx), getClientIp(ctx));
 //        } finally {
 //            super.channelInactive(ctx);
 //        }
@@ -74,7 +74,7 @@ public class MessageHandler extends SimpleChannelInboundHandler<WebSocketFrame> 
 //
 //    @Override
 //    public void exceptionCaught(ChannelHandlerContext ctx, Throwable cause) throws Exception {
-//        WEBSOCKET_ERROR_LOGGER.error("[error] [{}], tenant={}, ip={}", ctx.channel().id().asShortText(), getTenantId(ctx), getClientIp(ctx), cause);
+//        WEBSOCKET_ERROR_LOGGER.error("[error] [{}], oem={}, ip={}", ctx.channel().id().asShortText(), getOemId(ctx), getClientIp(ctx), cause);
 //        ClientManager.close(ctx.channel());
 //
 //        // 往上层抛
@@ -151,7 +151,7 @@ public class MessageHandler extends SimpleChannelInboundHandler<WebSocketFrame> 
      */
     private void handleMessage(ChannelHandlerContext ctx, ChannelId clientId, String message) throws Exception {
         //
-        Long tenantId = getOemId(ctx);
+        Long oemId = getOemId(ctx);
 
         // ping
         if (PING.equalsIgnoreCase(message)) {
@@ -159,12 +159,12 @@ public class MessageHandler extends SimpleChannelInboundHandler<WebSocketFrame> 
         }
         // 信息
         else if (INFO.equalsIgnoreCase(message)) {
-            WEBSOCKET_RECEIVE_LOGGER.debug("tenantId={}, clientId={}, message={}", tenantId, clientId, message);
+            WEBSOCKET_RECEIVE_LOGGER.debug("oemId={}, clientId={}, message={}", oemId, clientId, message);
             respInfo(clientId);
         }
         // 已订阅
         else if (SUBSCRIBED.equalsIgnoreCase(message)) {
-            WEBSOCKET_RECEIVE_LOGGER.debug("tenantId={}, clientId={}, message={}", tenantId, clientId, message);
+            WEBSOCKET_RECEIVE_LOGGER.debug("oemId={}, clientId={}, message={}", oemId, clientId, message);
 //            SubscribeService subscribeService = SpringUtils.getApplicationContext().getBean(SubscribeService.class);
 //            List<?> subscribes = subscribeService.getSubscribed(clientId);
 //            MessageSender.send(clientId, GSON.toJson(subscribes), "resp subscribed");
@@ -180,13 +180,13 @@ public class MessageHandler extends SimpleChannelInboundHandler<WebSocketFrame> 
                 // 处理动作
                 if (request.getAction() != null) {
                     ActionHandler actionHandler = SpringUtils.getApplicationContext().getBean(ActionHandler.class);
-                    actionHandler.handle(ctx.channel(), tenantId, request);
+                    actionHandler.handle(ctx.channel(), oemId, request);
                 }
 
                 // 处理操作
                 if (StringUtils.isNotBlank(request.getProcess())) {
                     ProcessHandler processHandler = SpringUtils.getApplicationContext().getBean(ProcessHandler.class);
-                    processHandler.handle(clientId, tenantId, request);
+                    processHandler.handle(clientId, oemId, request);
                 }
             } catch (UnauthorizedException ue) {
                 String content = GSON.toJson(buildUnauthorizedResp(request));

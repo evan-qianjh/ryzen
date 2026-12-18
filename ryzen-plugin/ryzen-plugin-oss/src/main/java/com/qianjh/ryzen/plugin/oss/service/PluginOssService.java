@@ -23,7 +23,7 @@ public interface PluginOssService {
 
     /**
      * 获取对象地址
-     * e.g.: https://cdn.xxx.com/tenant/1/assets/thing/static/abc.jpg
+     * e.g.: https://cdn.xxx.com/oem/1/assets/thing/static/abc.jpg
      *
      * @param oemId      OEM ID
      * @param objectPath 路径

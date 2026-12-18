@@ -18,7 +18,6 @@ public class Apikey {
     @TableId
     private Long id;
     private Long oemId;
-    private Long tenantId;
     private Long accountId;
 
     private String apikey;

@@ -41,29 +41,29 @@ public class TopicManagerImpl implements TopicManager {
     }
 
     @Override
-    public void subscribe(Long tenantId, ChannelId clientId, String topicKey) {
+    public void subscribe(Long oemId, ChannelId clientId, String topicKey) {
         TopicMeta topicMeta = TopicMeta.ofKey(topicKey);
         Topic topic = getTopic(topicMeta.getName());
         if (topic.isNeedLogin() && !ClientManager.isLogin(clientId)) {
             throw new UnauthorizedException();
         }
-        topic.subscribe(tenantId, clientId, topicMeta);
+        topic.subscribe(oemId, clientId, topicMeta);
     }
 
     @Override
-    public void unsubscribe(Long tenantId, ChannelId clientId, String topicKey) {
+    public void unsubscribe(Long oemId, ChannelId clientId, String topicKey) {
         TopicMeta topicMeta = TopicMeta.ofKey(topicKey);
         Topic topic = getTopic(topicMeta.getName());
         if (topic.isNeedLogin() && !ClientManager.isLogin(clientId)) {
             throw new UnauthorizedException();
         }
-        topic.unsubscribe(tenantId, clientId, topicMeta);
+        topic.unsubscribe(oemId, clientId, topicMeta);
     }
 
     @Override
-    public void unsubscribe(Long tenantId, ChannelId clientId) {
+    public void unsubscribe(Long oemId, ChannelId clientId) {
         for (Topic topic : topics.values()) {
-            topic.unsubscribe(tenantId, clientId);
+            topic.unsubscribe(oemId, clientId);
         }
     }
 }

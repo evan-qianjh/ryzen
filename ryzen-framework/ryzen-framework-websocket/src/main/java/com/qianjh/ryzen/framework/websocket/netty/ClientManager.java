@@ -104,11 +104,11 @@ public final class ClientManager {
      * @param client 会话
      */
     public static void onClosed(Channel client) {
-        Long tenantId = HeaderHandler.getOemId(client);
+        Long oemId = HeaderHandler.getOemId(client);
 
         // 移除订阅
 //        TopicManager topicManager = SpringUtils.getApplicationContext().getBean(TopicManager.class);
-        topicManager.unsubscribe(tenantId, client.id());
+        topicManager.unsubscribe(oemId, client.id());
 
         // 登出
 //        LoginService loginService = SpringUtils.getApplicationContext().getBean(LoginService.class);

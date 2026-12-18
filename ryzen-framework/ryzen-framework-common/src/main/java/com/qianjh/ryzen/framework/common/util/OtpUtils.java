@@ -32,14 +32,14 @@ public final class OtpUtils {
     /**
      * 缓存缓存Key
      *
-     * @param tenantId 租户ID
+     * @param oemId 租户ID
      * @param scene    场景
      * @param channel  渠道
      * @param address  地址
      * @return cache key
      */
-    public static String buildCacheKey(Long tenantId, String scene, String channel, String address) {
+    public static String buildCacheKey(Long oemId, String scene, String channel, String address) {
         String dataKey = Md5Utils.encrypt(String.format("%s:%s:%s", scene, channel, address));
-        return String.format("otp:%s:%s", tenantId, dataKey);
+        return String.format("otp:%s:%s", oemId, dataKey);
     }
 }

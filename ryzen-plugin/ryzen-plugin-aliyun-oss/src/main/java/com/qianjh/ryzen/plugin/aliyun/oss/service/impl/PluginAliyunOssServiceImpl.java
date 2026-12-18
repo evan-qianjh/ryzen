@@ -186,9 +186,9 @@ public class PluginAliyunOssServiceImpl extends ServiceImpl<PluginAliyunOssMappe
 
     /**
      * 租户模板
-     * oem/1/tenant/1/user/1/avatar/20261007/abcdefg123456.png
+     * oem/1/user/1/avatar/20261007/abcdefg123456.png
      */
-    private static final String SAAS_OBJECT_KEY = "oem/{oemId}/tenant/{tenantId}/{domain}/{domainId}/{category}/{date}/{objectName}";
+    private static final String SAAS_OBJECT_KEY = "oem/{oemId}/{domain}/{domainId}/{category}/{date}/{objectName}";
 
     /**
      * 混合模板
@@ -197,7 +197,7 @@ public class PluginAliyunOssServiceImpl extends ServiceImpl<PluginAliyunOssMappe
     private static final String MIXED_OBJECT_KEY = "{category}/{date}/{objectName}";
 
     @Override
-    public AliyunOssUploadToken createToken(Long oemId, Long tenantId, String domain, Long domainId, String category, String fileName) {
+    public AliyunOssUploadToken createToken(Long oemId, String domain, Long domainId, String category, String fileName) {
         Assert.isTrue(StringUtils.isNotBlank(category), IllegalArgumentException.class.getSimpleName());
         Assert.isTrue(StringUtils.isNotBlank(fileName), IllegalArgumentException.class.getSimpleName());
 
@@ -213,7 +213,6 @@ public class PluginAliyunOssServiceImpl extends ServiceImpl<PluginAliyunOssMappe
         // replace
         String objectKey = SAAS_OBJECT_KEY
                 .replace("{oemId}", String.valueOf(oemId))
-                .replace("{tenantId}", String.valueOf(tenantId))
                 .replace("{domain}", domain)
                 .replace("{domainId}", String.valueOf(domainId))
                 .replace("{category}", category)

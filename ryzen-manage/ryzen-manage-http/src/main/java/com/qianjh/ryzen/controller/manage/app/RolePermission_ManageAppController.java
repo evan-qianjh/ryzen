@@ -67,7 +67,6 @@ public class RolePermission_ManageAppController extends _ManageAppController {
                               //
                               @RequestBody @Validated PostRolePermissionReq body) {
         Role role = roleService.getById(oemId, body.getRoleId());
-//        Permission permission = permissionService.getById(oemId, tenantId, body.getPermissionId());
         Permission permission = permissionService.getById(body.getPermissionId());
         if (role == null || permission == null) {
             return Resp.failure(McUtils.i18n(RespMc.ILLEGAL_ARGUMENT));

@@ -19,7 +19,7 @@ public interface Topic {
 
     /**
      * 注意：此容器是所有实现类共享的全局对象
-     * Map<tenantId, Map<clientId, Set<topicKey>>>
+     * Map<oemId, Map<clientId, Set<topicKey>>>
      */
     Map<Long, Map<ChannelId, Set<String>>> SUBSCRIBERS = new ConcurrentHashMap<>();
 
@@ -40,12 +40,12 @@ public interface Topic {
     /**
      * 订阅
      *
-     * @param tenantId  租户
+     * @param oemId  租户
      * @param clientId  会话
      * @param topicMeta 信息
      */
-    default void subscribe(Long tenantId, ChannelId clientId, TopicMeta topicMeta) {
-        Map<ChannelId, Set<String>> subscribers = SUBSCRIBERS.computeIfAbsent(tenantId, key -> new ConcurrentHashMap<>());
+    default void subscribe(Long oemId, ChannelId clientId, TopicMeta topicMeta) {
+        Map<ChannelId, Set<String>> subscribers = SUBSCRIBERS.computeIfAbsent(oemId, key -> new ConcurrentHashMap<>());
         // 订阅
         Set<String> subscribes = subscribers.computeIfAbsent(clientId, key -> new HashSet<>());
         // add
@@ -53,28 +53,28 @@ public interface Topic {
         log().debug("subscribes : subscribe ::: size={}", subscribes.size());
 
         //
-        onSubscribe(tenantId, clientId, topicMeta);
+        onSubscribe(oemId, clientId, topicMeta);
     }
 
     /**
      * 订阅
      *
-     * @param tenantId  租户
+     * @param oemId  租户
      * @param clientId  会话
      * @param topicMeta 信息
      */
-    default void onSubscribe(Long tenantId, ChannelId clientId, TopicMeta topicMeta) {
+    default void onSubscribe(Long oemId, ChannelId clientId, TopicMeta topicMeta) {
     }
 
     /**
      * 取消订阅
      *
-     * @param tenantId  租户
+     * @param oemId  租户
      * @param clientId  会话
      * @param topicMeta 信息
      */
-    default void unsubscribe(Long tenantId, ChannelId clientId, TopicMeta topicMeta) {
-        Map<ChannelId, Set<String>> subscribers = SUBSCRIBERS.get(tenantId);
+    default void unsubscribe(Long oemId, ChannelId clientId, TopicMeta topicMeta) {
+        Map<ChannelId, Set<String>> subscribers = SUBSCRIBERS.get(oemId);
         if (subscribers == null || subscribers.isEmpty()) {
             return;
         }
@@ -86,50 +86,50 @@ public interface Topic {
 
         log().debug("subscribes : unsubscribe ::: size={}", subscribes.size());
         //
-        onUnsubscribe(tenantId, clientId, topicMeta);
+        onUnsubscribe(oemId, clientId, topicMeta);
     }
 
     /**
      * 取消订阅
      *
-     * @param tenantId  租户
+     * @param oemId  租户
      * @param clientId  会话
      * @param topicMeta 信息
      */
-    default void onUnsubscribe(Long tenantId, ChannelId clientId, TopicMeta topicMeta) {
+    default void onUnsubscribe(Long oemId, ChannelId clientId, TopicMeta topicMeta) {
 
     }
 
     /**
      * 取消订阅
      *
-     * @param tenantId 租户
+     * @param oemId 租户
      * @param clientId 会话
      */
-    default void unsubscribe(Long tenantId, ChannelId clientId) {
-        Map<ChannelId, Set<String>> subscribers = SUBSCRIBERS.get(tenantId);
+    default void unsubscribe(Long oemId, ChannelId clientId) {
+        Map<ChannelId, Set<String>> subscribers = SUBSCRIBERS.get(oemId);
         if (subscribers == null || subscribers.isEmpty()) {
             return;
         }
         subscribers.remove(clientId);
 
         //
-        onUnsubscribe(tenantId, clientId);
+        onUnsubscribe(oemId, clientId);
     }
 
-    default void onUnsubscribe(Long tenantId, ChannelId clientId) {
+    default void onUnsubscribe(Long oemId, ChannelId clientId) {
 
     }
 
     /**
      * 获取订阅者
      *
-     * @param tenantId  租户
+     * @param oemId  租户
      * @param topicMeta 订阅
      * @return 订阅者
      */
-    default List<ChannelId> getSubscribers(Long tenantId, TopicMeta topicMeta) {
-        Map<ChannelId, Set<String>> subscribers = SUBSCRIBERS.get(tenantId);
+    default List<ChannelId> getSubscribers(Long oemId, TopicMeta topicMeta) {
+        Map<ChannelId, Set<String>> subscribers = SUBSCRIBERS.get(oemId);
         if (subscribers == null || subscribers.isEmpty()) {
             return Collections.emptyList();
         }
@@ -144,18 +144,18 @@ public interface Topic {
     /**
      * 获取指定账户的订阅者
      *
-     * @param tenantId   租户
+     * @param oemId   租户
      * @param accountIds 账户
      * @param topicMeta  订阅
      * @return 订阅者
      */
-    default List<ChannelId> getSubscribers(Long tenantId, Set<Long> accountIds, TopicMeta topicMeta) {
+    default List<ChannelId> getSubscribers(Long oemId, Set<Long> accountIds, TopicMeta topicMeta) {
         //
         if (accountIds == null || accountIds.isEmpty()) {
             return Collections.emptyList();
         }
         //
-        return getSubscribers(tenantId, topicMeta)
+        return getSubscribers(oemId, topicMeta)
                 .stream().filter(e -> {
                     Long accountId = ClientManager.getLongAttrVal(e, ClientManager.ATTR_ACCOUNT_ID);
                     if (accountId == null) {
@@ -169,15 +169,15 @@ public interface Topic {
     /**
      * 获取指定账户的订阅者
      *
-     * @param tenantId  租户ID
+     * @param oemId  租户ID
      * @param accountId 账户
      * @param topicMeta 订阅
      * @return 订阅者
      */
-    default List<ChannelId> getSubscribers(Long tenantId, Long accountId, TopicMeta topicMeta) {
+    default List<ChannelId> getSubscribers(Long oemId, Long accountId, TopicMeta topicMeta) {
         if (accountId == null) {
             return Collections.emptyList();
         }
-        return getSubscribers(tenantId, Set.of(accountId), topicMeta);
+        return getSubscribers(oemId, Set.of(accountId), topicMeta);
     }
 }

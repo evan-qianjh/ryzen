@@ -1,6 +1,6 @@
 <mxfile host="Electron">
   <diagram name="Page-1" id="0Wk6h5Bek8FU5cK3-LzH">
-    <mxGraphModel dx="2003" dy="103" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="2054" dy="101" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -44,51 +44,51 @@
             <mxPoint as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--58" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;" value="openapi" vertex="1">
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--58" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;" value="user&amp;nbsp;&lt;div&gt;openapi&lt;/div&gt;" vertex="1">
           <mxGeometry height="80" width="80" x="137" y="1467" as="geometry" />
         </mxCell>
         <mxCell id="0vgt2nt6cXvbIFz3SmU--99" edge="1" parent="1" source="0vgt2nt6cXvbIFz3SmU--63" style="edgeStyle=entityRelationEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="0vgt2nt6cXvbIFz3SmU--94">
           <mxGeometry relative="1" x="0.0009" as="geometry" />
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--100" connectable="0" parent="0vgt2nt6cXvbIFz3SmU--99" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="/tenant/app" vertex="1">
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--100" connectable="0" parent="0vgt2nt6cXvbIFz3SmU--99" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="/manage/app" vertex="1">
           <mxGeometry relative="1" x="-0.0537" y="-2" as="geometry">
             <mxPoint x="-39" y="11" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--63" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="ryzen-gateway-tenant-app" vertex="1">
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--63" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="ryzen-gateway-manage-app" vertex="1">
           <mxGeometry height="60" width="200" x="524" y="1623" as="geometry" />
         </mxCell>
         <mxCell id="0vgt2nt6cXvbIFz3SmU--64" edge="1" parent="1" source="0vgt2nt6cXvbIFz3SmU--66" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="0vgt2nt6cXvbIFz3SmU--63">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--65" connectable="0" parent="0vgt2nt6cXvbIFz3SmU--64" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" value="&lt;div&gt;https://tenant.qianjh.com/api/{service}[/public]/**&lt;/div&gt;" vertex="1">
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--65" connectable="0" parent="0vgt2nt6cXvbIFz3SmU--64" style="edgeLabel;html=1;align=left;verticalAlign=middle;resizable=0;points=[];" value="&lt;div&gt;https://manage.qianjh.com/api/{service}[/public]/**&lt;/div&gt;" vertex="1">
           <mxGeometry relative="1" x="0.162" y="2" as="geometry">
             <mxPoint x="-156" y="-18" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--66" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;" value="tenant app&lt;br&gt;网页" vertex="1">
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--66" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;" value="manage app&lt;br&gt;网页" vertex="1">
           <mxGeometry height="80" width="80" x="137" y="1613" as="geometry" />
         </mxCell>
         <mxCell id="0vgt2nt6cXvbIFz3SmU--101" edge="1" parent="1" source="0vgt2nt6cXvbIFz3SmU--74" style="edgeStyle=entityRelationEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="0vgt2nt6cXvbIFz3SmU--94">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--102" connectable="0" parent="0vgt2nt6cXvbIFz3SmU--101" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="/oem/app" vertex="1">
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--102" connectable="0" parent="0vgt2nt6cXvbIFz3SmU--101" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="/console/app" vertex="1">
           <mxGeometry relative="1" x="-0.5054" as="geometry">
             <mxPoint x="11" y="-14" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--74" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="ryzen-gateway-oem-app" vertex="1">
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--74" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="ryzen-gateway-console-app" vertex="1">
           <mxGeometry height="60" width="200" x="524" y="1769" as="geometry" />
         </mxCell>
         <mxCell id="0vgt2nt6cXvbIFz3SmU--75" edge="1" parent="1" source="0vgt2nt6cXvbIFz3SmU--77" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="0vgt2nt6cXvbIFz3SmU--74">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--76" connectable="0" parent="0vgt2nt6cXvbIFz3SmU--75" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;div style=&quot;text-align: left;&quot;&gt;https://oem.qianjh.com/api/{service}[/public]/**&lt;/div&gt;" vertex="1">
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--76" connectable="0" parent="0vgt2nt6cXvbIFz3SmU--75" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;div style=&quot;text-align: left;&quot;&gt;https://console.qianjh.com/api/{service}[/public]/**&lt;/div&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.1316" as="geometry">
             <mxPoint x="9" y="-16" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--77" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;" value="oem app&lt;br&gt;网页" vertex="1">
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--77" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;" value="console app&lt;br&gt;网页" vertex="1">
           <mxGeometry height="80" width="80" x="137" y="1759" as="geometry" />
         </mxCell>
         <mxCell id="0vgt2nt6cXvbIFz3SmU--78" edge="1" parent="1" source="0vgt2nt6cXvbIFz3SmU--80" style="rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="0vgt2nt6cXvbIFz3SmU--47">
@@ -105,42 +105,39 @@
         <mxCell id="0vgt2nt6cXvbIFz3SmU--103" edge="1" parent="1" source="0vgt2nt6cXvbIFz3SmU--90" style="edgeStyle=entityRelationEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;" target="0vgt2nt6cXvbIFz3SmU--94">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--104" connectable="0" parent="0vgt2nt6cXvbIFz3SmU--103" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="/saas/app" vertex="1">
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--104" connectable="0" parent="0vgt2nt6cXvbIFz3SmU--103" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="/partner/app" vertex="1">
           <mxGeometry relative="1" x="-0.6342" y="2" as="geometry">
-            <mxPoint x="35" y="-5" as="offset" />
+            <mxPoint x="16" y="-11" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--90" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="ryzen-gateway-saas-app" vertex="1">
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--90" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="ryzen-gateway-partner-open" vertex="1">
           <mxGeometry height="60" width="200" x="524" y="1915" as="geometry" />
         </mxCell>
         <mxCell id="0vgt2nt6cXvbIFz3SmU--91" edge="1" parent="1" source="0vgt2nt6cXvbIFz3SmU--93" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" target="0vgt2nt6cXvbIFz3SmU--90">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--92" connectable="0" parent="0vgt2nt6cXvbIFz3SmU--91" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;text-align: left;&quot;&gt;https://saas.qianjh.com/api/{service}[/public]/**&lt;/span&gt;" vertex="1">
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--92" connectable="0" parent="0vgt2nt6cXvbIFz3SmU--91" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" value="&lt;span style=&quot;text-align: left;&quot;&gt;https://partner-openapi.qianjh.com/{service}[/public]/**&lt;/span&gt;" vertex="1">
           <mxGeometry relative="1" x="-0.3713" y="-2" as="geometry">
             <mxPoint x="45" y="-16" as="offset" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--93" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;" value="saas app&lt;br&gt;网页" vertex="1">
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--93" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;fillColor=#e1d5e7;strokeColor=#9673a6;" value="partner&amp;nbsp;&lt;div&gt;openapi&lt;/div&gt;" vertex="1">
           <mxGeometry height="80" width="80" x="140" y="1905" as="geometry" />
         </mxCell>
         <mxCell id="0vgt2nt6cXvbIFz3SmU--94" parent="1" style="swimlane;startSize=0;dashed=1;" value="" vertex="1">
           <mxGeometry height="473" width="270" x="951" y="1416" as="geometry" />
         </mxCell>
         <mxCell id="0vgt2nt6cXvbIFz3SmU--52" parent="0vgt2nt6cXvbIFz3SmU--94" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="ryzen-user-http" vertex="1">
-          <mxGeometry height="60" width="200" x="35" y="27" as="geometry" />
+          <mxGeometry height="60" width="200" x="35" y="73" as="geometry" />
         </mxCell>
         <mxCell id="0vgt2nt6cXvbIFz3SmU--53" parent="0vgt2nt6cXvbIFz3SmU--94" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;" value="ryzen-xxx-http" vertex="1">
-          <mxGeometry height="60" width="200" x="35" y="383" as="geometry" />
+          <mxGeometry height="60" width="200" x="35" y="340" as="geometry" />
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--67" parent="0vgt2nt6cXvbIFz3SmU--94" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="ryzen-tenant-http" vertex="1">
-          <mxGeometry height="60" width="200" x="35" y="116" as="geometry" />
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--67" parent="0vgt2nt6cXvbIFz3SmU--94" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="ryzen-manage-http" vertex="1">
+          <mxGeometry height="60" width="200" x="35" y="162" as="geometry" />
         </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--81" parent="0vgt2nt6cXvbIFz3SmU--94" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="ryzen-oem-http" vertex="1">
-          <mxGeometry height="60" width="200" x="35" y="205" as="geometry" />
-        </mxCell>
-        <mxCell id="0vgt2nt6cXvbIFz3SmU--82" parent="0vgt2nt6cXvbIFz3SmU--94" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="ryzen-saas-http" vertex="1">
-          <mxGeometry height="60" width="200" x="35" y="294" as="geometry" />
+        <mxCell id="0vgt2nt6cXvbIFz3SmU--81" parent="0vgt2nt6cXvbIFz3SmU--94" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" value="ryzen-console-http" vertex="1">
+          <mxGeometry height="60" width="200" x="35" y="251" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>

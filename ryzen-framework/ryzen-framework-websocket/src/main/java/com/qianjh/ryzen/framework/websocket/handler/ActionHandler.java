@@ -13,8 +13,8 @@ public interface ActionHandler {
      * 处理
      *
      * @param client   客户端
-     * @param tenantId 租户ID
+     * @param oemId    OEM
      * @param request  请求
      */
-    void handle(Channel client, Long tenantId, RequestMessage request);
+    void handle(Channel client, Long oemId, RequestMessage request);
 }
