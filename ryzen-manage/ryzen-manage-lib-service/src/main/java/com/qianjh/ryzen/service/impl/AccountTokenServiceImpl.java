@@ -48,7 +48,7 @@ public class AccountTokenServiceImpl extends ServiceImpl<AccountTokenMapper, Acc
 
     @Override
     public RefreshToken generateRefreshToken(Account account, RSAPrivateKey privateKey, ClientInfo clientInfo) {
-        return tokenService.generateRefreshToken(account.getOemId(), null, null, account.getId(), account.getUsername(), privateKey);
+        return tokenService.generateRefreshToken(account.getOemId(), null, account.getId(), account.getUsername(), privateKey);
     }
 
     @Override
