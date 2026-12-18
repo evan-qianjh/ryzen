@@ -25,7 +25,6 @@ public class MatchTagImAccount {
     @TableId(type = IdType.ASSIGN_ID)
     private Long id;
     private Long oemId;
-    private Long tenantId;
 
     private Long matchTagId;
     private Long imAccountId;

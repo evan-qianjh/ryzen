@@ -19,6 +19,6 @@ public class ImMessageReadPublisherImpl implements ImMessageRead.Publisher {
                 .type(getType())
                 .body(body)
                 .build();
-        producer.publish(payload, IdUtils.toString(body.getId()), body.getTenantId());
+        producer.publish(payload, IdUtils.toString(body.getId()), body.getOemId());
     }
 }

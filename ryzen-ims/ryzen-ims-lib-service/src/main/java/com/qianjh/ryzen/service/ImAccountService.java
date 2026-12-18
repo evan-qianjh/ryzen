@@ -2,21 +2,21 @@ package com.qianjh.ryzen.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.qianjh.ryzen.entity.ImAccount;
+import com.qianjh.ryzen.framework.common.dto.Operator;
 import com.qianjh.ryzen.ims.enums.ImAccountAssignStatus;
 import com.qianjh.ryzen.ims.enums.ImAccountExecutorStatus;
 import com.qianjh.ryzen.ims.enums.ImType;
-import com.qianjh.ryzen.framework.common.dto.Operator;
-import com.qianjh.ryzen.service.dto.TenantPostImAccountReq;
+import com.qianjh.ryzen.service.dto.ManagePostImAccountReq;
 
 public interface ImAccountService extends IService<ImAccount> {
 
-    ImAccount getById(Long oemId, Long tenantId, Long id);
+    ImAccount getById(Long oemId, Long id);
 
     ImAccount getByUk(ImType imType, String accountCode);
 
     ImAccount getByAssignmentId(Long assignmentId);
 
-    ImAccount create(Long oemId, Long tenantId, TenantPostImAccountReq body, Operator operator);
+    ImAccount create(Long oemId, ManagePostImAccountReq body, Operator operator);
 
     boolean updateAssignStatus(ImAccount entity, ImAccountAssignStatus before, ImAccountAssignStatus after, Operator operator);
 

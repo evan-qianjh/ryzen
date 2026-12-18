@@ -36,28 +36,27 @@ public class ImMessageFillReceiptSubscriberImpl implements ImMessageFillReceipt.
     public void subscribe(ImMessageFillReceipt.Body body) {
         log.debug("消费 ImMessageFillReceipt ::: {}", body);
         Long oemId = body.getOemId();
-        Long tenantId = body.getTenantId();
 
-        ImMessage imMessage = imMessageService.getById(oemId, tenantId, body.getId());
+        ImMessage imMessage = imMessageService.getById(oemId, body.getId());
         if (imMessage == null) {
             log.error("ImMessage不存在 ::: {}", body);
             return;
         }
 
-        ImConversation imConversation = imConversationService.getById(oemId, tenantId, imMessage.getConversationId());
+        ImConversation imConversation = imConversationService.getById(oemId, imMessage.getConversationId());
         if (imConversation == null) {
             log.error("ImConversation不存在 ::: {}", body);
             return;
         }
 
-        ImAccount imAccount = imAccountService.getById(oemId, tenantId, imConversation.getImAccountId());
+        ImAccount imAccount = imAccountService.getById(oemId, imConversation.getImAccountId());
         if (imAccount == null) {
             log.error("ImAccount不存在 ::: {}", body);
             return;
         }
 
         // 对话标签
-        List<String> matchTags = matchTagImAccountService.getByImAccountWithMatchTag(oemId, tenantId, imAccount.getId())
+        List<String> matchTags = matchTagImAccountService.getByImAccountWithMatchTag(oemId, imAccount.getId())
                 .stream().map(MatchTagImAccountWithMatchTagView::getTag).toList();
 
         // build conversation

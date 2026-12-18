@@ -108,10 +108,10 @@ springdoc:
       display-name: '命令行'
       paths-to-match:
         - '/cli/**'
-    - group: 'tenant-app'
-      display-name: '租户-APP'
+    - group: 'manage-app'
+      display-name: 'Manage-APP'
       paths-to-match:
-        - '/tenant/app/**'
+        - '/manage/app/**'
 
 ryzen:
   scheduler:

@@ -2,19 +2,19 @@ package com.qianjh.ryzen.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.qianjh.ryzen.entity.MatchTag;
-import com.qianjh.ryzen.service.dto.TenantPatchMatchTagReq;
-import com.qianjh.ryzen.service.dto.TenantPostMatchTagReq;
+import com.qianjh.ryzen.service.dto.ManagePatchMatchTagReq;
+import com.qianjh.ryzen.service.dto.ManagePostMatchTagReq;
 
 import java.util.List;
 
 public interface MatchTagService extends IService<MatchTag> {
-    MatchTag getById(Long oemId, Long tenantId, Long id);
+    MatchTag getById(Long oemId, Long id);
 
-    MatchTag getByUk(Long oemId, Long tenantId, String tag);
+    MatchTag getByUk(Long oemId, String tag);
 
-    List<MatchTag> listByIds(Long oemId, Long tenantId, List<Long> ids);
+    List<MatchTag> listByIds(Long oemId, List<Long> ids);
 
-    MatchTag create(Long oemId, Long tenantId, TenantPostMatchTagReq body);
+    MatchTag create(Long oemId, ManagePostMatchTagReq body);
 
-    boolean patch(MatchTag entity, TenantPatchMatchTagReq body);
+    boolean patch(MatchTag entity, ManagePatchMatchTagReq body);
 }

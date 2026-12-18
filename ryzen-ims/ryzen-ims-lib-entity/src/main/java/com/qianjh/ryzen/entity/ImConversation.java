@@ -25,7 +25,6 @@ public class ImConversation {
     @TableId(type = IdType.ASSIGN_ID)
     private Long id;
     private Long oemId;
-    private Long tenantId;
 
     // IM账户
     private Long imAccountId;

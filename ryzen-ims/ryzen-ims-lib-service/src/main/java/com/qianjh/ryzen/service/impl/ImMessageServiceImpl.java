@@ -27,19 +27,17 @@ public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage
     private final ImMessageFillReceipt.Publisher imMessageFillReceiptPublisher;
 
     @Override
-    public ImMessage getById(Long oemId, Long tenantId, Long id) {
+    public ImMessage getById(Long oemId, Long id) {
         return getOne(new LambdaQueryWrapper<ImMessage>()
                 .eq(ImMessage::getOemId, oemId)
-                .eq(ImMessage::getTenantId, tenantId)
                 .eq(ImMessage::getId, id)
         );
     }
 
     @Override
-    public ImMessage getByUk(Long oemId, Long tenantId, Long conversationId, String code) {
+    public ImMessage getByUk(Long oemId, Long conversationId, String code) {
         return getOne(new LambdaQueryWrapper<ImMessage>()
                 .eq(ImMessage::getOemId, oemId)
-                .eq(ImMessage::getTenantId, tenantId)
                 .eq(ImMessage::getConversationId, conversationId)
                 .eq(ImMessage::getMessageCode, code)
         );
@@ -53,7 +51,6 @@ public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage
 
         ImMessage entity = ImMessage.builder()
                 .oemId(imAccount.getOemId())
-                .tenantId(imAccount.getTenantId())
                 .conversationId(conversation.getId())
                 .messageCode(messageCode)
                 .messageSeq(IdUtils.ofString(messageCode))
@@ -72,7 +69,6 @@ public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage
         imMessageCreatedPublisher.publish(ImMessageCreated.Body.builder()
                 .id(entity.getId())
                 .oemId(entity.getOemId())
-                .tenantId(entity.getTenantId())
                 .build());
         return entity;
     }
@@ -80,7 +76,7 @@ public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage
     @Transactional(rollbackFor = Exception.class)
     @Override
     public ImMessage createIfAbsent(ImAccount imAccount, ImConversation conversation, SchedulerToAppReportMessage.Body message) {
-        ImMessage entity = getByUk(imAccount.getOemId(), imAccount.getTenantId(), conversation.getId(), message.messageCode());
+        ImMessage entity = getByUk(imAccount.getOemId(), conversation.getId(), message.messageCode());
         if (entity != null) {
             return entity;
         }
@@ -93,7 +89,6 @@ public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage
         ImMessage entity = ImMessage.builder()
                 .id(task.getId()) // 必须如此，与ws发送预览id对应
                 .oemId(task.getOemId())
-                .tenantId(task.getTenantId())
                 .conversationId(task.getConversationId())
                 .messageCode(imReceiptCode)
                 .messageSeq(IdUtils.ofString(imReceiptCode))
@@ -114,7 +109,6 @@ public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage
         imMessageCreatedPublisher.publish(ImMessageCreated.Body.builder()
                 .id(entity.getId())
                 .oemId(entity.getOemId())
-                .tenantId(entity.getTenantId())
                 .build());
         return entity;
     }
@@ -122,7 +116,7 @@ public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage
     @Transactional(rollbackFor = Exception.class)
     @Override
     public ImMessage createByReceiptIfAbsent(SchedulerTask task, String imReceiptCode) {
-        ImMessage entity = getByUk(task.getOemId(), task.getTenantId(), task.getConversationId(), imReceiptCode);
+        ImMessage entity = getByUk(task.getOemId(), task.getConversationId(), imReceiptCode);
         if (entity != null) {
             return entity;
         }
@@ -139,14 +133,12 @@ public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage
                 //
                 .eq(ImMessage::getId, entity.getId())
                 .eq(ImMessage::getOemId, entity.getOemId())
-                .eq(ImMessage::getTenantId, entity.getTenantId())
                 .update();
 
         // 发布事件
         imMessageFillReceiptPublisher.publish(ImMessageFillReceipt.Body.builder()
                 .id(entity.getId())
                 .oemId(entity.getOemId())
-                .tenantId(entity.getTenantId())
                 .build()
         );
     }
@@ -160,7 +152,6 @@ public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage
                 //
                 .eq(ImMessage::getId, entity.getId())
                 .eq(ImMessage::getOemId, entity.getOemId())
-                .eq(ImMessage::getTenantId, entity.getTenantId())
                 .isNull(ImMessage::getReadTime)
                 .update();
         if (success) {
@@ -168,7 +159,6 @@ public class ImMessageServiceImpl extends ServiceImpl<ImMessageMapper, ImMessage
             imMessageReadPublisher.publish(ImMessageRead.Body.builder()
                     .id(entity.getId())
                     .oemId(entity.getOemId())
-                    .tenantId(entity.getTenantId())
                     .time(DateTimeUtils.getTime(now))
                     .build());
         }

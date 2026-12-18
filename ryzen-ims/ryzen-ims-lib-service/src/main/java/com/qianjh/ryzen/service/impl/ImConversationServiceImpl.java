@@ -16,19 +16,17 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class ImConversationServiceImpl extends ServiceImpl<ImConversationMapper, ImConversation> implements ImConversationService {
     @Override
-    public ImConversation getById(Long oemId, Long tenantId, Long id) {
+    public ImConversation getById(Long oemId, Long id) {
         return getOne(new LambdaQueryWrapper<ImConversation>()
                 .eq(ImConversation::getOemId, oemId)
-                .eq(ImConversation::getTenantId, tenantId)
                 .eq(ImConversation::getId, id)
         );
     }
 
     @Override
-    public ImConversation getByUk(Long oemId, Long tenantId, Long imAccountId, String code) {
+    public ImConversation getByUk(Long oemId, Long imAccountId, String code) {
         return getOne(new LambdaQueryWrapper<ImConversation>()
                 .eq(ImConversation::getOemId, oemId)
-                .eq(ImConversation::getTenantId, tenantId)
                 .eq(ImConversation::getImAccountId, imAccountId)
                 .eq(ImConversation::getCode, code)
         );
@@ -39,7 +37,6 @@ public class ImConversationServiceImpl extends ServiceImpl<ImConversationMapper,
     public ImConversation create(ImAccount imAccount, String code, String title, String subTitle, String avatar) {
         ImConversation entity = ImConversation.builder()
                 .oemId(imAccount.getOemId())
-                .tenantId(imAccount.getTenantId())
                 .imAccountId(imAccount.getId())
                 .code(code)
 
@@ -63,7 +60,7 @@ public class ImConversationServiceImpl extends ServiceImpl<ImConversationMapper,
     @Transactional(rollbackFor = Exception.class)
     @Override
     public ImConversation createIfAbsent(ImAccount imAccount, String code, String title, String subTitle, String avatar) {
-        ImConversation entity = getByUk(imAccount.getOemId(), imAccount.getTenantId(), imAccount.getId(), code);
+        ImConversation entity = getByUk(imAccount.getOemId(), imAccount.getId(), code);
         if (entity != null) {
             return entity;
         }
@@ -86,7 +83,6 @@ public class ImConversationServiceImpl extends ServiceImpl<ImConversationMapper,
                 // where
                 .eq(ImConversation::getId, entity.getId())
                 .eq(ImConversation::getOemId, entity.getOemId())
-                .eq(ImConversation::getTenantId, entity.getTenantId())
                 //
                 .update();
     }
@@ -99,7 +95,6 @@ public class ImConversationServiceImpl extends ServiceImpl<ImConversationMapper,
                 //
                 .eq(ImConversation::getId, entity.getId())
                 .eq(ImConversation::getOemId, entity.getOemId())
-                .eq(ImConversation::getTenantId, entity.getTenantId())
                 //
                 .update();
     }

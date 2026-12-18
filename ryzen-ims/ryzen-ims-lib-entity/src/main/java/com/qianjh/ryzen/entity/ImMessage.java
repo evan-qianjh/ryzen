@@ -21,7 +21,6 @@ public class ImMessage {
     @TableId(type = IdType.ASSIGN_ID)
     private Long id;
     private Long oemId;
-    private Long tenantId;
 
     // 对话
     private Long conversationId;

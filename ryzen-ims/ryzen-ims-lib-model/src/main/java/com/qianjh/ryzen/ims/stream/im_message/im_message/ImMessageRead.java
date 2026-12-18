@@ -27,7 +27,6 @@ public interface ImMessageRead<T> extends ImMessage<T> {
     class Body {
         private Long id;
         private Long oemId;
-        private Long tenantId;
         private Long time;
     }
 

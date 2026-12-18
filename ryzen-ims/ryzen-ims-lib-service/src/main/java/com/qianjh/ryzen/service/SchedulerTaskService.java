@@ -11,7 +11,7 @@ import com.qianjh.ryzen.ims.enums.SchedulerTaskType;
 import com.qianjh.ryzen.service.dto.AppToSchedulerTaskContent;
 
 public interface SchedulerTaskService extends IService<SchedulerTask> {
-    SchedulerTask getById(Long oemId, Long tenantId, Long id);
+    SchedulerTask getById(Long oemId, Long id);
 
     SchedulerTask create(ServiceAccount serviceAccount, ImAccount imAccount, ImConversation imConversation,
                          SchedulerTaskType type, AppToSchedulerTaskContent content);

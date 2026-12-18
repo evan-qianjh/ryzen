@@ -26,7 +26,6 @@ public class ImConversationDispatchedServiceImpl extends ServiceImpl<ImConversat
                                            ImConversationDispatchType type, String remark, Long beforeServiceAccountId) {
         ImConversationDispatched entity = ImConversationDispatched.builder()
                 .oemId(conversation.getOemId())
-                .tenantId(conversation.getTenantId())
                 .imConversationId(conversation.getId())
                 .serviceAccountId(serviceAccount.getId())
                 .beforeServiceAccountId(beforeServiceAccountId)
@@ -39,7 +38,6 @@ public class ImConversationDispatchedServiceImpl extends ServiceImpl<ImConversat
         publisher.publish(ImConversationDispatchedCreated.Body.builder()
                 .id(entity.getId())
                 .oemId(entity.getOemId())
-                .tenantId(entity.getTenantId())
                 .imConversationId(entity.getImConversationId())
                 .serviceAccountId(entity.getServiceAccountId())
                 .beforeServiceAccountId(entity.getBeforeServiceAccountId())

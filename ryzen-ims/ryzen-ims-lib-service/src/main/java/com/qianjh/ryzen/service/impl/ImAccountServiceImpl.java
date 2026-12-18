@@ -3,13 +3,13 @@ package com.qianjh.ryzen.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.qianjh.ryzen.entity.ImAccount;
+import com.qianjh.ryzen.framework.common.dto.Operator;
 import com.qianjh.ryzen.ims.enums.ImAccountAssignStatus;
 import com.qianjh.ryzen.ims.enums.ImAccountExecutorStatus;
 import com.qianjh.ryzen.ims.enums.ImType;
-import com.qianjh.ryzen.framework.common.dto.Operator;
 import com.qianjh.ryzen.mapper.ImAccountMapper;
 import com.qianjh.ryzen.service.ImAccountService;
-import com.qianjh.ryzen.service.dto.TenantPostImAccountReq;
+import com.qianjh.ryzen.service.dto.ManagePostImAccountReq;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,10 +18,9 @@ import java.time.LocalDateTime;
 @Service
 public class ImAccountServiceImpl extends ServiceImpl<ImAccountMapper, ImAccount> implements ImAccountService {
     @Override
-    public ImAccount getById(Long oemId, Long tenantId, Long id) {
+    public ImAccount getById(Long oemId, Long id) {
         return getOne(new LambdaQueryWrapper<ImAccount>()
                 .eq(ImAccount::getOemId, oemId)
-                .eq(ImAccount::getTenantId, tenantId)
                 .eq(ImAccount::getId, id)
         );
     }
@@ -43,10 +42,9 @@ public class ImAccountServiceImpl extends ServiceImpl<ImAccountMapper, ImAccount
 
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public ImAccount create(Long oemId, Long tenantId, TenantPostImAccountReq body, Operator operator) {
+    public ImAccount create(Long oemId, ManagePostImAccountReq body, Operator operator) {
         ImAccount entity = ImAccount.builder()
                 .oemId(oemId)
-                .tenantId(tenantId)
                 .imType(body.imType())
                 .code(body.accountCode())
                 .remark(body.remark())
@@ -65,7 +63,6 @@ public class ImAccountServiceImpl extends ServiceImpl<ImAccountMapper, ImAccount
                 .set(ImAccount::getAssignStatus, after)
                 //
                 .eq(ImAccount::getOemId, entity.getOemId())
-                .eq(ImAccount::getTenantId, entity.getTenantId())
                 .eq(ImAccount::getId, entity.getId())
                 //
                 .eq(ImAccount::getAssignStatus, before)
@@ -79,7 +76,6 @@ public class ImAccountServiceImpl extends ServiceImpl<ImAccountMapper, ImAccount
                 .set(ImAccount::getExecutorStatus, after)
                 //
                 .eq(ImAccount::getOemId, entity.getOemId())
-                .eq(ImAccount::getTenantId, entity.getTenantId())
                 .eq(ImAccount::getId, entity.getId())
                 //
                 .eq(ImAccount::getExecutorStatus, before)
@@ -93,7 +89,6 @@ public class ImAccountServiceImpl extends ServiceImpl<ImAccountMapper, ImAccount
                 .set(ImAccount::getExecutorAssignmentId, executorAssignmentId)
                 //
                 .eq(ImAccount::getOemId, entity.getOemId())
-                .eq(ImAccount::getTenantId, entity.getTenantId())
                 .eq(ImAccount::getId, entity.getId())
                 .update();
     }
@@ -105,7 +100,6 @@ public class ImAccountServiceImpl extends ServiceImpl<ImAccountMapper, ImAccount
                 .setSql("executor_assignment_id = NULL")
                 //
                 .eq(ImAccount::getOemId, entity.getOemId())
-                .eq(ImAccount::getTenantId, entity.getTenantId())
                 .eq(ImAccount::getId, entity.getId())
                 .update();
     }

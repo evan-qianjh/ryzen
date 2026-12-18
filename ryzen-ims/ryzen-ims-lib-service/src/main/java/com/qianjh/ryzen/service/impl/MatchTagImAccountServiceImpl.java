@@ -23,26 +23,24 @@ import java.util.stream.Collectors;
 public class MatchTagImAccountServiceImpl extends ServiceImpl<MatchTagImAccountMapper, MatchTagImAccount> implements MatchTagImAccountService {
 
     @Override
-    public MatchTagImAccount getById(Long oemId, Long tenantId, Long id) {
+    public MatchTagImAccount getById(Long oemId, Long id) {
         return getOne(new LambdaQueryWrapper<MatchTagImAccount>()
                 .eq(MatchTagImAccount::getOemId, oemId)
-                .eq(MatchTagImAccount::getTenantId, tenantId)
                 .eq(MatchTagImAccount::getId, id)
         );
     }
 
     @Override
-    public MatchTagImAccount getByUk(Long oemId, Long tenantId, Long matchTagId, Long imAccountId) {
+    public MatchTagImAccount getByUk(Long oemId, Long matchTagId, Long imAccountId) {
         return getOne(new LambdaQueryWrapper<MatchTagImAccount>()
                 .eq(MatchTagImAccount::getOemId, oemId)
-                .eq(MatchTagImAccount::getTenantId, tenantId)
                 .eq(MatchTagImAccount::getMatchTagId, matchTagId)
                 .eq(MatchTagImAccount::getImAccountId, imAccountId)
         );
     }
 
     @Override
-    public List<MatchTagImAccountWithMatchTagView> getByImAccountWithMatchTag(Long oemId, Long tenantId, Long imAccountId) {
+    public List<MatchTagImAccountWithMatchTagView> getByImAccountWithMatchTag(Long oemId, Long imAccountId) {
         return getBaseMapper().selectJoinList(MatchTagImAccountWithMatchTagView.class, new MPJLambdaWrapper<MatchTagImAccount>()
                 .selectAll(MatchTagImAccount.class)
                 .selectAs(MatchTag::getTag, MatchTagImAccountWithMatchTagView::getTag)
@@ -50,35 +48,32 @@ public class MatchTagImAccountServiceImpl extends ServiceImpl<MatchTagImAccountM
                 .innerJoin(MatchTag.class, MatchTag::getId, MatchTagImAccount::getMatchTagId)
                 //
                 .eq(MatchTagImAccount::getOemId, oemId)
-                .eq(MatchTagImAccount::getTenantId, tenantId)
                 .eq(MatchTagImAccount::getImAccountId, imAccountId)
         );
     }
 
     @Override
-    public List<MatchTagImAccount> listByImAccount(Long oemId, Long tenantId, Long imAccountId) {
+    public List<MatchTagImAccount> listByImAccount(Long oemId, Long imAccountId) {
         return list(new LambdaQueryWrapper<MatchTagImAccount>()
                 .eq(MatchTagImAccount::getOemId, oemId)
-                .eq(MatchTagImAccount::getTenantId, tenantId)
                 .eq(MatchTagImAccount::getImAccountId, imAccountId)
         );
     }
 
     @Override
-    public List<MatchTagImAccount> listByImAccounts(Long oemId, Long tenantId, List<Long> imAccountIds) {
+    public List<MatchTagImAccount> listByImAccounts(Long oemId, List<Long> imAccountIds) {
         if (imAccountIds.isEmpty()) {
             return Collections.emptyList();
         }
         return list(new LambdaQueryWrapper<MatchTagImAccount>()
                 .eq(MatchTagImAccount::getOemId, oemId)
-                .eq(MatchTagImAccount::getTenantId, tenantId)
                 .in(MatchTagImAccount::getImAccountId, imAccountIds)
         );
     }
 
     @Override
-    public Map<Long, List<MatchTagImAccount>> groupByImAccounts(Long oemId, Long tenantId, List<Long> imAccountIds) {
-        return listByImAccounts(oemId, tenantId, imAccountIds)
+    public Map<Long, List<MatchTagImAccount>> groupByImAccounts(Long oemId, List<Long> imAccountIds) {
+        return listByImAccounts(oemId, imAccountIds)
                 .stream().collect(Collectors.groupingBy(MatchTagImAccount::getImAccountId));
     }
 
@@ -87,7 +82,6 @@ public class MatchTagImAccountServiceImpl extends ServiceImpl<MatchTagImAccountM
     public MatchTagImAccount create(MatchTag matchTag, ImAccount imAccount, Operator operator) {
         MatchTagImAccount entity = MatchTagImAccount.builder()
                 .oemId(matchTag.getOemId())
-                .tenantId(matchTag.getTenantId())
                 .matchTagId(matchTag.getId())
                 .imAccountId(imAccount.getId())
                 .createdTime(LocalDateTime.now())
@@ -99,7 +93,7 @@ public class MatchTagImAccountServiceImpl extends ServiceImpl<MatchTagImAccountM
     @Transactional(rollbackFor = Exception.class)
     @Override
     public MatchTagImAccount createIfAbsent(MatchTag matchTag, ImAccount imAccount, Operator operator) {
-        MatchTagImAccount entity = getByUk(matchTag.getOemId(), matchTag.getTenantId(), matchTag.getId(), imAccount.getId());
+        MatchTagImAccount entity = getByUk(matchTag.getOemId(), matchTag.getId(), imAccount.getId());
         if (entity != null) {
             return entity;
         }

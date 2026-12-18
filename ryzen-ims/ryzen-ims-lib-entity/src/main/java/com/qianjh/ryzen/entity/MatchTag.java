@@ -24,7 +24,6 @@ public class MatchTag {
     @TableId(type = IdType.ASSIGN_ID)
     private Long id;
     private Long oemId;
-    private Long tenantId;
 
     private String tag;
     private String groupName;

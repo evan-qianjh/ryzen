@@ -6,9 +6,9 @@ import com.qianjh.ryzen.ims.stream.scheduler_to_app.report.SchedulerToAppReportM
 
 public interface ImMessageService extends IService<ImMessage> {
 
-    ImMessage getById(Long oemId, Long tenantId, Long id);
+    ImMessage getById(Long oemId, Long id);
 
-    ImMessage getByUk(Long oemId, Long tenantId, Long conversationId, String code);
+    ImMessage getByUk(Long oemId, Long conversationId, String code);
 
     ImMessage create(ImAccount imAccount, ImConversation conversation, SchedulerToAppReportMessage.Body message);
 

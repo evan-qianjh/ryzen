@@ -20,7 +20,6 @@ public class ImConversationDispatched {
     @TableId(type = IdType.ASSIGN_ID)
     private Long id;
     private Long oemId;
-    private Long tenantId;
 
     private Long imConversationId;
     private Long serviceAccountId;

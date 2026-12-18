@@ -15,10 +15,9 @@ public class SchedulerCommandServiceImpl extends ServiceImpl<SchedulerCommandMap
 
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public SchedulerCommand create(Long oemId, Long tenantId, SchedulerCommandType commandType, SchedulerCommandDomainType domainType, Long domainId) {
+    public SchedulerCommand create(Long oemId, SchedulerCommandType commandType, SchedulerCommandDomainType domainType, Long domainId) {
         SchedulerCommand entity = SchedulerCommand.builder()
                 .oemId(oemId)
-                .tenantId(tenantId)
                 .commandType(commandType)
                 .domainId(domainId)
                 .domainType(domainType)
@@ -32,7 +31,7 @@ public class SchedulerCommandServiceImpl extends ServiceImpl<SchedulerCommandMap
     @Transactional(rollbackFor = Exception.class)
     @Override
     public SchedulerCommand create(ImAccount domain, SchedulerCommandType commandType) {
-        return create(domain.getOemId(), domain.getTenantId(), commandType, SchedulerCommandDomainType.IM_ACCOUNT, domain.getId());
+        return create(domain.getOemId(), commandType, SchedulerCommandDomainType.IM_ACCOUNT, domain.getId());
     }
 
     @Transactional(rollbackFor = Exception.class)
@@ -44,7 +43,6 @@ public class SchedulerCommandServiceImpl extends ServiceImpl<SchedulerCommandMap
                 //
                 .eq(SchedulerCommand::getId, entity.getId())
                 .eq(SchedulerCommand::getOemId, entity.getOemId())
-                .eq(SchedulerCommand::getTenantId, entity.getTenantId())
                 .update();
     }
 }

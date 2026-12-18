@@ -27,7 +27,6 @@ public interface SchedulerTaskCreated<T> extends SchedulerTask<T> {
     class Body {
         private Long id;
         private Long oemId;
-        private Long tenantId;
     }
 
     /**

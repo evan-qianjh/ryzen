@@ -21,7 +21,6 @@ public class ServiceAccountImType {
     @TableId(type = IdType.AUTO)
     private Long id;
     private Long oemId;
-    private Long tenantId;
 
     private Long serviceAccountId;
     private ImType imType;

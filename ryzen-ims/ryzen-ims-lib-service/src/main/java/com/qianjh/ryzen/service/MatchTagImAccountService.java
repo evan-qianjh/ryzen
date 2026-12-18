@@ -11,17 +11,17 @@ import java.util.List;
 import java.util.Map;
 
 public interface MatchTagImAccountService extends IService<MatchTagImAccount> {
-    MatchTagImAccount getById(Long oemId, Long tenantId, Long id);
+    MatchTagImAccount getById(Long oemId, Long id);
 
-    MatchTagImAccount getByUk(Long oemId, Long tenantId, Long matchTagId, Long imAccountId);
+    MatchTagImAccount getByUk(Long oemId, Long matchTagId, Long imAccountId);
 
-    List<MatchTagImAccountWithMatchTagView> getByImAccountWithMatchTag(Long oemId, Long tenantId, Long imAccountId);
+    List<MatchTagImAccountWithMatchTagView> getByImAccountWithMatchTag(Long oemId, Long imAccountId);
 
-    List<MatchTagImAccount> listByImAccount(Long oemId, Long tenantId, Long imAccountId);
+    List<MatchTagImAccount> listByImAccount(Long oemId, Long imAccountId);
 
-    List<MatchTagImAccount> listByImAccounts(Long oemId, Long tenantId, List<Long> imAccountIds);
+    List<MatchTagImAccount> listByImAccounts(Long oemId, List<Long> imAccountIds);
 
-    Map<Long, List<MatchTagImAccount>> groupByImAccounts(Long oemId, Long tenantId, List<Long> imAccountIds);
+    Map<Long, List<MatchTagImAccount>> groupByImAccounts(Long oemId, List<Long> imAccountIds);
 
     MatchTagImAccount create(MatchTag matchTag, ImAccount imAccount, Operator operator);
 

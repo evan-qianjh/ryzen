@@ -28,7 +28,6 @@ public class ImAccount {
     @TableId(type = IdType.AUTO)
     private Long id;
     private Long oemId;
-    private Long tenantId;
 
     private ImType imType;
     private String code;

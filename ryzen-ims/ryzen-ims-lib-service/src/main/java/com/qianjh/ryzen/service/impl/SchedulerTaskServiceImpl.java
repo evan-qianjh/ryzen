@@ -25,10 +25,9 @@ public class SchedulerTaskServiceImpl extends ServiceImpl<SchedulerTaskMapper, S
     private final SchedulerTaskCreated.Publisher schedulerTaskCreatedPublisher;
 
     @Override
-    public SchedulerTask getById(Long oemId, Long tenantId, Long id) {
+    public SchedulerTask getById(Long oemId, Long id) {
         return getOne(new LambdaQueryWrapper<SchedulerTask>()
                 .eq(SchedulerTask::getOemId, oemId)
-                .eq(SchedulerTask::getTenantId, tenantId)
                 .eq(SchedulerTask::getId, id)
         );
     }
@@ -39,7 +38,6 @@ public class SchedulerTaskServiceImpl extends ServiceImpl<SchedulerTaskMapper, S
                                 SchedulerTaskType type, AppToSchedulerTaskContent content) {
         SchedulerTask entity = SchedulerTask.builder()
                 .oemId(imAccount.getOemId())
-                .tenantId(imAccount.getTenantId())
                 .executorAssignmentId(imAccount.getExecutorAssignmentId())
                 .conversationId(imConversation.getId())
                 .type(type)
@@ -54,7 +52,6 @@ public class SchedulerTaskServiceImpl extends ServiceImpl<SchedulerTaskMapper, S
                 SchedulerTaskCreated.Body.builder()
                         .id(entity.getId())
                         .oemId(entity.getOemId())
-                        .tenantId(entity.getTenantId())
                         .build()
         );
         return entity;
@@ -71,7 +68,6 @@ public class SchedulerTaskServiceImpl extends ServiceImpl<SchedulerTaskMapper, S
                 //
                 .eq(SchedulerTask::getId, entity.getId())
                 .eq(SchedulerTask::getOemId, entity.getOemId())
-                .eq(SchedulerTask::getTenantId, entity.getTenantId())
                 .eq(SchedulerTask::getStatus, before)
                 .update();
     }

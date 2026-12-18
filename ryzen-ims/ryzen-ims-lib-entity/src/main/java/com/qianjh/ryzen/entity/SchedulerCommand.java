@@ -19,7 +19,6 @@ public class SchedulerCommand {
     @TableId(type = IdType.ASSIGN_ID)
     private Long id;
     private Long oemId;
-    private Long tenantId;
 
     private SchedulerCommandType commandType;
     private Long domainId;

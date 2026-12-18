@@ -28,7 +28,6 @@ public interface ImConversationDispatchedCreated<T> extends ImConversationDispat
     class Body {
         private Long id;
         private Long oemId;
-        private Long tenantId;
 
         private Long imConversationId;
         private Long serviceAccountId;

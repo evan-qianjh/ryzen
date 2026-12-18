@@ -7,8 +7,8 @@ import com.qianjh.ryzen.framework.common.dto.Operator;
 import com.qianjh.ryzen.ims.enums.ServiceAccountStatus;
 import com.qianjh.ryzen.mapper.ServiceAccountMapper;
 import com.qianjh.ryzen.service.ServiceAccountService;
-import com.qianjh.ryzen.service.dto.TenantPatchServiceAccountReq;
-import com.qianjh.ryzen.service.dto.TenantPostServiceAccountReq;
+import com.qianjh.ryzen.service.dto.ManagePatchServiceAccountReq;
+import com.qianjh.ryzen.service.dto.ManagePostServiceAccountReq;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,32 +17,29 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 public class ServiceAccountServiceImpl extends ServiceImpl<ServiceAccountMapper, ServiceAccount> implements ServiceAccountService {
     @Override
-    public ServiceAccount getById(Long oemId, Long tenantId, Long id) {
+    public ServiceAccount getById(Long oemId, Long id) {
         return getOne(new LambdaQueryWrapper<ServiceAccount>()
                 .eq(ServiceAccount::getOemId, oemId)
-                .eq(ServiceAccount::getTenantId, tenantId)
                 .eq(ServiceAccount::getId, id)
         );
     }
 
     @Override
-    public ServiceAccount getByUk(Long oemId, Long tenantId, Long accountId) {
+    public ServiceAccount getByUk(Long oemId, Long accountId) {
         return getOne(new LambdaQueryWrapper<ServiceAccount>()
                 .eq(ServiceAccount::getOemId, oemId)
-                .eq(ServiceAccount::getTenantId, tenantId)
                 .eq(ServiceAccount::getAccountId, accountId)
         );
     }
 
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public ServiceAccount create(Long oemId, Long tenantId, TenantPostServiceAccountReq body, Operator operator) {
+    public ServiceAccount create(Long oemId, ManagePostServiceAccountReq body, Operator operator) {
         Long accountId = body.accountId();
 
         ServiceAccount entity = ServiceAccount.builder()
                 .id(accountId) // 与accountId一致
                 .oemId(oemId)
-                .tenantId(tenantId)
                 .accountId(accountId)
                 .accountName(body.accountName())
                 .status(ServiceAccountStatus.ENABLED)
@@ -55,14 +52,13 @@ public class ServiceAccountServiceImpl extends ServiceImpl<ServiceAccountMapper,
 
     @Transactional(rollbackFor = Exception.class)
     @Override
-    public boolean patch(ServiceAccount entity, TenantPatchServiceAccountReq body, Operator operator) {
+    public boolean patch(ServiceAccount entity, ManagePatchServiceAccountReq body, Operator operator) {
         return lambdaUpdate()
                 .set(body.status() != null, ServiceAccount::getStatus, body.status())
                 .set(body.online() != null, ServiceAccount::getOnline, body.online())
                 .set(body.remark() != null, ServiceAccount::getRemark, body.remark())
                 //
                 .eq(ServiceAccount::getOemId, entity.getOemId())
-                .eq(ServiceAccount::getTenantId, entity.getTenantId())
                 .eq(ServiceAccount::getId, entity.getId())
                 .update();
     }

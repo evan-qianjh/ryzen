@@ -10,10 +10,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class ImCardServiceImpl extends ServiceImpl<ImCardMapper, ImCard> implements ImCardService {
     @Override
-    public ImCard getById(Long oemId, Long tenantId, Long id) {
+    public ImCard getById(Long oemId, Long id) {
         return getOne(new LambdaQueryWrapper<ImCard>()
                 .eq(ImCard::getOemId, oemId)
-                .eq(ImCard::getTenantId, tenantId)
                 .eq(ImCard::getId, id)
         );
     }

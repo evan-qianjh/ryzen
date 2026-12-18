@@ -27,15 +27,14 @@ public class ImMessageReadSubscriberImpl implements ImMessageRead.Subscriber {
     public void subscribe(ImMessageRead.Body body) {
         log.debug("消费 ImMessageRead ::: {}", body);
         Long oemId = body.getOemId();
-        Long tenantId = body.getTenantId();
 
-        ImMessage imMessage = imMessageService.getById(oemId, tenantId, body.getId());
+        ImMessage imMessage = imMessageService.getById(oemId, body.getId());
         if (imMessage == null) {
             log.error("ImMessage不存在 ::: {}", body);
             return;
         }
 
-        ImConversation imConversation = imConversationService.getById(oemId, tenantId, imMessage.getConversationId());
+        ImConversation imConversation = imConversationService.getById(oemId, imMessage.getConversationId());
         if (imConversation == null) {
             log.error("ImConversation不存在 ::: {}", body);
             return;

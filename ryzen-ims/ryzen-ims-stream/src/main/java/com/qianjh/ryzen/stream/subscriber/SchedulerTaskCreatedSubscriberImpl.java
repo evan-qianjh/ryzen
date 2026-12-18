@@ -36,28 +36,27 @@ public class SchedulerTaskCreatedSubscriberImpl implements SchedulerTaskCreated.
     public void subscribe(SchedulerTaskCreated.Body body) {
         log.debug("消费 SchedulerTaskCreated ::: {}", body);
         Long oemId = body.getOemId();
-        Long tenantId = body.getTenantId();
 
-        SchedulerTask task = schedulerTaskService.getById(oemId, tenantId, body.getId());
+        SchedulerTask task = schedulerTaskService.getById(oemId, body.getId());
         if (task == null) {
             log.error("不存在的 SchedulerTask ::: body={}", body);
             return;
         }
 
-        ImConversation imConversation = imConversationService.getById(oemId, tenantId, task.getConversationId());
+        ImConversation imConversation = imConversationService.getById(oemId, task.getConversationId());
         if (imConversation == null) {
             log.error("不存在的 ImConversation ::: {}", body);
             return;
         }
 
-        ImAccount imAccount = imAccountService.getById(oemId, tenantId, imConversation.getImAccountId());
+        ImAccount imAccount = imAccountService.getById(oemId, imConversation.getImAccountId());
         if (imAccount == null) {
             log.error("不存在的 ImAccount ::: {}", body);
             return;
         }
 
         // 对话标签
-        List<String> matchTags = matchTagImAccountService.getByImAccountWithMatchTag(oemId, tenantId, imAccount.getId())
+        List<String> matchTags = matchTagImAccountService.getByImAccountWithMatchTag(oemId, imAccount.getId())
                 .stream().map(MatchTagImAccountWithMatchTagView::getTag).toList();
 
         // build conversation

@@ -23,44 +23,41 @@ import java.util.stream.Collectors;
 public class MatchTagServiceAccountServiceImpl extends ServiceImpl<MatchTagServiceAccountMapper, MatchTagServiceAccount> implements MatchTagServiceAccountService {
 
     @Override
-    public MatchTagServiceAccount getById(Long oemId, Long tenantId, Long id) {
+    public MatchTagServiceAccount getById(Long oemId, Long id) {
         return getOne(new LambdaQueryWrapper<MatchTagServiceAccount>()
                 .eq(MatchTagServiceAccount::getOemId, oemId)
-                .eq(MatchTagServiceAccount::getTenantId, tenantId)
                 .eq(MatchTagServiceAccount::getId, id)
         );
     }
 
     @Override
-    public MatchTagServiceAccount getByUk(Long oemId, Long tenantId, Long matchTagId, Long serviceAccountId) {
+    public MatchTagServiceAccount getByUk(Long oemId, Long matchTagId, Long serviceAccountId) {
         return getOne(new LambdaQueryWrapper<MatchTagServiceAccount>()
                 .eq(MatchTagServiceAccount::getOemId, oemId)
-                .eq(MatchTagServiceAccount::getTenantId, tenantId)
                 .eq(MatchTagServiceAccount::getMatchTagId, matchTagId)
                 .eq(MatchTagServiceAccount::getServiceAccountId, serviceAccountId)
         );
     }
 
     @Override
-    public List<MatchTagServiceAccount> listByServiceAccounts(Long oemId, Long tenantId, List<Long> serviceAccountIds) {
+    public List<MatchTagServiceAccount> listByServiceAccounts(Long oemId, List<Long> serviceAccountIds) {
         if (serviceAccountIds.isEmpty()) {
             return Collections.emptyList();
         }
         return list(new LambdaQueryWrapper<MatchTagServiceAccount>()
                 .eq(MatchTagServiceAccount::getOemId, oemId)
-                .eq(MatchTagServiceAccount::getTenantId, tenantId)
                 .in(MatchTagServiceAccount::getServiceAccountId, serviceAccountIds)
         );
     }
 
     @Override
-    public Map<Long, List<MatchTagServiceAccount>> groupByServiceAccounts(Long oemId, Long tenantId, List<Long> serviceAccountIds) {
-        return listByServiceAccounts(oemId, tenantId, serviceAccountIds)
+    public Map<Long, List<MatchTagServiceAccount>> groupByServiceAccounts(Long oemId, List<Long> serviceAccountIds) {
+        return listByServiceAccounts(oemId, serviceAccountIds)
                 .stream().collect(Collectors.groupingBy(MatchTagServiceAccount::getServiceAccountId));
     }
 
     @Override
-    public List<MatchTagServiceAccountWithMatchTagView> getByServiceAccountWithMatchTag(Long oemId, Long tenantId, Long serviceAccountId) {
+    public List<MatchTagServiceAccountWithMatchTagView> getByServiceAccountWithMatchTag(Long oemId, Long serviceAccountId) {
         return getBaseMapper().selectJoinList(MatchTagServiceAccountWithMatchTagView.class, new MPJLambdaWrapper<MatchTagServiceAccount>()
                 .selectAll(MatchTagServiceAccount.class)
                 .selectAs(MatchTag::getTag, MatchTagServiceAccountWithMatchTagView::getTag)
@@ -68,13 +65,12 @@ public class MatchTagServiceAccountServiceImpl extends ServiceImpl<MatchTagServi
                 .innerJoin(MatchTag.class, MatchTag::getId, MatchTagServiceAccount::getMatchTagId)
                 //
                 .eq(MatchTagServiceAccount::getOemId, oemId)
-                .eq(MatchTagServiceAccount::getTenantId, tenantId)
                 .eq(MatchTagServiceAccount::getServiceAccountId, serviceAccountId)
         );
     }
 
     @Override
-    public List<MatchTagServiceAccountWithMatchTagView> listByServiceAccountsWithMatchTag(Long oemId, Long tenantId, List<Long> serviceAccountIds) {
+    public List<MatchTagServiceAccountWithMatchTagView> listByServiceAccountsWithMatchTag(Long oemId, List<Long> serviceAccountIds) {
         if (serviceAccountIds.isEmpty()) {
             return Collections.emptyList();
         }
@@ -86,14 +82,13 @@ public class MatchTagServiceAccountServiceImpl extends ServiceImpl<MatchTagServi
                 .innerJoin(MatchTag.class, MatchTag::getId, MatchTagServiceAccount::getMatchTagId)
                 //
                 .eq(MatchTagServiceAccount::getOemId, oemId)
-                .eq(MatchTagServiceAccount::getTenantId, tenantId)
                 .in(MatchTagServiceAccount::getServiceAccountId, serviceAccountIds)
         );
     }
 
     @Override
-    public Map<Long, List<MatchTagServiceAccountWithMatchTagView>> groupByServiceAccountsWithMatchTag(Long oemId, Long tenantId, List<Long> serviceAccountIds) {
-        return listByServiceAccountsWithMatchTag(oemId, tenantId, serviceAccountIds)
+    public Map<Long, List<MatchTagServiceAccountWithMatchTagView>> groupByServiceAccountsWithMatchTag(Long oemId, List<Long> serviceAccountIds) {
+        return listByServiceAccountsWithMatchTag(oemId, serviceAccountIds)
                 .stream().collect(Collectors.groupingBy(MatchTagServiceAccountWithMatchTagView::getServiceAccountId));
     }
 
@@ -102,7 +97,6 @@ public class MatchTagServiceAccountServiceImpl extends ServiceImpl<MatchTagServi
     public MatchTagServiceAccount create(MatchTag matchTag, ServiceAccount serviceAccount, Operator operator) {
         MatchTagServiceAccount entity = MatchTagServiceAccount.builder()
                 .oemId(matchTag.getOemId())
-                .tenantId(matchTag.getTenantId())
                 .matchTagId(matchTag.getId())
                 .serviceAccountId(serviceAccount.getId())
                 .createdTime(LocalDateTime.now())
@@ -114,7 +108,7 @@ public class MatchTagServiceAccountServiceImpl extends ServiceImpl<MatchTagServi
     @Transactional(rollbackFor = Exception.class)
     @Override
     public MatchTagServiceAccount createIfAbsent(MatchTag matchTag, ServiceAccount serviceAccount, Operator operator) {
-        MatchTagServiceAccount entity = getByUk(matchTag.getOemId(), matchTag.getTenantId(), matchTag.getId(), serviceAccount.getId());
+        MatchTagServiceAccount entity = getByUk(matchTag.getOemId(), matchTag.getId(), serviceAccount.getId());
         if (entity != null) {
             return entity;
         }

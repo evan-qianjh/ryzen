@@ -21,7 +21,6 @@ public class ServiceAccount {
     @TableId(type = IdType.AUTO)
     private Long id;
     private Long oemId;
-    private Long tenantId;
 
     private Long accountId;
     private String accountName;

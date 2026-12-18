@@ -11,13 +11,12 @@ public interface SchedulerCommandService extends IService<SchedulerCommand> {
      * 创建
      *
      * @param oemId       OEM
-     * @param tenantId    租户
      * @param commandType 指令类型
      * @param domainType  领域类型
      * @param domainId    领域ID
      * @return 指令
      */
-    SchedulerCommand create(Long oemId, Long tenantId, SchedulerCommandType commandType, SchedulerCommandDomainType domainType, Long domainId);
+    SchedulerCommand create(Long oemId, SchedulerCommandType commandType, SchedulerCommandDomainType domainType, Long domainId);
 
     /**
      * 创建

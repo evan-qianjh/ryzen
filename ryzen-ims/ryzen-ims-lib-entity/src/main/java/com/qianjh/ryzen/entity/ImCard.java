@@ -18,7 +18,6 @@ public class ImCard {
     @TableId
     private Long id;
     private Long oemId;
-    private Long tenantId;
     private ImType imType;
     private MessageCardType type;
     private String coverImage;

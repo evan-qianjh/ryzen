@@ -11,18 +11,19 @@ import java.util.List;
 import java.util.Map;
 
 public interface MatchTagServiceAccountService extends IService<MatchTagServiceAccount> {
-    MatchTagServiceAccount getById(Long oemId, Long tenantId, Long id);
+    MatchTagServiceAccount getById(Long oemId, Long id);
 
-    MatchTagServiceAccount getByUk(Long oemId, Long tenantId, Long matchTagId, Long serviceAccountId);
+    MatchTagServiceAccount getByUk(Long oemId, Long matchTagId, Long serviceAccountId);
 
-    List<MatchTagServiceAccount> listByServiceAccounts(Long oemId, Long tenantId, List<Long> serviceAccountIds);
+    List<MatchTagServiceAccount> listByServiceAccounts(Long oemId, List<Long> serviceAccountIds);
 
-    Map<Long, List<MatchTagServiceAccount>> groupByServiceAccounts(Long oemId, Long tenantId, List<Long> serviceAccountIds);
+    Map<Long, List<MatchTagServiceAccount>> groupByServiceAccounts(Long oemId, List<Long> serviceAccountIds);
 
-    List<MatchTagServiceAccountWithMatchTagView> getByServiceAccountWithMatchTag(Long oemId, Long tenantId, Long serviceAccountId);
+    List<MatchTagServiceAccountWithMatchTagView> getByServiceAccountWithMatchTag(Long oemId, Long serviceAccountId);
 
-    List<MatchTagServiceAccountWithMatchTagView> listByServiceAccountsWithMatchTag(Long oemId, Long tenantId, List<Long> serviceAccountIds);
-    Map<Long, List<MatchTagServiceAccountWithMatchTagView>> groupByServiceAccountsWithMatchTag(Long oemId, Long tenantId, List<Long> serviceAccountIds);
+    List<MatchTagServiceAccountWithMatchTagView> listByServiceAccountsWithMatchTag(Long oemId, List<Long> serviceAccountIds);
+
+    Map<Long, List<MatchTagServiceAccountWithMatchTagView>> groupByServiceAccountsWithMatchTag(Long oemId, List<Long> serviceAccountIds);
 
     MatchTagServiceAccount create(MatchTag matchTag, ServiceAccount serviceAccount, Operator operator);
 

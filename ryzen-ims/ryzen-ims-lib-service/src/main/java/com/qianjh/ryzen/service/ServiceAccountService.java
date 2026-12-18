@@ -3,15 +3,15 @@ package com.qianjh.ryzen.service;
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.qianjh.ryzen.entity.ServiceAccount;
 import com.qianjh.ryzen.framework.common.dto.Operator;
-import com.qianjh.ryzen.service.dto.TenantPatchServiceAccountReq;
-import com.qianjh.ryzen.service.dto.TenantPostServiceAccountReq;
+import com.qianjh.ryzen.service.dto.ManagePatchServiceAccountReq;
+import com.qianjh.ryzen.service.dto.ManagePostServiceAccountReq;
 
 public interface ServiceAccountService extends IService<ServiceAccount> {
-    ServiceAccount getById(Long oemId, Long tenantId, Long id);
+    ServiceAccount getById(Long oemId, Long id);
 
-    ServiceAccount getByUk(Long oemId, Long tenantId, Long accountId);
+    ServiceAccount getByUk(Long oemId, Long accountId);
 
-    ServiceAccount create(Long oemId, Long tenantId, TenantPostServiceAccountReq body, Operator operator);
+    ServiceAccount create(Long oemId, ManagePostServiceAccountReq body, Operator operator);
 
-    boolean patch(ServiceAccount entity, TenantPatchServiceAccountReq body, Operator operator);
+    boolean patch(ServiceAccount entity, ManagePatchServiceAccountReq body, Operator operator);
 }

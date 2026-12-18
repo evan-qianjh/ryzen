@@ -34,17 +34,16 @@ public class ImConversationDispatchedCreatedSubscriberImpl implements ImConversa
         log.debug("消费 ImConversationDispatchedCreatedEvent ::: {}", body);
 
         Long oemId = body.getOemId();
-        Long tenantId = body.getTenantId();
         Long imConversationId = body.getImConversationId();
 
-        ImConversation conversation = imConversationService.getById(oemId, tenantId, imConversationId);
-        ImAccount imAccount = imAccountService.getById(oemId, tenantId, conversation.getImAccountId());
-        List<MatchTagImAccountWithMatchTagView> matchTagImAccountWithMatchTagViews = matchTagImAccountService.getByImAccountWithMatchTag(oemId, tenantId, imAccount.getId());
+        ImConversation conversation = imConversationService.getById(oemId, imConversationId);
+        ImAccount imAccount = imAccountService.getById(oemId, conversation.getImAccountId());
+        List<MatchTagImAccountWithMatchTagView> matchTagImAccountWithMatchTagViews = matchTagImAccountService.getByImAccountWithMatchTag(oemId, imAccount.getId());
         List<String> matchTags = matchTagImAccountWithMatchTagViews.stream().map(MatchTagImAccountWithMatchTagView::getTag).toList();
 
         MessageContentType contentType = conversation.getLastMessageContentType();
 
-        // 通知tenant-ws发消息
+        // manage-ws发消息
         PushConversationDispatched.Body message = PushConversationDispatched.Body.builder()
                 .id(imConversationId)
                 .oemId(oemId)

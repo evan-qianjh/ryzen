@@ -27,7 +27,7 @@ public class SchedulerToAppReportMessageSubscriberImpl implements SchedulerToApp
     public void subscribe(SchedulerToAppReportMessage.Body body) {
         log.debug("消费 SchedulerToAppReportMessage ::: {}", body);
 
-        // TODO saas oem/tenant
+        // TODO saas oem
         ImAccount imAccount = imAccountService.getByUk(body.imType(), body.accountCode());
         if (imAccount == null) {
             log.error("未创建ImAccount ::: {}", body);

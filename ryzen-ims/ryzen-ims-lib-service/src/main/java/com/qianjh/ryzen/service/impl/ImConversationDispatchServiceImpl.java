@@ -87,12 +87,11 @@ public class ImConversationDispatchServiceImpl implements ImConversationDispatch
     private ServiceAccount match(ImConversation conversation) {
         Long conversationId = conversation.getId();
         Long oemId = conversation.getOemId();
-        Long tenantId = conversation.getTenantId();
 
         // 找出最后服务且在线的服务账号
         Long lastServiceAccountId = conversation.getServiceAccountId();
         if (lastServiceAccountId != null) {
-            ServiceAccount serviceAccount = serviceAccountService.getById(oemId, tenantId, lastServiceAccountId);
+            ServiceAccount serviceAccount = serviceAccountService.getById(oemId, lastServiceAccountId);
             if (serviceAccount != null && serviceAccount.getOnline()) {
                 log.info("分配最近一次服务且在线的服务账号 ::: conversationId={}, serviceAccountId={}", conversationId, serviceAccount.getId());
                 return serviceAccount;
@@ -100,7 +99,7 @@ public class ImConversationDispatchServiceImpl implements ImConversationDispatch
         }
 
         // 会话对应的IM账号
-        ImAccount imAccount = imAccountService.getById(oemId, tenantId, conversation.getImAccountId());
+        ImAccount imAccount = imAccountService.getById(oemId, conversation.getImAccountId());
         if (imAccount == null) {
             log.error("异常对话-没有IM账户 ::: conversationId={}", conversationId);
             return null;
@@ -116,7 +115,6 @@ public class ImConversationDispatchServiceImpl implements ImConversationDispatch
                 )
                 //
                 .eq(ServiceAccount::getOemId, oemId)
-                .eq(ServiceAccount::getTenantId, tenantId)
                 .eq(ServiceAccount::getStatus, ServiceAccountStatus.ENABLED)
                 .eq(ServiceAccount::getOnline, true)
         );
@@ -130,7 +128,6 @@ public class ImConversationDispatchServiceImpl implements ImConversationDispatch
         // 查出这些客服的标签
         Map<Long, List<Long>> serviceAccountIdMatchTagIdsMap = matchTagServiceAccountService.list(new LambdaQueryWrapper<MatchTagServiceAccount>()
                 .eq(MatchTagServiceAccount::getOemId, oemId)
-                .eq(MatchTagServiceAccount::getTenantId, tenantId)
                 .in(MatchTagServiceAccount::getId, serviceAccountMap.keySet()
                 )
         ).stream().collect(Collectors.groupingBy(MatchTagServiceAccount::getServiceAccountId,
@@ -140,7 +137,7 @@ public class ImConversationDispatchServiceImpl implements ImConversationDispatch
                 )));
 
         // IM账号标签
-        Set<Long> imAccountMatchTagIds = matchTagImAccountService.listByImAccount(oemId, tenantId, imAccount.getId())
+        Set<Long> imAccountMatchTagIds = matchTagImAccountService.listByImAccount(oemId, imAccount.getId())
                 .stream()
                 .map(MatchTagImAccount::getMatchTagId)
                 .collect(Collectors.toSet());
