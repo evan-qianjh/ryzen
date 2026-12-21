@@ -3,6 +3,7 @@ package com.qianjh.ryzen.filter.global;
 import com.qianjh.ryzen.framework.common.header.GatewayHeaderUserApp;
 import com.qianjh.ryzen.framework.common.util.Base64Utils;
 import com.qianjh.ryzen.framework.gateway.filter.ForgedRequestGlobalFilter;
+import com.qianjh.ryzen.framework.gateway.filter.HeaderAddClientIpGlobalFilter;
 import com.qianjh.ryzen.framework.security.config.RsaProperties;
 import com.qianjh.ryzen.framework.security.config.SecurityProperties;
 import com.qianjh.ryzen.framework.security.service.RyzenTokenService;
@@ -16,13 +17,17 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.server.PathContainer;
 import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.http.server.reactive.ServerHttpResponse;
 import org.springframework.util.StringUtils;
 import org.springframework.web.server.ServerWebExchange;
+import org.springframework.web.util.pattern.PathPatternParser;
 import reactor.core.publisher.Mono;
 
 import java.security.interfaces.RSAPublicKey;
+import java.util.Collections;
+import java.util.List;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
@@ -34,15 +39,28 @@ import java.util.regex.Pattern;
 @RequiredArgsConstructor
 public class AuthGlobalFilter implements GlobalFilter, Ordered {
 
-    public static final Integer ORDER = Math.max(ForgedRequestGlobalFilter.ORDER, OemGlobalFilter.ORDER) + 1;
+    public static final Integer ORDER =
+            Collections.max(
+                    List.of(
+                            ForgedRequestGlobalFilter.ORDER,
+                            HeaderAddClientIpGlobalFilter.ORDER
+                    )
+            ) + 1;
+
+    /**
+     * 忽略路径
+     */
+    private static final List<String> IGNORE_PATHS = List.of(
+            "/s/**" // 短链接
+    );
 
     private final static Pattern AUTH_PATH_PATTERN = Pattern.compile("^/[a-zA-Z0-9_-]+/public/");
-
     public static final String HEADER_TOKEN_KEY = "Authorization";
 
     private final TokenService tokenService;
     private final RyzenTokenService ryzenTokenService;
     private final SecurityProperties securityProperties;
+
 
     @Override
     public Mono<Void> filter(ServerWebExchange exchange, GatewayFilterChain chain) {
@@ -57,6 +75,11 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
 
         //
         String path = request.getPath().value();
+
+        // 忽略
+        if (isIgnorePath(path)) {
+            return chain.filter(exchange);
+        }
 
         // 不符合这种格式的，需要验证token ： /{service}/public/xxx
         boolean authRequired = !AUTH_PATH_PATTERN.matcher(path).find();
@@ -103,5 +126,18 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
     @Override
     public int getOrder() {
         return ORDER;
+    }
+
+    /**
+     * 是需要忽略的path
+     * @param path 路径
+     * @return 是否
+     */
+    public boolean isIgnorePath(String path) {
+        return IGNORE_PATHS.stream()
+                .anyMatch(pattern ->
+                        PathPatternParser.defaultInstance
+                                .parse(pattern)
+                                .matches(PathContainer.parsePath(path)));
     }
 }
