@@ -52,6 +52,15 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(resp, HttpStatus.NOT_FOUND);
     }
 
+    // 405
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<Resp<?>> httpRequestMethodNotSupportedException(HttpRequestMethodNotSupportedException ex, HttpServletRequest request) {
+        log.warn("请求方法不支持 ::: method={}, uri={}, supported={}",
+                request.getMethod(), request.getRequestURI(), ex.getSupportedHttpMethods());
+        Resp<?> resp = Resp.failure(HttpStatus.METHOD_NOT_ALLOWED.name());
+        return new ResponseEntity<>(resp, HttpStatus.METHOD_NOT_ALLOWED);
+    }
+
     /* ------------------------------------- 200 ------------------------------------- */
 
     @ExceptionHandler(BusinessException.class)
