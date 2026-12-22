@@ -8,7 +8,7 @@ import com.auth0.jwt.interfaces.Claim;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.qianjh.ryzen.framework.common.util.IdUtils;
 import com.qianjh.ryzen.framework.token.config.JwtConfig;
-import com.qianjh.ryzen.framework.common.exception.TokenExpiredException;
+import com.qianjh.ryzen.framework.common.exception.UnauthorizedException;
 import com.qianjh.ryzen.framework.token.service.TokenService;
 import com.qianjh.ryzen.framework.token.service.dto.AccessToken;
 import com.qianjh.ryzen.framework.token.service.dto.RefreshToken;
@@ -82,7 +82,7 @@ public class TokenServiceImpl implements TokenService {
 
         TokenPayload tokenPayload = refreshToken.getPayload();
         if (tokenPayload.getExpiresTime() < System.currentTimeMillis()) {
-            throw new TokenExpiredException();
+            throw new UnauthorizedException();
         }
 
         long generatedTime = System.currentTimeMillis();

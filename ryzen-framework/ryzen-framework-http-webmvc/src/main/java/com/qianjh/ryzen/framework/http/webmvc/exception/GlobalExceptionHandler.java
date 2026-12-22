@@ -1,7 +1,8 @@
 package com.qianjh.ryzen.framework.http.webmvc.exception;
 
 import com.qianjh.ryzen.framework.common.exception.BusinessException;
-import com.qianjh.ryzen.framework.common.exception.TokenExpiredException;
+import com.qianjh.ryzen.framework.common.exception.ForbiddenException;
+import com.qianjh.ryzen.framework.common.exception.UnauthorizedException;
 import com.qianjh.ryzen.framework.http.model.Resp;
 import com.qianjh.ryzen.framework.http.model.RespMc;
 import com.qianjh.ryzen.framework.http.webmvc.util.McUtils;
@@ -28,16 +29,36 @@ import java.util.List;
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
+    /* ------------------------------------- 400 ------------------------------------- */
+
+    // 401
+    @ExceptionHandler(UnauthorizedException.class)
+    public ResponseEntity<Resp<?>> unauthorizedException(UnauthorizedException ex) {
+        Resp<?> resp = Resp.failure(HttpStatus.UNAUTHORIZED.name());
+        return new ResponseEntity<>(resp, HttpStatus.UNAUTHORIZED);
+    }
+
+    // 403
+    @ExceptionHandler(ForbiddenException.class)
+    public ResponseEntity<Resp<?>> forbiddenException(ForbiddenException ex) {
+        Resp<?> resp = Resp.failure(HttpStatus.FORBIDDEN.name());
+        return new ResponseEntity<>(resp, HttpStatus.FORBIDDEN);
+    }
+
+    // 404
+    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
+    public ResponseEntity<Resp<?>> httpRequestMethodNotSupportedException(HttpRequestMethodNotSupportedException ex) {
+        Resp<?> resp = Resp.failure(HttpStatus.NOT_FOUND.name());
+        return new ResponseEntity<>(resp, HttpStatus.NOT_FOUND);
+    }
+
+    /* ------------------------------------- 200 ------------------------------------- */
+
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<Resp<?>> business(BusinessException ex) {
 //        log.error(ex.getMessage(), ex);
         Resp<?> resp = Resp.failure(ex.getMc(), ex.getMa());
         return new ResponseEntity<>(resp, HttpStatus.OK);
-    }
-
-    @ExceptionHandler(TokenExpiredException.class)
-    public ResponseEntity<Resp<?>> tokenExpired(TokenExpiredException ex) {
-        return new ResponseEntity<>(HttpStatus.UNAUTHORIZED);
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
@@ -93,14 +114,7 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(resp, HttpStatus.OK);
     }
 
-
-    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
-    public ResponseEntity<Resp<?>> httpRequestMethodNotSupportedException(HttpRequestMethodNotSupportedException ex) {
-        log.error(ex.getMessage(), ex);
-        Resp<?> resp = Resp.failure();
-        return new ResponseEntity<>(resp, HttpStatus.NOT_FOUND);
-    }
-
+    /* ------------------------------------- 500 ------------------------------------- */
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Resp<?>> exception(Exception ex) {

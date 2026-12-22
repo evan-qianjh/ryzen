@@ -19,6 +19,16 @@ public abstract class _ManageAppController extends _Controller {
      */
     public static final int MAX_PAGE_SIZE = 200;
 
+    /**
+     * 权限标识
+     */
+    public static class PermissionSymbols {
+        public static final String SYSTEM_ROLES__VIEW = "/system/roles:view";
+        public static final String SYSTEM_ROLES__EDIT = "/system/roles:edit";
+        public static final String SYSTEM_ROLES__DELETE = "/system/roles:delete";
+        public static final String SYSTEM_ROLES__ADD = "/system/roles:add";
+    }
+
     @Override
     public int safePageSize(Integer pageSize) {
         return super.safePageSize(pageSize, DEFAULT_PAGE_SIZE, MAX_PAGE_SIZE);

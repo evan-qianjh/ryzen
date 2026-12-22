@@ -3,6 +3,8 @@ dependencies {
     api project(":ryzen-framework:ryzen-framework-http")
 
     api 'org.springframework.boot:spring-boot-starter-webmvc'
+    api 'org.springframework.boot:spring-boot-starter-aspectj'
+    api 'org.springframework.boot:spring-boot-starter-data-redis'
 
     api libs.mybatis.plus.extension
 }

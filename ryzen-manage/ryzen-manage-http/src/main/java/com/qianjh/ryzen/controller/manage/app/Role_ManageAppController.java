@@ -8,6 +8,7 @@ import com.qianjh.ryzen.framework.common.dto.Receipt;
 import com.qianjh.ryzen.framework.common.header.GatewayHeaderManageApp;
 import com.qianjh.ryzen.framework.common.util.DateTimeUtils;
 import com.qianjh.ryzen.framework.common.util.IdUtils;
+import com.qianjh.ryzen.framework.http.annotation.RequirePermission;
 import com.qianjh.ryzen.framework.http.controller.manage._ManageAppController;
 import com.qianjh.ryzen.framework.http.model.Resp;
 import com.qianjh.ryzen.framework.http.model.RespMc;
@@ -40,6 +41,7 @@ public class Role_ManageAppController extends _ManageAppController {
     private final RoleService roleService;
     private final RolePermissionService rolePermissionService;
 
+    @RequirePermission(pathPrefix = PATH_PREFIX, symbol = PermissionSymbols.SYSTEM_ROLES__VIEW)
     @Operation(summary = "列表")
     @GetMapping("/roles")
     public Resp<List<GetRolesResp>> get(@RequestHeader(GatewayHeaderManageApp.OEM_ID) Long oemId,
@@ -68,6 +70,7 @@ public class Role_ManageAppController extends _ManageAppController {
 
     }
 
+    @RequirePermission(pathPrefix = PATH_PREFIX, symbol = PermissionSymbols.SYSTEM_ROLES__ADD)
     @Operation(summary = "创建")
     @PostMapping("/role")
     public Resp<Receipt> post(@RequestHeader(GatewayHeaderManageApp.OEM_ID) Long oemId,
@@ -91,6 +94,7 @@ public class Role_ManageAppController extends _ManageAppController {
         return Resp.successOf(Receipt.build(entity.getId()));
     }
 
+    @RequirePermission(pathPrefix = PATH_PREFIX, symbol = PermissionSymbols.SYSTEM_ROLES__EDIT)
     @Operation(summary = "修改")
     @PatchMapping("/role/{id}")
     public Resp<?> patch(@RequestHeader(GatewayHeaderManageApp.OEM_ID) Long oemId,
@@ -113,6 +117,7 @@ public class Role_ManageAppController extends _ManageAppController {
         return success ? Resp.success() : Resp.failure();
     }
 
+    @RequirePermission(pathPrefix = PATH_PREFIX, symbol = PermissionSymbols.SYSTEM_ROLES__DELETE)
     @Operation(summary = "删除")
     @DeleteMapping("/role/{id}")
     public Resp<?> delete(@RequestHeader(GatewayHeaderManageApp.OEM_ID) Long oemId,

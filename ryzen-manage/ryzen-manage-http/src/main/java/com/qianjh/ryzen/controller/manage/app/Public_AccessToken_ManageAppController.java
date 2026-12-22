@@ -4,7 +4,7 @@ package com.qianjh.ryzen.controller.manage.app;
 import com.qianjh.ryzen.controller.manage.app.dto.PostAccessTokenReq;
 import com.qianjh.ryzen.controller.manage.app.dto.PostAccessTokenResp;
 import com.qianjh.ryzen.framework.common.dto.ClientInfo;
-import com.qianjh.ryzen.framework.common.exception.TokenExpiredException;
+import com.qianjh.ryzen.framework.common.exception.UnauthorizedException;
 import com.qianjh.ryzen.framework.common.header.GatewayHeaderManageApp;
 import com.qianjh.ryzen.framework.http.controller.manage._ManageAppController;
 import com.qianjh.ryzen.framework.http.model.Resp;
@@ -54,7 +54,7 @@ public class Public_AccessToken_ManageAppController extends _ManageAppController
         RSAPublicKey rsaPublicKey = ryzenTokenCryptoService.getPublicKey(properties);
         RefreshToken refreshToken = accountTokenService.parseRefreshToken(oemId, body.getRefreshToken(), rsaPublicKey);
         if (refreshToken == null) {
-            throw new TokenExpiredException();
+            throw new UnauthorizedException();
         }
 
         // 获取私钥生成accessToken

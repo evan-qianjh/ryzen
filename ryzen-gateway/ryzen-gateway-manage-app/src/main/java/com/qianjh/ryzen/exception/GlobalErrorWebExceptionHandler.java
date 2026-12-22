@@ -1,7 +1,7 @@
 package com.qianjh.ryzen.exception;
 
 import com.qianjh.ryzen.framework.common.exception.BusinessException;
-import com.qianjh.ryzen.framework.common.exception.TokenExpiredException;
+import com.qianjh.ryzen.framework.common.exception.UnauthorizedException;
 import com.qianjh.ryzen.framework.http.model.Resp;
 import io.netty.handler.codec.http.TooLongHttpLineException;
 import lombok.extern.slf4j.Slf4j;
@@ -55,7 +55,7 @@ public class GlobalErrorWebExceptionHandler extends AbstractErrorWebExceptionHan
         }
 
         // token失效
-        if (throwable instanceof TokenExpiredException) {
+        if (throwable instanceof UnauthorizedException) {
             return ServerResponse.status(HttpStatus.UNAUTHORIZED).build();
         }
 

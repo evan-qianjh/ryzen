@@ -2,6 +2,7 @@ package com.qianjh.ryzen.framework.websocket.netty.handler;
 
 import com.google.gson.Gson;
 import com.qianjh.ryzen.framework.common.exception.BusinessException;
+import com.qianjh.ryzen.framework.common.exception.ForbiddenException;
 import com.qianjh.ryzen.framework.common.exception.UnauthorizedException;
 import com.qianjh.ryzen.framework.websocket.handler.ActionHandler;
 import com.qianjh.ryzen.framework.websocket.handler.ProcessHandler;
@@ -188,19 +189,33 @@ public class MessageHandler extends SimpleChannelInboundHandler<WebSocketFrame> 
                     ProcessHandler processHandler = SpringUtils.getApplicationContext().getBean(ProcessHandler.class);
                     processHandler.handle(clientId, oemId, request);
                 }
-            } catch (UnauthorizedException ue) {
+            }
+            // 401
+            catch (UnauthorizedException ue) {
                 String content = GSON.toJson(buildUnauthorizedResp(request));
                 String summary = String.format("UnauthorizedException id=%s", request.getId());
                 MessageSender.send(clientId, Message.build(content), summary);
-            } catch (BusinessException be) {
+            }
+            // 403
+            catch (ForbiddenException ue) {
+                String content = GSON.toJson(buildForbiddenResp(request));
+                String summary = String.format("ForbiddenException id=%s", request.getId());
+                MessageSender.send(clientId, Message.build(content), summary);
+            }
+            //
+            catch (BusinessException be) {
                 String content = GSON.toJson(buildBadRequestResp(request, be.getMc()));
                 String summary = String.format("BusinessException id=%s", request.getId());
                 MessageSender.send(clientId, Message.build(content), summary);
-            } catch (IllegalArgumentException iae) {
+            }
+            //
+            catch (IllegalArgumentException iae) {
                 String content = GSON.toJson(buildBadRequestResp(request, iae.getMessage()));
                 String summary = String.format("IllegalArgumentException id=%s", request.getId());
                 MessageSender.send(clientId, Message.build(content), summary);
-            } catch (Exception e) {
+            }
+            //
+            catch (Exception e) {
                 log.error(e.getMessage(), e);
 
                 //
@@ -233,6 +248,19 @@ public class MessageHandler extends SimpleChannelInboundHandler<WebSocketFrame> 
         return ResponseMessage.builder()
                 .id(request.getId()).action(request.getAction()).process(request.getProcess())
                 .code(401).msg("token expire")
+                .build();
+    }
+
+    /**
+     * 构建未鉴权响应
+     *
+     * @param request 请求
+     * @return 响应
+     */
+    public static ResponseMessage<?> buildForbiddenResp(RequestMessage request) {
+        return ResponseMessage.builder()
+                .id(request.getId()).action(request.getAction()).process(request.getProcess())
+                .code(403).msg("Forbidden")
                 .build();
     }
 
