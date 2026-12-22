@@ -31,6 +31,12 @@ spring:
     url: jdbc:mysql://${ryzen.mysql.default.host}/${ryzen.mysql.default.schema}?useSSL=false&allowPublicKeyRetrieval=true
     username: ${ryzen.mysql.default.username}
     password: ${ryzen.mysql.default.password}
+  data:
+    redis:
+      host: ${ryzen.redis.default.host}
+      port: ${ryzen.redis.default.port}
+      password: ${ryzen.redis.default.password}
+      database: ${ryzen.redis.default.database:0}
 springdoc:
   api-docs:
     path: /v3/api-docs

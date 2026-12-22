@@ -29,13 +29,25 @@ public interface TokenService {
     /**
      * 创建刷新token
      *
-     * @param oemId      OEM ID
-     * @param subjectId  主体ID
-     * @param accountId  账户ID
-     * @param privateKey 私钥
+     * @param oemId       OEM ID
+     * @param subjectId   主体ID
+     * @param accountId   账户ID
+     * @param accountName 账户名称
+     * @param privateKey  私钥
      * @return 刷新token
      */
     RefreshToken generateRefreshToken(Long oemId, Long subjectId, Long accountId, String accountName, RSAPrivateKey privateKey);
+
+    /**
+     * 创建刷新Token
+     *
+     * @param subjectId   主体
+     * @param accountId   账户ID
+     * @param accountName 账户名称
+     * @param privateKey  私钥
+     * @return 刷新token
+     */
+    RefreshToken generateRefreshToken(Long subjectId, Long accountId, String accountName, RSAPrivateKey privateKey);
 
     /**
      * 创建访问token

@@ -77,6 +77,12 @@ public class TokenServiceImpl implements TokenService {
     }
 
     @Override
+    public RefreshToken generateRefreshToken(Long subjectId, Long accountId, String accountName, RSAPrivateKey privateKey) {
+        Duration duration = Duration.ofDays(jwtConfig.getRefreshTokenDurationOfDays());
+        return generateRefreshToken(null, subjectId, accountId, accountName, duration, privateKey);
+    }
+
+    @Override
     public AccessToken generateAccessToken(RefreshToken refreshToken, Duration duration, RSAPrivateKey privateKey) {
         Assert.notNull(refreshToken, IllegalArgumentException.class.getSimpleName());
 
