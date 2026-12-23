@@ -100,4 +100,19 @@ public class ImConversationServiceImpl extends ServiceImpl<ImConversationMapper,
                 //
                 .update();
     }
+
+    @Transactional(rollbackFor = Exception.class)
+    @Override
+    public boolean updateImAccount(ImConversation entity, ImAccount imAccount) {
+        //
+        entity.setImAccountId(imAccount.getId());
+        //
+        return lambdaUpdate()
+                .set(ImConversation::getImAccountId, imAccount.getId())
+                //
+                .eq(ImConversation::getId, entity.getId())
+                .eq(ImConversation::getOemId, entity.getOemId())
+                //
+                .update();
+    }
 }

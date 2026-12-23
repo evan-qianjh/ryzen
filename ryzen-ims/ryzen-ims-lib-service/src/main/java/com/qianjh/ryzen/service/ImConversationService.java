@@ -20,4 +20,5 @@ public interface ImConversationService extends IService<ImConversation> {
     boolean recordLastMessage(ImConversation entity, ImMessage message, SchedulerToAppReportMessage.Body schedulerMessage);
 
     boolean updateServiceAccount(ImConversation entity, ServiceAccount serviceAccount);
+    boolean updateImAccount(ImConversation entity, ImAccount imAccount);
 }

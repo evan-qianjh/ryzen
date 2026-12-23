@@ -43,6 +43,11 @@ public class SchedulerToAppReportMessageSubscriberImpl implements SchedulerToApp
                 body.conversationAvatar()
         );
 
+        // 如果对话的IM账号发生了变化，更新IM账号
+        if (!imAccount.getId().equals(conversation.getImAccountId())) {
+            imConversationService.updateImAccount(conversation, imAccount);
+        }
+
         // 消息
         ImMessage messageEntity = imMessageService.createIfAbsent(imAccount, conversation, body);
 
