@@ -33,16 +33,16 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
         - ryzen-framework-websocket [WebSocket]
     - ryzen-plugin [插件]
         - ryzen-plugin-aliyun [阿里云]
-        - ryzen-plugin-aliyun-oss [阿里云OSS]
-        - ryzen-plugin-aliyun-sms [阿里云短信]
+        - ryzen-plugin-aliyun-oss [阿里云-OSS]
+        - ryzen-plugin-aliyun-sms [阿里云-短信]
         - ryzen-plugin-oss [OSS]
         - ryzen-plugin-sms [短信]
     - ryzen-gateway [网关]
-        - ryzen-gateway-partner-open [Partner OpenAPI]
         - ryzen-gateway-console-app [Console APP]
         - ryzen-gateway-manage-app [Manage APP]
-        - ryzen-gateway-user-app [用户APP]
-        - ryzen-gateway-user-open [用户OpenAPI]
+        - ryzen-gateway-partner-open [Partner OpenAPI]
+        - ryzen-gateway-user-app [用户 APP]
+        - ryzen-gateway-user-open [用户 OpenAPI]
     - ryzen-user [用户]
         - ryzen-user-http [HTTP接口]
         - ryzen-user-ws [WS接口]
@@ -51,8 +51,9 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
         - ryzen-user-lib-entity [数据库实体]
         - ryzen-user-lib-model [开放模型]
         - ryzen-user-lib-service [业务代码]
-    - ryzen-manage [Manage] （同ryzen-user）
     - ryzen-console [Console]（同ryzen-user）
+    - ryzen-manage [Manage] （同ryzen-user）
+    - ryzen-partner [Partner] （同ryzen-user）
     - ryzen-ims [聚合聊天]
         - ryzen-ims-http [接口]
         - ryzen-ims-stream [事件流]
@@ -75,32 +76,38 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
 
 # Controller前缀
 
-| PATH                      | 说明                                                   |
-|---------------------------|--------------------------------------------------------|
-| /cli/**                   | 开发/运维使用                                          |
-| /service/**               | 服务内部调用                                           |
-| /partner/open[/public]/** | 面向合作方 (如支付宝/微信支付回调、三方通知、合作系统) |
-| /user/app[/public]/**     | 面向用户APP接口                                        |
-| /user/open[/public]/**    | 面向用户OpenAPI接口                                    |
-| /manage/app[/public]/**   | 面向管理系统 APP接口                                   |
-| /console/app[/public]/**  | 面向Console APP接口                                    |
+| PATH                      | 说明                                                  |
+|---------------------------|-------------------------------------------------------|
+| /cli/**                   | 开发/运维使用                                         |
+| /service/**               | 服务内部调用，一般不建议使用                          |
+| /partner/open[/public]/** | 面向合作方-开放接口 (如支付宝/微信支付回调、三方通知) |
+| /partner/app[/public]/**  | 面向合作方-应用接口 (如合作系统)                      |
+| /user/app[/public]/**     | 面向用户-应用接口                                     |
+| /user/open[/public]/**    | 面向用户-开放接口                                     |
+| /manage/app[/public]/**   | 面向管理系统-开放接口                                 |
+| /console/app[/public]/**  | 面向控制台-开放接口                                   |
 
 # 域名规则
 
-| 参与者  | 接入方式 | 域名                                                       | Controller前缀 | 备注       |
-|---------|----------|------------------------------------------------------------|----------------|------------|
-| 合作方  | OPEN     | https://partner-openapi.qianjh.com/{service}/{partner}/xxx | /partner/open  |            |
-| 用户端  | APP      | https://user-appapi.qianjh.com/{service}[/public]/xxx      | /user/app      |            |
-| 用户端  | OPEN     | https://user-openapi.qianjh.com/{service}[/public]/xxx     | /user/open     |            |
-| Manage  | APP      | https://manage-appapi.qianjh.com/{service}[/public]/xxx    | /manage/app    |            |
-| Manage  | APP      | https://manage.qianjh.com/api/{service}[/public]/xxx       | /manage/app    | 无跨域方式 |
-| Console | APP      | https://console-appapi.qianjh.com/{service}[/public]/xxx   | /console/app   |            |
-| Console | APP      | https://console.qianjh.com/api/{service}[/public]/xxx      | /console/app   | 无跨域方式 |
+| 参与者         | 接入方式 | SDK请求                                                    | 网页无跨域请求                                         | Controller前缀 | 备注 |
+|----------------|----------|------------------------------------------------------------|--------------------------------------------------------|----------------|------|
+| 合作方 Partner | APP      | https://partner-appapi.qianjh.com/{service}/{partner}/xxx  | https://partner.qianjh.com/api/{service}/{partner}/xxx | /partner/app   |      |
+| 合作方 Partner | OPEN     | https://partner-openapi.qianjh.com/{service}/{partner}/xxx |                                                        | /partner/open  |      |
+| 用户端 User    | APP      | https://user-appapi.qianjh.com/{service}[/public]/xxx      | https://www.qianjh.com/api/{service}[/public]/xxx      | /user/app      |      |
+| 用户端 User    | OPEN     | https://user-openapi.qianjh.com/{service}[/public]/xxx     |                                                        | /user/open     |      |
+| 管理端 Manage  | APP      | https://manage-appapi.qianjh.com/{service}[/public]/xxx    | https://manage.qianjh.com/api/{service}[/public]/xxx   | /manage/app    |      |
+| 控制台 Console | APP      | https://console-appapi.qianjh.com/{service}[/public]/xxx   | https://console.qianjh.com/api/{service}[/public]/xxx  | /console/app   |      |
 
 # 代码公约
 
-- Entity（表实体类）中不允许出现表中以外的字段
-- 数据库表中创建/更新时间用LocalDateTime createdTime/updtedTime
+- 数据库表
+    - 通常每张表都有created_time/updated_time datetime， 
+    - 创建/更新时间用LocalDateTime
+    - 命名createdTime/updatedTime
+- 数据库表实体类 Entity
+    - Spring Boot + MyBatis-Plus 通常使用贫血模型（Anemic Domain Model）
+    - Spring Boot + JPA/Hibernate 通常使用充血模型（Rich Domain Model）
+    - 本框架倾向于**贫血模型**，因此数据库表实体中不要出现表以外的字段。两种模型没有好坏之分，各有优缺点。
 - 代码中涉及到字典的，不允许用魔法值，必须用enum枚举
 - 逻辑删除应该合并到状态字典中，不要额外维护逻辑删除字段
 - 接口请求/响应/事件模型中凡是涉及到字典，一律用枚举名称，不用数字枚举。例如ApikeyState：用NORMAL/EXPIRED/REVOKED，不用0/1/2
@@ -137,7 +144,6 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
 
 # TODO
 
-- 接口鉴权
 - 操作留痕
 
 ## License
