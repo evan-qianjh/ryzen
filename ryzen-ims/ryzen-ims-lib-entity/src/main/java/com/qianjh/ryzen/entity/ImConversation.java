@@ -3,6 +3,7 @@ package com.qianjh.ryzen.entity;
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.qianjh.ryzen.ims.enums.ImType;
 import com.qianjh.ryzen.ims.enums.MessageContentType;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -30,6 +31,7 @@ public class ImConversation {
     private Long imAccountId;
 
     // 对话唯一标识
+    private ImType imType;
     private String code;
     private String title;
     private String subTitle;

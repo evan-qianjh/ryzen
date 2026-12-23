@@ -6,6 +6,7 @@ import com.qianjh.ryzen.entity.ImAccount;
 import com.qianjh.ryzen.entity.ImConversation;
 import com.qianjh.ryzen.entity.ImMessage;
 import com.qianjh.ryzen.entity.ServiceAccount;
+import com.qianjh.ryzen.ims.enums.ImType;
 import com.qianjh.ryzen.ims.stream.scheduler_to_app.report.SchedulerToAppReportMessage;
 import com.qianjh.ryzen.mapper.ImConversationMapper;
 import com.qianjh.ryzen.service.ImConversationService;
@@ -24,10 +25,10 @@ public class ImConversationServiceImpl extends ServiceImpl<ImConversationMapper,
     }
 
     @Override
-    public ImConversation getByUk(Long oemId, Long imAccountId, String code) {
+    public ImConversation getByUk(Long oemId, ImType imType, String code) {
         return getOne(new LambdaQueryWrapper<ImConversation>()
                 .eq(ImConversation::getOemId, oemId)
-                .eq(ImConversation::getImAccountId, imAccountId)
+                .eq(ImConversation::getImType, imType)
                 .eq(ImConversation::getCode, code)
         );
     }
@@ -38,6 +39,7 @@ public class ImConversationServiceImpl extends ServiceImpl<ImConversationMapper,
         ImConversation entity = ImConversation.builder()
                 .oemId(imAccount.getOemId())
                 .imAccountId(imAccount.getId())
+                .imType(imAccount.getImType())
                 .code(code)
 
                 // 收到消息更新
@@ -60,7 +62,7 @@ public class ImConversationServiceImpl extends ServiceImpl<ImConversationMapper,
     @Transactional(rollbackFor = Exception.class)
     @Override
     public ImConversation createIfAbsent(ImAccount imAccount, String code, String title, String subTitle, String avatar) {
-        ImConversation entity = getByUk(imAccount.getOemId(), imAccount.getId(), code);
+        ImConversation entity = getByUk(imAccount.getOemId(), imAccount.getImType(), code);
         if (entity != null) {
             return entity;
         }

@@ -5,12 +5,13 @@ import com.qianjh.ryzen.entity.ImAccount;
 import com.qianjh.ryzen.entity.ImConversation;
 import com.qianjh.ryzen.entity.ImMessage;
 import com.qianjh.ryzen.entity.ServiceAccount;
+import com.qianjh.ryzen.ims.enums.ImType;
 import com.qianjh.ryzen.ims.stream.scheduler_to_app.report.SchedulerToAppReportMessage;
 
 public interface ImConversationService extends IService<ImConversation> {
     ImConversation getById(Long oemId, Long id);
 
-    ImConversation getByUk(Long oemId, Long imAccountId, String code);
+    ImConversation getByUk(Long oemId, ImType imType, String code);
 
     ImConversation create(ImAccount imAccount, String code, String title, String subTitle, String avatar);
 
