@@ -101,21 +101,30 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
 # 代码公约
 
 - 数据库表
-    - 通常每张表都有created_time/updated_time datetime， 
-    - 创建/更新时间用LocalDateTime
-    - 命名createdTime/updatedTime
+    - 通常每张表都有
+        - created_time DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL
+        - updated_time DATETIME NULL ON UPDATE CURRENT_TIMESTAMP
+    - Java代码中用LocalDateTime
 - 数据库表实体类 Entity
     - Spring Boot + MyBatis-Plus 通常使用贫血模型（Anemic Domain Model）
     - Spring Boot + JPA/Hibernate 通常使用充血模型（Rich Domain Model）
     - 本框架倾向于**贫血模型**，因此数据库表实体中不要出现表以外的字段。两种模型没有好坏之分，各有优缺点。
-- 代码中涉及到字典的，不允许用魔法值，必须用enum枚举
-- 逻辑删除应该合并到状态字典中，不要额外维护逻辑删除字段
-- 接口请求/响应/事件模型中凡是涉及到字典，一律用枚举名称，不用数字枚举。例如ApikeyState：用NORMAL/EXPIRED/REVOKED，不用0/1/2
-- 数据库查询（含连表查询）优先使用mybatis-plus/mybatis-plus-join，如果难以实现，在class Mapper上用注解实现，不用xml
-- 单表以外的复杂操作，不要在xxxService中直接操作，应该拔高一层去操作。例如：CreateAccountService.create() ->
-  AccountService.create()/AccountSecretService.create()
-- Service应尽量做到跨Controller复用，业务系统service的方法入参一般都含（oemId）。
-- 一般不用service.getById(id)，而是自己封装service.getById(oemId, id),后者支持按照租户分库分表
+- 枚举：枚举应该具有自解释性
+    - 数据库表中的枚举请用varchar(?)或enum('A','B','C')枚举，而不是魔法数字
+    - 代码中的枚举请用enum
+    - 接口请求/响应/事件模型中凡是涉及到字典，一律用枚举名称，不用数字枚举。例如NORMAL/EXPIRED/REVOKED，而不是0/1/2
+- 逻辑删除
+    - 先评估是否需要逻辑删除，如关联关系表物理删除也是不错的选择
+    - 逻辑删除应改融入到状态枚举中，不要额外维护逻辑删除字段
+- 数据库查询
+    - （含连表查询）优先使用mybatis-plus/mybatis-plus-join，如果难以实现，在class Mapper上用注解实现，不用xml
+    - 单表以外的复杂操作，不要在xxxService中直接操作，应该拔高一层去操作。例如：CreateAccountService.create() ->
+      AccountService.create()/AccountSecretService.create()
+- Controller层
+    - header
+- Service层
+    - 应尽量做到跨Controller复用，业务系统service面向oem的方法入参一般都含（oemId）。
+    - 一般不用service.getById(id)，而是自己封装service.getById(oemId, id)，后者即支持按照oemId分库分表，又天然支持防止越权攻击
 
 # RESTful
 
