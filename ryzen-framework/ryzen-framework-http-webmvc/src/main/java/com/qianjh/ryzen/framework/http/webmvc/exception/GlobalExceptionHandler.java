@@ -45,13 +45,6 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(resp, HttpStatus.FORBIDDEN);
     }
 
-    // 404
-    @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
-    public ResponseEntity<Resp<?>> httpRequestMethodNotSupportedException(HttpRequestMethodNotSupportedException ex) {
-        Resp<?> resp = Resp.failure(HttpStatus.NOT_FOUND.name());
-        return new ResponseEntity<>(resp, HttpStatus.NOT_FOUND);
-    }
-
     // 405
     @ExceptionHandler(HttpRequestMethodNotSupportedException.class)
     public ResponseEntity<Resp<?>> httpRequestMethodNotSupportedException(HttpRequestMethodNotSupportedException ex, HttpServletRequest request) {
