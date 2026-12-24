@@ -4,6 +4,7 @@ import com.qianjh.ryzen.framework.stream.subscriber.StreamSubscriber;
 import com.qianjh.ryzen.framework.stream.subscriber.StreamSubscriberDispatcher;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.HashMap;
 import java.util.List;
@@ -30,6 +31,7 @@ public class StreamSubscriberDispatcherImpl implements StreamSubscriberDispatche
     }
 
     @Override
+    @Transactional(rollbackFor = Exception.class)
     public void dispatch(String domain, String type, String payload) {
         String key = buildKey(domain, type);
 
