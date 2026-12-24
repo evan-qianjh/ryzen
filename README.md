@@ -21,6 +21,12 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
 # 工程结构
 
 - ryzen
+    - docs
+        - framework.drawio [框架设计图]
+        - saas.drawio [SaaS模型设计图]
+        - stream.drawio [事件模型设计图]
+    - scripts
+        - secure-storage-util.sh [密钥存储工具]
     - ryzen-framework [框架]
         - ryzen-framework-common [通用]
         - ryzen-framework-gateway [网关]
@@ -100,18 +106,17 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
 
 # 代码公约
 
-- 数据库表
-    - 通常每张表都有
+- 数据库表设计
+    - 通常每张表都有：
         - created_time DATETIME DEFAULT CURRENT_TIMESTAMP NOT NULL
         - updated_time DATETIME NULL ON UPDATE CURRENT_TIMESTAMP
-    - Java代码中用LocalDateTime
+        - Java代码中用LocalDateTime
+    - 表中的枚举请用varchar(?)或enum('A','B','C')枚举，而不是魔法数字
 - 数据库表实体类 Entity
     - Spring Boot + MyBatis-Plus 通常使用贫血模型（Anemic Domain Model）
     - Spring Boot + JPA/Hibernate 通常使用充血模型（Rich Domain Model）
     - 本框架倾向于**贫血模型**，因此数据库表实体中不要出现表以外的字段。两种模型没有好坏之分，各有优缺点。
 - 枚举：枚举应该具有自解释性
-    - 数据库表中的枚举请用varchar(?)或enum('A','B','C')枚举，而不是魔法数字
-    - 代码中的枚举请用enum
     - 接口请求/响应/事件模型中凡是涉及到字典，一律用枚举名称，不用数字枚举。例如NORMAL/EXPIRED/REVOKED，而不是0/1/2
 - 逻辑删除
     - 先评估是否需要逻辑删除，如关联关系表物理删除也是不错的选择
@@ -121,10 +126,12 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
     - 单表以外的复杂操作，不要在xxxService中直接操作，应该拔高一层去操作。例如：CreateAccountService.create() ->
       AccountService.create()/AccountSecretService.create()
 - Controller层
-    - header
+    - 获取当前是谁请求，应从请求头获取网关传给下游的主体标识
+    - 需要鉴权的接口请增加RequirePermission注解
 - Service层
-    - 应尽量做到跨Controller复用，业务系统service面向oem的方法入参一般都含（oemId）。
-    - 一般不用service.getById(id)，而是自己封装service.getById(oemId, id)，后者即支持按照oemId分库分表，又天然支持防止越权攻击
+    - 应尽量做到跨Controller复用，不存在复用性的查询，应考虑在Controller层直接查。
+    - 业务系统service面向oem的方法入参一般都含（oemId）。
+    - 一般不用service.getById(id)，而是自己封装service.getById(oemId, id)，后者即支持按照oemId分库分表，又天然支持防越权攻击
 
 # RESTful
 
@@ -153,11 +160,11 @@ Ryzen希望逐步建设一套能够应用于真实业务项目的微服务基础
 
 # TODO
 
-- 操作留痕
+- 业务系统操作留痕
 
 ## License
 
-[MIT © Ryzen-2026](./LICENSE)
+[MIT © Ryzen-2027](./LICENSE)
 
 ## Author
 
