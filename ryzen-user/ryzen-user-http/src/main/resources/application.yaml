@@ -22,8 +22,7 @@ spring:
           enabled: true
           delay: 3000
     function:
-      definition: 'userAccountSink;\
-      userAccountSource;'
+      definition: 'userAccountSink;userAccountSource;'
     stream:
       kafka:
         binder:
@@ -81,14 +80,18 @@ springdoc:
     operations-sorter: alpha
   group-configs:
     - group: 'cli'
-      display-name: '命令行'
+      display-name: 'Cli'
       paths-to-match:
         - '/cli/**'
     - group: 'user-app'
-      display-name: '用户-APP'
+      display-name: 'User-APP'
       paths-to-match:
         - '/user/app/**'
     - group: 'manage-app'
       display-name: 'Manage-APP'
       paths-to-match:
         - '/manage/app/**'
+    - group: 'console-app'
+      display-name: 'Console-APP'
+      paths-to-match:
+        - '/console/app/**'
