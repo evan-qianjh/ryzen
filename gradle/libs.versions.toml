@@ -16,7 +16,7 @@ playwright = "1.64.0"
 spring-boot = "4.1.4"
 spring-cloud = "2025.1.6"
 springdoc-openapi = "3.2.0" #TODO 无法升级到3.2.1，因为依赖spring-boot 4.2.X
-swagger-annotations = "2.2.54"
+swagger-annotations = "2.2.55"
 
 
 [libraries]
