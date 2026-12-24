@@ -147,7 +147,7 @@ public final class RSAUtils {
             cipher.init(Cipher.ENCRYPT_MODE, publicKey);
 
             // 加密明文
-            byte[] encryptedBytes = cipher.doFinal(plaintext.getBytes());
+            byte[] encryptedBytes = cipher.doFinal(plaintext.getBytes(StandardCharsets.UTF_8));
 
             // 将加密后的字节数组转换为Base64字符串并返回
             return java.util.Base64.getEncoder().encodeToString(encryptedBytes);
