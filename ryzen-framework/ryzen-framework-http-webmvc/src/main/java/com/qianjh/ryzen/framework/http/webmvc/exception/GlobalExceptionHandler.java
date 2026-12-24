@@ -34,14 +34,14 @@ public class GlobalExceptionHandler {
     // 401
     @ExceptionHandler(UnauthorizedException.class)
     public ResponseEntity<Resp<?>> unauthorizedException(UnauthorizedException ex) {
-        Resp<?> resp = Resp.failure(HttpStatus.UNAUTHORIZED.name());
+        Resp<?> resp = Resp.failure(McUtils.i18n(RespMc.UNAUTHORIZED));
         return new ResponseEntity<>(resp, HttpStatus.UNAUTHORIZED);
     }
 
     // 403
     @ExceptionHandler(ForbiddenException.class)
     public ResponseEntity<Resp<?>> forbiddenException(ForbiddenException ex) {
-        Resp<?> resp = Resp.failure(HttpStatus.FORBIDDEN.name());
+        Resp<?> resp = Resp.failure(McUtils.i18n(RespMc.FORBIDDEN));
         return new ResponseEntity<>(resp, HttpStatus.FORBIDDEN);
     }
 
@@ -58,7 +58,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(BusinessException.class)
     public ResponseEntity<Resp<?>> business(BusinessException ex) {
-//        log.error(ex.getMessage(), ex);
+        log.error(ex.getMessage(), ex);
         Resp<?> resp = Resp.failure(ex.getMc(), ex.getMa());
         return new ResponseEntity<>(resp, HttpStatus.OK);
     }
@@ -66,19 +66,19 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Resp<?>> illegalArgumentException(IllegalArgumentException ex) {
         log.error(ex.getMessage(), ex);
-        Resp<?> resp = Resp.failure(ex.getMessage(), null);
+        Resp<?> resp = Resp.failure(McUtils.i18n(RespMc.ILLEGAL_ARGUMENT));
         return new ResponseEntity<>(resp, HttpStatus.OK);
     }
 
     @ExceptionHandler(MissingRequestHeaderException.class)
     public ResponseEntity<Resp<?>> missingRequestHeaderException(MissingRequestHeaderException ex, HttpServletRequest request) {
-        log.error(ex.getMessage(), ex);
+        log.warn(ex.getMessage(), ex);
 
         Enumeration<String> headerNames = request.getHeaderNames();
         while (headerNames.hasMoreElements()) {
             String name = headerNames.nextElement();
             String value = request.getHeader(name);
-            log.error("key={}, value={}", name, value);
+            log.warn("request header: key={}, value={}", name, value);
         }
 
         Resp<?> resp = Resp.failure(McUtils.i18n(RespMc.MISSING_HEADER));
@@ -105,14 +105,14 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(UnsupportedOperationException.class)
     public ResponseEntity<Resp<?>> unsupportedOperationException(UnsupportedOperationException ex) {
         log.error(ex.getMessage(), ex);
-        Resp<?> resp = Resp.failure(ex.getMessage(), null);
+        Resp<?> resp = Resp.failure(McUtils.i18n(RespMc.UNSUPPORTED_OPERATION));
         return new ResponseEntity<>(resp, HttpStatus.OK);
     }
 
     @ExceptionHandler(NoResourceFoundException.class)
     public ResponseEntity<Resp<?>> noResourceFoundException(NoResourceFoundException ex) {
         log.error(ex.getMessage(), ex);
-        Resp<?> resp = Resp.failure(ex.getMessage(), null);
+        Resp<?> resp = Resp.failure(McUtils.i18n(RespMc.TARGET_NOT_EXIST));
         return new ResponseEntity<>(resp, HttpStatus.OK);
     }
 

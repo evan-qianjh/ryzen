@@ -17,6 +17,10 @@ public enum RespMc implements Mc {
 
     SYSTEM_EXCEPTION("System Exception", "系统异常"),
 
+    UNAUTHORIZED("Unauthorized", "未登录"),
+
+    FORBIDDEN("Forbidden", "无权限"),
+
     UNAVAILABLE("Unavailable", "不可用"),
 
     TIMEOUT("Timeout", "请求超时"),
