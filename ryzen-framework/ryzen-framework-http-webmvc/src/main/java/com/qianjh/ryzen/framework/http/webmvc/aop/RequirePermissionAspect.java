@@ -37,7 +37,7 @@ public class RequirePermissionAspect {
 
         // 判断权限
         boolean granted = switch (requirePermission.mode()) {
-            case AND -> Arrays.stream(symbols)
+            case AND -> symbols.length > 0 && Arrays.stream(symbols)
                     .allMatch(symbol -> check(oemId, pathPrefix, accountId, symbol));
             case OR -> Arrays.stream(symbols)
                     .anyMatch(symbol -> check(oemId, pathPrefix, accountId, symbol));
