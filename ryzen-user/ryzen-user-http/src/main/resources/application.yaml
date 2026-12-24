@@ -84,11 +84,11 @@ springdoc:
       display-name: '命令行'
       paths-to-match:
         - '/cli/**'
-    - group: 'user'
+    - group: 'user-app'
       display-name: '用户-APP'
       paths-to-match:
         - '/user/app/**'
-    - group: 'oem-app'
-      display-name: 'OEM-APP'
+    - group: 'manage-app'
+      display-name: 'Manage-APP'
       paths-to-match:
-        - '/oem/app/**'
+        - '/manage/app/**'
