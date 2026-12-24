@@ -49,7 +49,7 @@ springdoc:
       display-name: '命令行'
       paths-to-match:
         - '/cli/**'
-    - group: 'saas-app'
-      display-name: 'SaaS-APP'
+    - group: 'console-app'
+      display-name: 'Console-APP'
       paths-to-match:
-        - '/saas/app/**'
+        - '/console/app/**'
