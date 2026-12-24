@@ -5,3 +5,8 @@ spring:
     inetutils:
       preferred-networks:
         - 172.30
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
