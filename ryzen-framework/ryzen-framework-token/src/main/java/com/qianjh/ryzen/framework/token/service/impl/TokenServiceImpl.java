@@ -1,33 +1,34 @@
 package com.qianjh.ryzen.framework.token.service.impl;
 
 import com.auth0.jwt.JWT;
+import com.auth0.jwt.JWTCreator;
 import com.auth0.jwt.JWTVerifier;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.exceptions.JWTVerificationException;
-import com.auth0.jwt.interfaces.Claim;
 import com.auth0.jwt.interfaces.DecodedJWT;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
+import com.qianjh.ryzen.framework.common.exception.UnauthorizedException;
+import com.qianjh.ryzen.framework.common.util.GsonUtils;
 import com.qianjh.ryzen.framework.common.util.IdUtils;
 import com.qianjh.ryzen.framework.token.config.JwtConfig;
-import com.qianjh.ryzen.framework.common.exception.UnauthorizedException;
 import com.qianjh.ryzen.framework.token.service.TokenService;
 import com.qianjh.ryzen.framework.token.service.dto.AccessToken;
 import com.qianjh.ryzen.framework.token.service.dto.RefreshToken;
 import com.qianjh.ryzen.framework.token.service.dto.TokenPayload;
-import com.qianjh.ryzen.framework.common.util.GsonUtils;
+import com.qianjh.ryzen.framework.token.service.dto.TokenType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.util.Assert;
 
-import java.lang.reflect.Field;
+import java.nio.charset.StandardCharsets;
 import java.security.interfaces.RSAPrivateKey;
 import java.security.interfaces.RSAPublicKey;
 import java.time.Duration;
+import java.util.Base64;
 import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 
 /**
  * @author QianJH
@@ -42,30 +43,14 @@ public class TokenServiceImpl implements TokenService {
     @Override
     public RefreshToken generateRefreshToken(Long oemId, Long subjectId, Long accountId, String accountName,
                                              Duration duration, RSAPrivateKey privateKey) {
-        // 构建token
         long generatedTime = System.currentTimeMillis();
         long expiresTime = generatedTime + duration.toMillis();
 
-        // 构建token结构
-        TokenPayload payload = TokenPayload.builder()
-                .id(UUID.randomUUID().toString())
-                .oemId(IdUtils.toString(oemId))
-                .subjectId(IdUtils.toString(subjectId))
-                .accountId(IdUtils.toString(accountId))
-                .accountName(accountName)
-                .generatedTime(generatedTime)
-                .expiresTime(expiresTime)
-                .build();
-
-        Algorithm algorithm = Algorithm.RSA256(privateKey);
-
-        String token = JWT.create()
-                .withExpiresAt(new Date(expiresTime))
-                .withPayload(GsonUtils.toJson(payload))
-                .sign(algorithm);
+        TokenPayload payload = buildPayload(IdUtils.toString(oemId), IdUtils.toString(subjectId),
+                IdUtils.toString(accountId), accountName, TokenType.REFRESH, generatedTime, expiresTime);
 
         return RefreshToken.builder()
-                .token(token)
+                .token(signToken(payload, generatedTime, expiresTime, privateKey))
                 .payload(payload)
                 .build();
     }
@@ -87,33 +72,18 @@ public class TokenServiceImpl implements TokenService {
         Assert.notNull(refreshToken, IllegalArgumentException.class.getSimpleName());
 
         TokenPayload tokenPayload = refreshToken.getPayload();
-        if (tokenPayload.getExpiresTime() < System.currentTimeMillis()) {
+        if (tokenPayload.getExp() == null || tokenPayload.getExp() * 1000 < System.currentTimeMillis()) {
             throw new UnauthorizedException();
         }
 
         long generatedTime = System.currentTimeMillis();
         long expiresTime = generatedTime + duration.toMillis();
 
-        TokenPayload payload = TokenPayload.builder()
-                .id(UUID.randomUUID().toString())
-                .oemId(tokenPayload.getOemId())
-                .subjectId(tokenPayload.getSubjectId())
-                .accountId(tokenPayload.getAccountId())
-                .accountName(tokenPayload.getAccountName())
-                .generatedTime(generatedTime)
-                .expiresTime(expiresTime)
-                .build();
-
-        // 获取私钥
-        Algorithm algorithm = Algorithm.RSA256(privateKey);
-
-        String token = JWT.create()
-                .withExpiresAt(new Date(expiresTime))
-                .withPayload(GsonUtils.toJson(payload))
-                .sign(algorithm);
+        TokenPayload payload = buildPayload(tokenPayload.getOemId(), tokenPayload.getSubjectId(),
+                tokenPayload.getAccountId(), tokenPayload.getAccountName(), TokenType.ACCESS, generatedTime, expiresTime);
 
         return AccessToken.builder()
-                .token(token)
+                .token(signToken(payload, generatedTime, expiresTime, privateKey))
                 .payload(payload)
                 .build();
     }
@@ -144,42 +114,75 @@ public class TokenServiceImpl implements TokenService {
             return null;
         }
 
-        // convert
-        TokenPayload payload = new TokenPayload();
-        Field[] fields = TokenPayload.class.getDeclaredFields();
-        for (Field field : fields) {
-            field.setAccessible(true);
-            Claim claim = jwt.getClaim(field.getName());
-            if (!claim.isNull()) {
-                try {
-                    Object value = getClaimValue(claim, field.getType());
-                    field.set(payload, value);
-                } catch (IllegalAccessException e) {
-                    throw new RuntimeException(e);
-                }
-            }
-        }
-        return payload;
+        return convertPayload(jwt);
     }
 
-    private static Object getClaimValue(Claim claim, Class<?> type) {
-        if (type == String.class) {
-            return claim.asString();
-        } else if (type == Integer.class || type == int.class) {
-            return claim.asInt();
-        } else if (type == Long.class || type == long.class) {
-            return claim.asLong();
-        } else if (type == Boolean.class || type == boolean.class) {
-            return claim.asBoolean();
-        } else if (type == Double.class || type == double.class) {
-            return claim.asDouble();
-        } else if (type == Date.class) {
-            return claim.asDate();
-        } else if (type == List.class) {
-            return claim.asList(Object.class);
-        } else if (type == Map.class) {
-            return claim.asMap();
+    /**
+     * 构建 TokenPayload
+     */
+    private TokenPayload buildPayload(String oemId, String subjectId, String accountId, String accountName,
+                                      TokenType tokenType, long generatedTime, long expiresTime) {
+        return TokenPayload.builder()
+                // JWT 标准 claim 为秒级
+                .jti(IdUtils.generateUUID())
+                .iat(generatedTime / 1000)
+                .exp(expiresTime / 1000)
+                // extra
+                .oemId(oemId)
+                .subjectId(subjectId)
+                .accountId(accountId)
+                .accountName(accountName)
+                .tokenType(tokenType)
+                .build();
+    }
+
+    /**
+     * 签发 Token，jti、iat、exp 使用标准 JWT claim
+     */
+    private String signToken(TokenPayload payload, long generatedTime, long expiresTime, RSAPrivateKey privateKey) {
+        JWTCreator.Builder builder = JWT.create()
+                .withJWTId(payload.getJti())
+                .withIssuedAt(new Date(generatedTime))
+                .withExpiresAt(new Date(expiresTime));
+        if (payload.getTokenType() != null) {
+            builder.withClaim("tokenType", payload.getTokenType().name());
         }
-        return null;
+        if (payload.getOemId() != null) {
+            builder.withClaim("oemId", payload.getOemId());
+        }
+        if (payload.getSubjectId() != null) {
+            builder.withClaim("subjectId", payload.getSubjectId());
+        }
+        if (payload.getAccountId() != null) {
+            builder.withClaim("accountId", payload.getAccountId());
+        }
+        if (payload.getAccountName() != null) {
+            builder.withClaim("accountName", payload.getAccountName());
+        }
+        return builder.sign(Algorithm.RSA256(privateKey));
+    }
+
+    /**
+     * 将 JWT claims 通过 Gson 反序列化为 TokenPayload
+     * 兼容旧版 Token（无 jti/iat，id 对应 jti，generatedTime/expiresTime 为毫秒时间戳）
+     */
+    private TokenPayload convertPayload(DecodedJWT jwt) {
+        String payloadJson = new String(Base64.getUrlDecoder().decode(jwt.getPayload()), StandardCharsets.UTF_8);
+        JsonObject claims = JsonParser.parseString(payloadJson).getAsJsonObject();
+
+        // 兼容旧版 token：id -> jti
+        if (!claims.has("jti") && claims.has("id")) {
+            claims.add("jti", claims.get("id"));
+        }
+        // 兼容旧版 token：generatedTime（毫秒） -> iat（秒）
+        if (!claims.has("iat") && claims.has("generatedTime") && claims.get("generatedTime").isJsonPrimitive()) {
+            claims.addProperty("iat", claims.get("generatedTime").getAsLong() / 1000);
+        }
+        // 兼容旧版 token：expiresTime（毫秒） -> exp（秒）
+        if (!claims.has("exp") && claims.has("expiresTime") && claims.get("expiresTime").isJsonPrimitive()) {
+            claims.addProperty("exp", claims.get("expiresTime").getAsLong() / 1000);
+        }
+
+        return GsonUtils.GSON.fromJson(claims, TokenPayload.class);
     }
 }

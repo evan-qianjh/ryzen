@@ -6,6 +6,8 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 /**
+ * Token 负载
+ *
  * @author QianJH
  */
 @Data
@@ -13,12 +15,29 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder(toBuilder = true)
 public class TokenPayload {
-    private String id;
-
-    // subject: saas -> oem ->  business
+    /* 标准claim -------------------------------------- */
 
     /**
-     * OEM ID，subject为saas时,为null
+     * JWT ID（标准 claim：jti）
+     */
+    private String jti;
+    /**
+     * 签发时间（标准 claim：iat，单位秒）
+     */
+    private Long iat;
+    /**
+     * 过期时间（标准 claim：exp，单位秒）
+     */
+    private Long exp;
+
+    /* 扩展claim -------------------------------------- */
+
+    /**
+     * Token 类型
+     */
+    private TokenType tokenType;
+    /**
+     * OEM ID（subject为console时,为null）
      */
     private String oemId;
     /**
@@ -33,12 +52,5 @@ public class TokenPayload {
      * 账户名称
      */
     private String accountName;
-    /**
-     * 生成时间
-     */
-    private Long generatedTime;
-    /**
-     * 过期时间
-     */
-    private Long expiresTime;
+
 }

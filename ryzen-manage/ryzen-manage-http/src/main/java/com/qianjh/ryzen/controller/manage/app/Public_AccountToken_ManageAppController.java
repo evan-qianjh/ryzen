@@ -63,6 +63,7 @@ public class Public_AccountToken_ManageAppController extends _ManageAppControlle
 
         // 传输解密
         String password = ryzenMessageService.decrypt(body.getKeyId(), body.getPassword());
+//        String password = body.getPassword();
 
         // 登录
         Account account = accountService.passwordLogin(oemId, clientInfo, body.getUsername(), password, body.getTotp());

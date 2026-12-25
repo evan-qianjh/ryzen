@@ -10,6 +10,7 @@ import com.qianjh.ryzen.framework.token.service.TokenService;
 import com.qianjh.ryzen.framework.token.service.dto.AccessToken;
 import com.qianjh.ryzen.framework.token.service.dto.RefreshToken;
 import com.qianjh.ryzen.framework.token.service.dto.TokenPayload;
+import com.qianjh.ryzen.framework.token.service.dto.TokenType;
 import com.qianjh.ryzen.mapper.AccountTokenMapper;
 import com.qianjh.ryzen.service.AccountTokenService;
 import lombok.RequiredArgsConstructor;
@@ -36,9 +37,9 @@ public class AccountTokenServiceImpl extends ServiceImpl<AccountTokenMapper, Acc
                 .oemId(account.getOemId())
                 .accountId(account.getId())
                 .clientInfo(clientInfo)
-                .refreshTokenId(payload.getId())
-                .generatedTime(DateTimeUtils.parseMillis(payload.getGeneratedTime()))
-                .expiredTime(DateTimeUtils.parseMillis(payload.getExpiresTime()))
+                .refreshTokenId(payload.getJti())
+                .generatedTime(payload.getIat() == null ? null : DateTimeUtils.parseSecond(payload.getIat()))
+                .expiredTime(payload.getExp() == null ? null : DateTimeUtils.parseSecond(payload.getExp()))
                 .build();
 
         save(entity);
@@ -60,6 +61,10 @@ public class AccountTokenServiceImpl extends ServiceImpl<AccountTokenMapper, Acc
     public RefreshToken parseRefreshToken(Long oemId, String token, RSAPublicKey publicKey) {
         TokenPayload payload = tokenService.parseTokenPayload(token, publicKey);
         if (payload == null) {
+            return null;
+        }
+        // 显式校验 token 类型：仅 refreshToken 可用于刷新；旧版 token 无 tokenType，兼容放行
+        if (payload.getTokenType() != null && payload.getTokenType() != TokenType.REFRESH) {
             return null;
         }
         if (!LongUtils.toString(oemId).equals(payload.getOemId())) {

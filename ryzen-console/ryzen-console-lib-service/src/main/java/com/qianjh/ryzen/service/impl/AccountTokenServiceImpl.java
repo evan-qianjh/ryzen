@@ -5,11 +5,11 @@ import com.qianjh.ryzen.entity.Account;
 import com.qianjh.ryzen.entity.AccountToken;
 import com.qianjh.ryzen.framework.common.dto.ClientInfo;
 import com.qianjh.ryzen.framework.common.util.DateTimeUtils;
-import com.qianjh.ryzen.framework.common.util.LongUtils;
 import com.qianjh.ryzen.framework.token.service.TokenService;
 import com.qianjh.ryzen.framework.token.service.dto.AccessToken;
 import com.qianjh.ryzen.framework.token.service.dto.RefreshToken;
 import com.qianjh.ryzen.framework.token.service.dto.TokenPayload;
+import com.qianjh.ryzen.framework.token.service.dto.TokenType;
 import com.qianjh.ryzen.mapper.AccountTokenMapper;
 import com.qianjh.ryzen.service.AccountTokenService;
 import lombok.RequiredArgsConstructor;
@@ -35,9 +35,9 @@ public class AccountTokenServiceImpl extends ServiceImpl<AccountTokenMapper, Acc
         AccountToken entity = AccountToken.builder()
                 .accountId(account.getId())
                 .clientInfo(clientInfo)
-                .refreshTokenId(payload.getId())
-                .generatedTime(DateTimeUtils.parseMillis(payload.getGeneratedTime()))
-                .expiredTime(DateTimeUtils.parseMillis(payload.getExpiresTime()))
+                .refreshTokenId(payload.getJti())
+                .generatedTime(payload.getIat() == null ? null : DateTimeUtils.parseSecond(payload.getIat()))
+                .expiredTime(payload.getExp() == null ? null : DateTimeUtils.parseSecond(payload.getExp()))
                 .build();
 
         save(entity);
@@ -59,6 +59,10 @@ public class AccountTokenServiceImpl extends ServiceImpl<AccountTokenMapper, Acc
     public RefreshToken parseRefreshToken(String token, RSAPublicKey publicKey) {
         TokenPayload payload = tokenService.parseTokenPayload(token, publicKey);
         if (payload == null) {
+            return null;
+        }
+        // 显式校验 token 类型：仅 refreshToken 可用于刷新；旧版 token 无 tokenType，兼容放行
+        if (payload.getTokenType() != null && payload.getTokenType() != TokenType.REFRESH) {
             return null;
         }
         return RefreshToken.builder()

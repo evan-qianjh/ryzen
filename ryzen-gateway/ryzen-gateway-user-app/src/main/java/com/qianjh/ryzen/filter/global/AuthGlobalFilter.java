@@ -9,6 +9,7 @@ import com.qianjh.ryzen.framework.security.config.SecurityProperties;
 import com.qianjh.ryzen.framework.security.service.RyzenTokenService;
 import com.qianjh.ryzen.framework.token.service.TokenService;
 import com.qianjh.ryzen.framework.token.service.dto.TokenPayload;
+import com.qianjh.ryzen.framework.token.service.dto.TokenType;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
@@ -94,6 +95,12 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
         RsaProperties properties = securityProperties.getToken();
         RSAPublicKey rsaPublicKey = ryzenTokenService.getPublicKey(properties);
         TokenPayload tokenPayload = tokenService.parseTokenPayload(tokenStr, rsaPublicKey);
+        // 显式校验 token 类型：仅 accessToken 允许访问；旧版 token 无 tokenType，兼容放行
+        if (Objects.nonNull(tokenPayload)
+                && Objects.nonNull(tokenPayload.getTokenType())
+                && tokenPayload.getTokenType() != TokenType.ACCESS) {
+            tokenPayload = null;
+        }
         if (authRequired && Objects.isNull(tokenPayload)) {
             response.setStatusCode(HttpStatus.UNAUTHORIZED);
             return Mono.empty();
