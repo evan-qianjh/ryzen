@@ -157,11 +157,12 @@ public final class DateTimeUtils {
     /**
      * 获取秒
      *
-     * @param datetime
-     * @return
+     * @param datetime 时间
+     * @return 秒
      */
     public static Long getSecond(LocalDateTime datetime) {
-        return getTime(datetime) / 1000;
+        Long time = getTime(datetime);
+        return time == null ? null : time / 1000;
     }
 
     /**

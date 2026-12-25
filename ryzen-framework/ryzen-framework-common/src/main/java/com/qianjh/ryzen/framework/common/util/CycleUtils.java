@@ -6,7 +6,11 @@ import org.apache.commons.lang3.tuple.Pair;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeFormatterBuilder;
 import java.time.temporal.TemporalAdjusters;
+import java.time.temporal.WeekFields;
+import java.util.Locale;
 
 public final class CycleUtils {
 
@@ -15,6 +19,15 @@ public final class CycleUtils {
     public static final String WEEK_FORMATTER = "YYYY 'W'ww"; // 注意不是yyyy。2025-12-30是2026年的第一周
     public static final String DAY_FORMATTER = "yyyy-MM-dd";
     public static final String HOUR_FORMATTER = "yyyy-MM-dd HH";
+
+    /**
+     * 固定 ISO 周规则的格式化器，避免受系统默认 Locale 影响
+     */
+    private static final DateTimeFormatter ISO_WEEK_FORMATTER = new DateTimeFormatterBuilder()
+            .appendValue(WeekFields.ISO.weekBasedYear(), 4)
+            .appendLiteral(" W")
+            .appendValue(WeekFields.ISO.weekOfWeekBasedYear(), 2)
+            .toFormatter(Locale.ROOT);
 
     /**
      * 获取周期KEY
@@ -34,7 +47,7 @@ public final class CycleUtils {
         return switch (cycleUnit) {
             case YEAR -> DateTimeUtils.format(dateTime, YEAR_FORMATTER);
             case MONTH -> DateTimeUtils.format(dateTime, MONTH_FORMATTER);
-            case WEEK -> DateTimeUtils.format(dateTime, WEEK_FORMATTER);
+            case WEEK -> dateTime.format(ISO_WEEK_FORMATTER);
             case DAY -> DateTimeUtils.format(dateTime, DAY_FORMATTER);
             case HOUR -> DateTimeUtils.format(dateTime, HOUR_FORMATTER);
         };
@@ -58,7 +71,7 @@ public final class CycleUtils {
         return switch (cycleUnit) {
             case YEAR -> DateUtils.format(date, YEAR_FORMATTER);
             case MONTH -> DateUtils.format(date, MONTH_FORMATTER);
-            case WEEK -> DateUtils.format(date, WEEK_FORMATTER);
+            case WEEK -> date.format(ISO_WEEK_FORMATTER);
             case DAY -> DateUtils.format(date, DAY_FORMATTER);
             case HOUR -> throw new UnsupportedOperationException();
         };

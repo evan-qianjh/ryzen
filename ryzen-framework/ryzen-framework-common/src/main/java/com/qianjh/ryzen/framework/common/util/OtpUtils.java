@@ -15,11 +15,15 @@ public final class OtpUtils {
             throw new IllegalArgumentException("验证码位数必须大于0");
         }
 
-        int min = allowLeadingZero ? 0 : (int) Math.pow(10, length - 1);
-        int max = (int) Math.pow(10, length) - 1;
-
-        int code = ThreadLocalRandom.current().nextInt(min, max + 1);
-        return String.format("%0" + length + "d", code); // 保证位数，补0（即使允许前导0也安全）
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        StringBuilder code = new StringBuilder(length);
+        if (!allowLeadingZero) {
+            code.append(random.nextInt(1, 10));
+        }
+        for (int i = code.length(); i < length; i++) {
+            code.append(random.nextInt(10));
+        }
+        return code.toString();
     }
 
     /**

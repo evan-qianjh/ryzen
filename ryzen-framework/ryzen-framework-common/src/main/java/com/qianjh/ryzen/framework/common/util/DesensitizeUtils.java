@@ -58,20 +58,16 @@ public final class DesensitizeUtils {
 
     public static String maskIdCard(String idCard) {
         if (StringUtils.isBlank(idCard)) {
-            return null;
+            return idCard;
         }
-        int length = idCard.trim().length();
-
-        if (idCard.length() != CHINA_ID_CARD_LENGTH) {
+        String value = idCard.trim();
+        if (value.length() != CHINA_ID_CARD_LENGTH) {
             return idCard;
         }
 
-        StringBuilder stringBuilder = new StringBuilder(idCard.trim());
-        for (int i = 0; i < length; i++) {
-            //
-            if (i >= 3 && i <= length - 1 - 4) {
-                stringBuilder.setCharAt(i, '*');
-            }
+        StringBuilder stringBuilder = new StringBuilder(value);
+        for (int i = 3; i <= value.length() - 1 - 4; i++) {
+            stringBuilder.setCharAt(i, '*');
         }
         return stringBuilder.toString();
     }

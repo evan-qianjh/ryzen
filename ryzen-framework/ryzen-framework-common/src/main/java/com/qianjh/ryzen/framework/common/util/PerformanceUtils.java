@@ -7,6 +7,10 @@ import com.qianjh.ryzen.framework.common.util.dto.TimePointsReport;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * 重复造轮子了，改为使用StopWatch
+ */
+@Deprecated
 public final class PerformanceUtils {
 
     public static TimePointsReport report(TimePoints entity) {

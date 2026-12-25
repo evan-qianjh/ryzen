@@ -37,12 +37,12 @@ public final class AmountUtils {
         if (scale == toScale) {
             return minor;
         }
-        int x = toScale - scale;
-        if (x > 0) {
-            return new BigDecimal(minor).movePointRight(x).longValue();
-        } else {
-            return new BigDecimal(minor).movePointLeft(Math.abs(x)).longValue();
+        BigDecimal value = BigDecimal.valueOf(minor).movePointRight(toScale - scale);
+        // 降精度时四舍五入，避免直接截断导致金额丢失
+        if (toScale < scale) {
+            value = value.setScale(0, RoundingMode.HALF_UP);
         }
+        return value.longValueExact();
     }
 
     /**

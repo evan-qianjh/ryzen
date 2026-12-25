@@ -7,6 +7,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.regex.Pattern;
 
 public final class ListUtils {
     /**
@@ -19,7 +20,11 @@ public final class ListUtils {
         if (StringUtils.isBlank(string)) {
             return Collections.emptyList();
         }
-        return Arrays.stream(string.split(",")).map(Long::parseLong).toList();
+        return Arrays.stream(string.split(","))
+                .map(String::trim)
+                .filter(s -> !s.isEmpty())
+                .map(Long::parseLong)
+                .toList();
     }
 
     /**

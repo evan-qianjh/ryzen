@@ -9,7 +9,7 @@ public class DistanceUtils {
     private static final BigDecimal KM = new BigDecimal("1000");
 
     public static Double clean(Double distance) {
-        return Math.ceil(distance);
+        return distance == null ? null : Math.ceil(distance);
     }
 
     /**
@@ -19,6 +19,9 @@ public class DistanceUtils {
      * @return
      */
     public static String format(Double distance) {
+        if (distance == null) {
+            return null;
+        }
         BigDecimal val = new BigDecimal(String.valueOf(distance));
         // 1km以下
         if (val.compareTo(KM) < 0) {
