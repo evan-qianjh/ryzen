@@ -1,4 +1,4 @@
-package com.qianjh.ryzen.stream.topic.user.account;
+package com.qianjh.ryzen.stream.producer;
 
 import com.qianjh.ryzen.framework.stream.producer.Producer;
 import com.qianjh.ryzen.framework.stream.producer.StreamProducer;
@@ -15,14 +15,14 @@ import java.util.function.Supplier;
 @Component
 @Configuration
 @RequiredArgsConstructor
-public class UserAccountTopic_StreamProducer implements StreamProducer {
+public class AccountStreamProducer implements StreamProducer {
     private final Producer producer;
 
     private final Sinks.Many<Message<String>> sinks =
             Sinks.many().multicast().onBackpressureBuffer();
 
     @Bean
-    Supplier<Flux<Message<String>>> userAccountSink() {
+    Supplier<Flux<Message<String>>> accountSink() {
         return sinks::asFlux;
     }
 

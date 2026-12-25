@@ -1,18 +1,18 @@
-package com.qianjh.ryzen.user.stream.domain.account.event;
+package com.qianjh.ryzen.user.stream.account.account;
 
 import com.qianjh.ryzen.framework.stream.publisher.StreamPublisher;
 import com.qianjh.ryzen.framework.stream.subscriber.StreamSubscriber;
-import com.qianjh.ryzen.user.stream.domain.account.AccountEvent;
+import com.qianjh.ryzen.user.stream.account.AccountStream;
 import lombok.Builder;
 
 /**
- * 账户创建事件
+ * 账户修改stream
  *
  * @param <T>
  * @author QianJH
  */
-public interface AccountCreatedEvent<T> extends AccountEvent<T> {
-    String TYPE = "created";
+public interface AccountPatchedStream<T> extends AccountStream<T> {
+    String TYPE = "PATCHED";
 
     /**
      * 报文体
@@ -24,7 +24,7 @@ public interface AccountCreatedEvent<T> extends AccountEvent<T> {
     /**
      * 发布者
      */
-    interface Publisher extends StreamPublisher<Body> {
+    interface Publisher extends StreamPublisher<AccountPatchedStream.Body> {
         @Override
         default String getDomain() {
             return DOMAIN;
@@ -36,11 +36,11 @@ public interface AccountCreatedEvent<T> extends AccountEvent<T> {
         }
 
         @Override
-        default Class<Body> getBodyClass() {
-            return Body.class;
+        default Class<AccountPatchedStream.Body> getBodyClass() {
+            return AccountPatchedStream.Body.class;
         }
 
-        void publish(Body body);
+        void publish(AccountPatchedStream.Body body);
     }
 
     /**

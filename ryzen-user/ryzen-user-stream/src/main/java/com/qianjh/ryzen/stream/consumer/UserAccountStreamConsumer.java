@@ -1,4 +1,4 @@
-package com.qianjh.ryzen.stream.topic.user.account;
+package com.qianjh.ryzen.stream.consumer;
 
 import com.qianjh.ryzen.framework.stream.consumer.StreamConsumer;
 import com.qianjh.ryzen.framework.stream.subscriber.StreamSubscriberDispatcher;
@@ -16,7 +16,7 @@ import java.util.function.Consumer;
 @Component
 @Configuration
 @RequiredArgsConstructor
-public class UserAccountTopic_StreamConsumer implements StreamConsumer {
+public class UserAccountStreamConsumer implements StreamConsumer {
 
     private final StreamSubscriberDispatcher streamSubscriberDispatcher;
 

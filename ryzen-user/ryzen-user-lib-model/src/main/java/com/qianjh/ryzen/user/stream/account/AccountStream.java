@@ -1,10 +1,10 @@
-package com.qianjh.ryzen.user.stream.domain.account;
+package com.qianjh.ryzen.user.stream.account;
 
 
 import com.qianjh.ryzen.framework.stream.model.Stream;
 
-public interface AccountEvent<T> extends Stream<T> {
-    String DOMAIN = "account";
+public interface AccountStream<T> extends Stream<T> {
+    String DOMAIN = "ACCOUNT";
 
     @Override
     default String getDomain() {
