@@ -1,5 +1,6 @@
 package com.qianjh.ryzen.framework.common.util;
 
+import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
@@ -37,7 +38,7 @@ public class Md5Utils {
         }
         try {
             MessageDigest md = MessageDigest.getInstance(MD5_ALGORITHM);
-            byte[] bytes = md.digest(input.getBytes()); // 加密
+            byte[] bytes = md.digest(input.getBytes(StandardCharsets.UTF_8));
             StringBuilder sb = new StringBuilder();
             for (byte b : bytes) {
                 sb.append(String.format("%02x", b));
