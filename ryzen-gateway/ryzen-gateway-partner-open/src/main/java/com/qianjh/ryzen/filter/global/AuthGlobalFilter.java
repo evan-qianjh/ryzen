@@ -3,11 +3,11 @@ package com.qianjh.ryzen.filter.global;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.qianjh.ryzen.entity.PartnerApikey;
 import com.qianjh.ryzen.filter.global.dto.GwMc;
+import com.qianjh.ryzen.framework.common.dict.CommonValidityState;
 import com.qianjh.ryzen.framework.common.header.GatewayHeaderPartnerOpen;
 import com.qianjh.ryzen.framework.gateway.filter.ForgedRequestGlobalFilter;
 import com.qianjh.ryzen.framework.security.util.RSAUtils;
 import com.qianjh.ryzen.mapper.PartnerApikeyMapper;
-import com.qianjh.ryzen.model.enums.ApikeyState;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.tuple.Pair;
@@ -102,7 +102,7 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
         Assert.notNull(apiKey, GwMc.AUTH_101.name());
 
         // 校验状态
-        Assert.isTrue(apiKey.getState().equals(ApikeyState.NORMAL), GwMc.AUTH_101.name());
+        Assert.isTrue(apiKey.getState().equals(CommonValidityState.VALID), GwMc.AUTH_101.name());
         // 校验过期
         Assert.isTrue(apiKey.getExpireTime() == null || apiKey.getExpireTime().isAfter(LocalDateTime.now()),
                 GwMc.AUTH_102.name()
