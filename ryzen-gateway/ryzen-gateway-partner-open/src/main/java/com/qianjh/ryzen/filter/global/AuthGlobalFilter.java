@@ -10,6 +10,7 @@ import com.qianjh.ryzen.mapper.PartnerApikeyMapper;
 import com.qianjh.ryzen.model.enums.ApikeyState;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.tuple.Pair;
 import org.springframework.cloud.gateway.filter.GatewayFilterChain;
 import org.springframework.cloud.gateway.filter.GlobalFilter;
 import org.springframework.context.annotation.Configuration;
@@ -54,8 +55,7 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
     public static final String REQUEST_HEADER_TIMESTAMP = "x-timestamp";
     public static final String REQUEST_HEADER_SIGNATURE = "x-signature";
 
-    private static final Long MIN_RECV_WINDOW = 5_000L;
-    private static final Long MAX_RECV_WINDOW = 300_000L;
+    private static final Pair<Long, Long> RECV_WINDOWS = Pair.of(5_000L, 300_000L);
 
     private final static Pattern PUBLIC_PATH_PATTERN = Pattern.compile("^/[a-zA-Z0-9_-]+/public/");
 
@@ -182,7 +182,7 @@ public class AuthGlobalFilter implements GlobalFilter, Ordered {
         String windowLimitStr = getHeaderVal(headers, REQUEST_HEADER_RECV_WINDOW);
         Assert.isTrue(StringUtils.hasText(windowLimitStr), GwMc.AUTH_003.name());
         long windowLimit = Long.parseLong(windowLimitStr);
-        Assert.isTrue(windowLimit >= MIN_RECV_WINDOW && windowLimit <= MAX_RECV_WINDOW, GwMc.AUTH_004.name());
+        Assert.isTrue(windowLimit >= RECV_WINDOWS.getLeft() && windowLimit <= RECV_WINDOWS.getRight(), GwMc.AUTH_004.name());
 
 
         // 客户端时间
