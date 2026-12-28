@@ -13,8 +13,4 @@ public enum CommonUsabilityState {
      * 禁用的
      */
     DISABLED,
-    /**
-     * 删除的
-     */
-    DELETED,
 }
