@@ -30,8 +30,9 @@ public class StreamSubscriberDispatcherImpl implements StreamSubscriberDispatche
         }
     }
 
+    // TODO 此处是否应该加事务？如果把Subscriber看作是Controller，加了是否存在入口层抢了业务层的事务决策问题。
     @Override
-    @Transactional(rollbackFor = Exception.class) // TODO 此处是否应该加事务？如果把Subscriber看作是Controller，加了是否会导致事务过大？
+//    @Transactional(rollbackFor = Exception.class)
     public void dispatch(String domain, String type, String payload) {
         String key = buildKey(domain, type);
 
