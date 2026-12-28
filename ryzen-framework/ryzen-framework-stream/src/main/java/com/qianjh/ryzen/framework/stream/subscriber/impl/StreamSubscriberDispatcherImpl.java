@@ -31,7 +31,7 @@ public class StreamSubscriberDispatcherImpl implements StreamSubscriberDispatche
     }
 
     @Override
-    @Transactional(rollbackFor = Exception.class)
+    @Transactional(rollbackFor = Exception.class) // TODO 此处是否应该加事务？如果把Subscriber看作是Controller，加了是否会导致事务过大？
     public void dispatch(String domain, String type, String payload) {
         String key = buildKey(domain, type);
 
