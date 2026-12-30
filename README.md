@@ -125,6 +125,7 @@ Ryzen 希望逐步建设一套能够应用于真实业务项目的微服务基�
     - （含连表查询）优先使用 MyBatis-Plus / mybatis-plus-join；若难以实现，可在 Mapper 类上通过注解实现，避免使用 XML
     - 涉及多表的复杂操作，不要在 XxxService 中直接处理，应上抽到更高层进行编排。例如：CreateAccountService.create() ->
       AccountService.create() / AccountSecretService.create()
+    - 数据库有模糊查询需求，默认都是likeRight，不能用like。如果涉及到查询后四位等需求，需要把后四位单独抽出来作为字段建索引，不能用likeLeft
 - Controller 层
     - 获取当前请求方身份时，应从请求头中读取网关传递给下游的主体标识
     - 需要鉴权的接口请添加 `RequirePermission` 注解
